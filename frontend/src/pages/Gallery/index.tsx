@@ -11,6 +11,7 @@ import {
   Sliders,
 } from "../../components/icons";
 import { productsAPI, categoriesAPI } from "../../services/api";
+import { SEO } from "../../components/SEO";
 
 interface GalleryDoc {
   id: string;
@@ -88,6 +89,11 @@ export const Gallery: React.FC = () => {
 
   return (
     <div style={{ paddingBottom: "70px", paddingTop: "20px" }}>
+      <SEO
+        title="3D Printing Project Gallery & Portfolio"
+        description="View 3D Unity's showcase of completed 3D printing projects: custom miniatures, functional prototypes, home decor, architectural mockups, and client commissions in Surat."
+        keywords="3D printing gallery, 3D printing portfolio Surat, custom 3D models photos, 3D print samples Gujarat"
+      />
       {/* Header */}
       <div className="unity-container" style={{ textAlign: "center", marginBottom: "40px" }}>
         <span className="hero-badge">OUR CREATIVE REPERTOIRE</span>

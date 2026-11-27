@@ -5,6 +5,7 @@ import {
   ArrowRight,
   MapPin,
 } from "../components/icons";
+import { SEO } from "../components/SEO";
 
 export const About: React.FC = () => {
   const { openQuote } = (useOutletContext<{ openQuote?: () => void }>() || {});
@@ -18,6 +19,11 @@ export const About: React.FC = () => {
 
   return (
     <div style={{ paddingBottom: "70px" }}>
+      <SEO
+        title="About Us | Our Technology, Story & Mission"
+        description="Discover how 3D Unity turns imagination into tangible reality. Learn about our advanced additive manufacturing technology, team, and passion for precision 3D printing in Surat."
+        keywords="about 3D unity, 3D printing company Surat, additive manufacturing Gujarat, 3D printing studio Surat, custom prototyping workshop"
+      />
       {/* Hero Header */}
       <section className="hero-section" style={{ padding: "50px 0 60px" }}>
         <div className="unity-container">

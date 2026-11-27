@@ -4,7 +4,7 @@ import { Shield, ArrowRight } from "../../components/icons";
 import { useAuth } from "../../context/AuthContext";
 
 export const AdminLogin: React.FC = () => {
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState("3duniti1@gmail.com");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const { login, isAuthenticated } = useAuth();
@@ -22,7 +22,7 @@ export const AdminLogin: React.FC = () => {
     e.preventDefault();
     setLoading(true);
     setError("");
-    const result = await login(email.trim(), password.trim());
+    const result = await login(email.trim(), password);
     if (result.success) {
       navigate("/admin/dashboard", { replace: true });
     } else {
@@ -72,7 +72,7 @@ export const AdminLogin: React.FC = () => {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@3dunity.com"
+              placeholder="3duniti1@gmail.com"
               style={{ width: "100%", padding: "12px 16px", borderRadius: "12px", border: "1.5px solid #cbd5e1", fontSize: "0.92rem", outline: "none" }}
             />
           </div>
@@ -83,7 +83,7 @@ export const AdminLogin: React.FC = () => {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
+              placeholder="Enter password"
               style={{ width: "100%", padding: "12px 16px", borderRadius: "12px", border: "1.5px solid #cbd5e1", fontSize: "0.92rem", outline: "none" }}
             />
           </div>

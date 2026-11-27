@@ -10,7 +10,7 @@ const websiteSettingsSchema = new mongoose.Schema(
     whatsappNumber: { type: String, default: '918866961005' },
     address: { type: String, default: '215 Apple Square, Yogi Chowk, Surat, Gujarat 395010' },
     workingHours: { type: String, default: 'Mon - Sat: 10:00 AM - 7:00 PM | Sunday: Closed' },
-    instagramUrl: { type: String, default: '' },
+    instagramUrl: { type: String, default: 'https://www.instagram.com/3d_unity01?utm_source=qr&cplk=b2F4OWl0d3Nvb2dz' },
     youtubeUrl: { type: String, default: '' },
     deliveryFee: { type: String, default: '60' },
     heroHeading: { type: String, default: 'Bring Your Ideas to Life in 3D' },

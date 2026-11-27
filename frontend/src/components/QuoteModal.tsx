@@ -52,11 +52,28 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, default
     }
   };
 
-  const handleWhatsAppDirect = () => {
+  const handleWhatsAppDirect = async () => {
     const phone = import.meta.env.VITE_WHATSAPP_NUMBER || "918866961005";
     const text = encodeURIComponent(
       `Hello 3D Unity! I want a quote for:\n• Name: ${formData.name || "Customer"}\n• Type: ${formData.inquiryType}\n• Material: ${formData.material}\n• Qty: ${formData.quantity}\n• Details: ${formData.message || "Custom 3D requirement"}`
     );
+
+    // Auto-record inquiry in database so it arrives in Admin Inquiries page
+    try {
+      await inquiriesAPI.create({
+        name: formData.name || "WhatsApp Quote Visitor",
+        phone: formData.phone || "WhatsApp Direct Chat",
+        email: formData.email || "",
+        inquiryType: "whatsapp",
+        productName: formData.product || "Custom Quote",
+        preferredColour: formData.material,
+        quantity: Number(formData.quantity) || 1,
+        message: `Quote Modal WhatsApp Click:\n• Name: ${formData.name || "Customer"}\n• Phone: ${formData.phone || "Not provided"}\n• Email: ${formData.email || "Not provided"}\n• Type: ${formData.inquiryType}\n• Material: ${formData.material}\n• Quantity: ${formData.quantity}\n• Message: ${formData.message || "Requested direct WhatsApp quote"}`,
+      });
+    } catch (e) {
+      console.warn("Could not auto-log quote WhatsApp inquiry:", e);
+    }
+
     window.open(`https://wa.me/${phone}?text=${text}`, "_blank");
     onClose();
   };

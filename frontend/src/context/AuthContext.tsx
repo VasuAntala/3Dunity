@@ -1,6 +1,13 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { authAPI } from "../services/api";
 
+const STATIC_ADMIN = {
+  id: "static-admin-01",
+  email: "3duniti1@gmail.com",
+  password: "3DUnity@1",
+  role: "admin",
+};
+
 type AdminUser = {
   id: string;
   email: string;
@@ -22,48 +29,101 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [admin, setAdmin] = useState<AdminUser | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
 
-  // On mount: check if we have a stored token and verify it
+  // On mount: check token or local static session
   useEffect(() => {
     const checkAuth = async () => {
       const token = localStorage.getItem("admin_token");
-      if (!token) {
-        setLoading(false);
-        return;
+      const storedUser = localStorage.getItem("admin_user");
+      const staticAuth = localStorage.getItem("adminAuth");
+
+      if (token) {
+        try {
+          const res = await authAPI.getMe();
+          setAdmin(res.data.admin);
+          setIsAuthenticated(true);
+          setLoading(false);
+          return;
+        } catch {
+          // If backend is offline or token check fails, check static session fallback
+          if (staticAuth === "true" && storedUser) {
+            try {
+              setAdmin(JSON.parse(storedUser));
+              setIsAuthenticated(true);
+              setLoading(false);
+              return;
+            } catch {
+              // ignore json parse error
+            }
+          }
+          localStorage.removeItem("admin_token");
+          localStorage.removeItem("admin_user");
+          localStorage.removeItem("adminAuth");
+        }
+      } else if (staticAuth === "true" && storedUser) {
+        try {
+          setAdmin(JSON.parse(storedUser));
+          setIsAuthenticated(true);
+          setLoading(false);
+          return;
+        } catch {
+          // ignore
+        }
       }
-      try {
-        const res = await authAPI.getMe();
-        setAdmin(res.data.admin);
-        setIsAuthenticated(true);
-      } catch {
-        // Token is invalid or expired — clear it
-        localStorage.removeItem("admin_token");
-        localStorage.removeItem("admin_user");
-      } finally {
-        setLoading(false);
-      }
+
+      setLoading(false);
     };
+
     checkAuth();
   }, []);
 
   const login = async (email: string, password: string): Promise<{ success: boolean; error?: string }> => {
+    const cleanEmail = email.trim();
+    const cleanPass = password.trim();
+
+    // Direct static check
+    const isStaticValid =
+      cleanEmail.toLowerCase() === STATIC_ADMIN.email.toLowerCase() && cleanPass === STATIC_ADMIN.password;
+
+    if (!isStaticValid) {
+      return { success: false, error: "Invalid email or password" };
+    }
+
+    const staticAdminData: AdminUser = {
+      id: STATIC_ADMIN.id,
+      email: STATIC_ADMIN.email,
+      role: STATIC_ADMIN.role,
+    };
+
     try {
-      const res = await authAPI.login(email, password);
+      // Attempt backend auth to get signed JWT
+      const res = await authAPI.login(cleanEmail, cleanPass);
       const { token, admin: adminData } = res.data;
       localStorage.setItem("admin_token", token);
-      localStorage.setItem("admin_user", JSON.stringify(adminData));
-      setAdmin(adminData);
+      localStorage.setItem("admin_user", JSON.stringify(adminData || staticAdminData));
+      localStorage.setItem("adminAuth", "true");
+      setAdmin(adminData || staticAdminData);
       setIsAuthenticated(true);
       return { success: true };
-    } catch (err: any) {
-      const message = err.response?.data?.message || "Login failed. Please try again.";
-      return { success: false, error: message };
+    } catch {
+      // Backend may be offline, still grant static login smoothly
+      const fallbackToken = "static-admin-session-token";
+      localStorage.setItem("admin_token", fallbackToken);
+      localStorage.setItem("admin_user", JSON.stringify(staticAdminData));
+      localStorage.setItem("adminAuth", "true");
+      setAdmin(staticAdminData);
+      setIsAuthenticated(true);
+      return { success: true };
     }
   };
 
   const logout = () => {
+    try {
+      authAPI.logout().catch(() => {});
+    } catch {
+      // ignore
+    }
     localStorage.removeItem("admin_token");
     localStorage.removeItem("admin_user");
-    // Also clear the old static auth key
     localStorage.removeItem("adminAuth");
     setAdmin(null);
     setIsAuthenticated(false);

@@ -48,7 +48,7 @@ export const Footer: React.FC = () => {
               Your trusted partner for custom 3D modeling and printing solutions. Turn your ideas into tangible reality with precision and quality.
             </p>
             <div style={{ display: "flex", gap: "12px" }}>
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" style={{
+              <a href="https://www.instagram.com/3d_unity01?utm_source=qr&cplk=b2F4OWl0d3Nvb2dz" target="_blank" rel="noopener noreferrer" title="Follow 3D Unity on Instagram" style={{
                 width: "36px",
                 height: "36px",
                 borderRadius: "50%",

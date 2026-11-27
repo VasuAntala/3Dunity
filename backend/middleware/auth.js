@@ -1,6 +1,11 @@
 // backend/middleware/auth.js
 const jwt = require('jsonwebtoken');
-const Admin = require('../models/Admin');
+
+const STATIC_ADMIN = {
+  id: 'static-admin-01',
+  email: '3duniti1@gmail.com',
+  role: 'admin',
+};
 
 // Protect routes – verify JWT from Authorization header or cookie
 exports.protect = async (req, res, next) => {
@@ -22,14 +27,24 @@ exports.protect = async (req, res, next) => {
   }
 
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    req.admin = await Admin.findById(decoded.id).select('-passwordHash');
-    if (!req.admin) {
-      return res.status(401).json({ message: 'Not authorized, admin not found' });
+    const decoded = jwt.verify(
+      token,
+      process.env.JWT_SECRET || '3dunity_super_secret_jwt_key_change_this_in_production'
+    );
+
+    // Verify token belongs to admin
+    if (decoded.role !== 'admin') {
+      return res.status(403).json({ message: 'Forbidden – insufficient rights' });
     }
+
+    req.admin = {
+      id: decoded.id || STATIC_ADMIN.id,
+      email: decoded.email || STATIC_ADMIN.email,
+      role: decoded.role,
+    };
     next();
   } catch (err) {
-    res.status(401).json({ message: 'Not authorized, token invalid' });
+    res.status(401).json({ message: 'Not authorized, token invalid or expired' });
   }
 };
 

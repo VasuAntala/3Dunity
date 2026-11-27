@@ -1,5 +1,5 @@
 import React from "react";
-import { MapPin, Mail, Phone, Instagram, Youtube, Linkedin, Facebook } from "./icons";
+import { MapPin, Mail, Phone, Instagram, Facebook } from "./icons";
 
 export const TopBar: React.FC = () => {
   return (
@@ -26,14 +26,8 @@ export const TopBar: React.FC = () => {
         {/* Right: Social Media links */}
         <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
           <span style={{ color: "#64748b", fontSize: "0.8rem", marginRight: "4px" }}>Follow Us:</span>
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" title="Instagram" style={{ display: "inline-flex", alignItems: "center" }}>
+          <a href="https://www.instagram.com/3d_unity01?utm_source=qr&cplk=b2F4OWl0d3Nvb2dz" target="_blank" rel="noopener noreferrer" title="Follow 3D Unity on Instagram" style={{ display: "inline-flex", alignItems: "center" }}>
             <Instagram size={15} />
-          </a>
-          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" title="YouTube" style={{ display: "inline-flex", alignItems: "center" }}>
-            <Youtube size={15} />
-          </a>
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" title="LinkedIn" style={{ display: "inline-flex", alignItems: "center" }}>
-            <Linkedin size={15} />
           </a>
           <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" title="Facebook" style={{ display: "inline-flex", alignItems: "center" }}>
             <Facebook size={15} />

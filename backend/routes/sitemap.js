@@ -7,7 +7,7 @@ const Product = require('../models/Product');
 // @route GET /api/sitemap
 router.get('/', async (req, res) => {
   try {
-    const products = await Product.find({ isActive: true }).select('slug updatedAt').lean();
+    const products = await Product.find({ status: 'active' }).select('slug updatedAt').lean();
     const baseUrl = process.env.SITE_URL || 'https://3dunity.com';
 
     const staticRoutes = [

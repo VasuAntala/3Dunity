@@ -1,10 +1,16 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Shield } from "../components/icons";
+import { SEO } from "../components/SEO";
 
 export const Terms: React.FC = () => {
   return (
     <div style={{ paddingBottom: "70px", paddingTop: "30px" }}>
+      <SEO
+        title="Terms & Conditions"
+        description="Review the terms and conditions for custom 3D printing orders, slicing tolerances, shipping, and replacement policies at 3D Unity."
+        keywords="3D unity terms of service, custom 3D order terms, 3D printing policy"
+      />
       <div className="unity-container">
         <div style={{ fontSize: "0.85rem", color: "#64748b", marginBottom: "16px" }}>
           <Link to="/" style={{ color: "#64748b", textDecoration: "none" }}>Home</Link> &gt;{" "}

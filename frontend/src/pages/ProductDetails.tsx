@@ -11,7 +11,8 @@ import {
   ArrowRight,
   Shield,
 } from "../components/icons";
-import { productsAPI } from "../services/api";
+import { productsAPI, inquiriesAPI } from "../services/api";
+import { SEO } from "../components/SEO";
 
 interface ProductDoc {
   _id: string;
@@ -82,12 +83,32 @@ export const ProductDetails: React.FC = () => {
     fetchProduct();
   }, [slug]);
 
-  const handleWhatsAppInquiry = () => {
+  const handleWhatsAppInquiry = async () => {
     if (!product) return;
     const phone = "918866961005";
     const text = encodeURIComponent(
       `Hello 3D Unity! I would like to inquire/order:\n• Product: ${product.name}\n• Price: ₹${product.price}\n• Selected Color: ${selectedColor}\n• Selected Size: ${selectedSize}\n• Quantity: ${quantity}\n• URL: ${window.location.href}`
     );
+
+    // Auto-record inquiry in database so it immediately arrives in Admin Inquiries page
+    try {
+      await inquiriesAPI.create({
+        name: "WhatsApp Inquiry",
+        phone: "WhatsApp Chat Initiated",
+        email: "",
+        inquiryType: "whatsapp",
+        source: "whatsapp",
+        product: product._id,
+        productName: product.name,
+        preferredColour: selectedColor,
+        preferredSize: selectedSize,
+        quantity: quantity,
+        message: `Customer clicked "Inquire on WhatsApp" for: ${product.name}\n• Color: ${selectedColor} | Size: ${selectedSize} | Qty: ${quantity}\n• Product URL: ${window.location.href}`,
+      });
+    } catch (e) {
+      console.warn("Could not auto-log WhatsApp inquiry:", e);
+    }
+
     window.open(`https://wa.me/${phone}?text=${text}`, "_blank");
   };
 
@@ -119,6 +140,12 @@ export const ProductDetails: React.FC = () => {
 
   return (
     <div style={{ paddingBottom: "70px", paddingTop: "20px" }}>
+      <SEO
+        title={`${product.name} | Custom 3D Printed`}
+        description={product.shortDescription || `${product.name} - Premium custom 3D printed model with multiple color and size options by 3D Unity.`}
+        keywords={`${product.name}, 3D printed ${product.name}, buy ${product.name}, 3D printing Surat, ${catName}`}
+        image={images[0]}
+      />
       {/* Breadcrumb Navigation */}
       <div className="unity-container" style={{ marginBottom: "24px" }}>
         <div style={{ fontSize: "0.85rem", color: "#64748b" }}>

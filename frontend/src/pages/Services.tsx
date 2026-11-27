@@ -13,6 +13,7 @@ import {
   Truck,
   Heart,
 } from "../components/icons";
+import { SEO } from "../components/SEO";
 
 export const Services: React.FC = () => {
   const { openQuote } = (useOutletContext<{ openQuote?: () => void }>() || {});
@@ -74,6 +75,11 @@ export const Services: React.FC = () => {
 
   return (
     <div style={{ paddingBottom: "70px" }}>
+      <SEO
+        title="Our 3D Printing & Prototyping Services"
+        description="Comprehensive 3D printing services: FDM & SLA rapid prototyping, 3D CAD modeling, architectural scale models, batch manufacturing, and custom artistic sculpting."
+        keywords="3D printing services, rapid prototyping services, CAD design services Surat, architectural modeling 3D, batch 3D production, industrial 3D printing Surat"
+      />
       {/* Services Hero Header */}
       <section className="hero-section" style={{ padding: "50px 0 60px" }}>
         <div className="unity-container">

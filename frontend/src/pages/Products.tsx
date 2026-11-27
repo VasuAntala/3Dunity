@@ -10,6 +10,7 @@ import {
   Search,
 } from "../components/icons";
 import { productsAPI, categoriesAPI } from "../services/api";
+import { SEO } from "../components/SEO";
 
 interface ProductDoc {
   _id: string;
@@ -138,6 +139,11 @@ export const Products: React.FC = () => {
 
   return (
     <div style={{ paddingBottom: "70px", paddingTop: "20px" }}>
+      <SEO
+        title="Explore 3D Printed Products, Home Decor & Gadgets"
+        description="Browse 3D Unity's catalog of precision 3D printed home decor, desk accessories, artistic sculptures, statues, and customized gifts. Customizable sizes, materials and colors."
+        keywords="buy 3D printed products, home decor 3D printing, 3D printed statues Surat, desk organizer 3D, banana bowl, elephant family sculpture, hoodie pen holder, custom gifts 3D India"
+      />
       {/* Page Header */}
       <div className="unity-container" style={{ marginBottom: "30px" }}>
         <div style={{ fontSize: "0.85rem", color: "#64748b", marginBottom: "8px" }}>

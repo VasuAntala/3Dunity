@@ -11,12 +11,13 @@ exports.createInquiry = async (req, res) => {
         message: 'Inquiry service is currently offline. Please connect MongoDB or message us directly on WhatsApp.',
       });
     }
-    const { name, phone, email, inquiryType, product, productName, preferredSize, preferredColour, quantity, message, referenceImage } = req.body;
+    const { name, phone, email, inquiryType, source, product, productName, preferredSize, preferredColour, quantity, message, referenceImage } = req.body;
     const inquiry = new Inquiry({
       name,
       phone,
       email,
       inquiryType: inquiryType || 'general',
+      source: source || 'website',
       product,
       productName,
       preferredSize,
@@ -63,7 +64,7 @@ exports.updateInquiryStatus = async (req, res) => {
     const inquiry = await Inquiry.findByIdAndUpdate(
       req.params.id,
       updateData,
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     );
     if (!inquiry) return res.status(404).json({ message: 'Inquiry not found' });
     res.json(inquiry);

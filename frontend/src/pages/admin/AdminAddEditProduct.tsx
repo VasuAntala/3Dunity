@@ -31,6 +31,7 @@ export const AdminAddEditProduct: React.FC = () => {
     status: "active",
   });
 
+  const [imageUrlInput, setImageUrlInput] = useState("");
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -44,8 +45,11 @@ export const AdminAddEditProduct: React.FC = () => {
         const res = await categoriesAPI.getAll();
         const data = Array.isArray(res.data) ? res.data : [];
         setCategories(data);
-        if (data.length > 0 && !formData.category) {
-          setFormData((prev) => ({ ...prev, category: data[0]._id }));
+        if (data.length > 0) {
+          setFormData((prev) => ({
+            ...prev,
+            category: prev.category || data[0]._id,
+          }));
         }
       } catch (err) {
         console.error("Failed to load categories", err);
@@ -63,13 +67,13 @@ export const AdminAddEditProduct: React.FC = () => {
           const p = res.data;
           setFormData({
             name: p.name || "",
-            slug: p.slug || "",
+            slug: (p.slug || "").replace(/^\/+/, ""),
             category: typeof p.category === "object" && p.category !== null ? p.category._id : p.category || "",
             price: p.price ?? 999,
             shortDescription: p.shortDescription || "",
             description: p.description || "",
             images: Array.isArray(p.images) ? p.images : [],
-            materials: Array.isArray(p.materials) ? p.materials.join(", ") : (p.material || "PLA, PETG"),
+            materials: Array.isArray(p.materials) ? p.materials.join(", ") : p.material || "PLA, PETG",
             sizes: Array.isArray(p.sizes) ? p.sizes.join(", ") : "Standard",
             colours: Array.isArray(p.colours) ? p.colours.join(", ") : "White, Black",
             customizationAvailable: p.customizationAvailable ?? true,
@@ -88,8 +92,21 @@ export const AdminAddEditProduct: React.FC = () => {
 
   const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const name = e.target.value;
-    const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-    setFormData((prev) => ({ ...prev, name, slug: isEditMode ? prev.slug : slug }));
+    const cleanSlug = name
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+    setFormData((prev) => ({ ...prev, name, slug: isEditMode ? prev.slug : cleanSlug }));
+  };
+
+  const handleSlugChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const cleanSlug = e.target.value
+      .toLowerCase()
+      .trim()
+      .replace(/^\/+/, "")
+      .replace(/[^a-z0-9-]+/g, "-");
+    setFormData((prev) => ({ ...prev, slug: cleanSlug }));
   };
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -105,10 +122,19 @@ export const AdminAddEditProduct: React.FC = () => {
         setFormData((prev) => ({ ...prev, images: [...prev.images, url] }));
       }
     } catch (err: any) {
-      setUploadError(err.response?.data?.message || "Image upload failed");
+      setUploadError(
+        err.response?.data?.message ||
+          "Image upload failed (Cloudinary not configured). You can paste an image URL directly below."
+      );
     } finally {
       setUploading(false);
     }
+  };
+
+  const handleAddImageUrl = () => {
+    if (!imageUrlInput.trim()) return;
+    setFormData((prev) => ({ ...prev, images: [...prev.images, imageUrlInput.trim()] }));
+    setImageUrlInput("");
   };
 
   const handleRemoveImage = (indexToRemove: number) => {
@@ -127,8 +153,17 @@ export const AdminAddEditProduct: React.FC = () => {
     setLoading(true);
     setError("");
 
+    const cleanSlug = formData.slug
+      ? formData.slug.replace(/^\/+/, "").trim()
+      : formData.name
+          .toLowerCase()
+          .trim()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "");
+
     const payload = {
       ...formData,
+      slug: cleanSlug,
       sizes: formData.sizes.split(",").map((s) => s.trim()).filter(Boolean),
       colours: formData.colours.split(",").map((c) => c.trim()).filter(Boolean),
       material: formData.materials,
@@ -145,7 +180,7 @@ export const AdminAddEditProduct: React.FC = () => {
         navigate("/admin/products");
       }, 1000);
     } catch (err: any) {
-      setError(err.response?.data?.message || "Failed to save product");
+      setError(err.response?.data?.message || "Failed to save product to database");
     } finally {
       setLoading(false);
     }
@@ -175,7 +210,7 @@ export const AdminAddEditProduct: React.FC = () => {
 
       {saved && (
         <div style={{ background: "#dcfce7", color: "#16a34a", padding: "14px 20px", borderRadius: "12px", marginBottom: "24px", display: "flex", alignItems: "center", gap: "10px", fontWeight: 700 }}>
-          <Check size={20} /> Product {isEditMode ? "updated" : "created"} successfully! Redirecting...
+          <Check size={20} /> Product {isEditMode ? "updated" : "saved"} successfully! Redirecting...
         </div>
       )}
 
@@ -215,7 +250,7 @@ export const AdminAddEditProduct: React.FC = () => {
               type="text"
               required
               value={formData.slug}
-              onChange={(e) => setFormData({ ...formData, slug: e.target.value })}
+              onChange={handleSlugChange}
               placeholder="voronoi-geometric-vase"
               style={{ width: "100%", padding: "10px 14px", borderRadius: "10px", border: "1.5px solid #cbd5e1", fontSize: "0.9rem" }}
             />
@@ -255,7 +290,7 @@ export const AdminAddEditProduct: React.FC = () => {
           </div>
         </div>
 
-        {/* Price & Featured */}
+        {/* Price & Options */}
         <div className="row g-3" style={{ marginBottom: "20px" }}>
           <div className="col-md-6">
             <label style={{ display: "block", fontSize: "0.85rem", fontWeight: 600, color: "#334155", marginBottom: "6px" }}>
@@ -361,7 +396,7 @@ export const AdminAddEditProduct: React.FC = () => {
           </div>
         </div>
 
-        {/* Cloudinary / Direct Image Upload */}
+        {/* Images */}
         <div style={{ marginBottom: "24px" }}>
           <label style={{ display: "block", fontSize: "0.85rem", fontWeight: 600, color: "#334155", marginBottom: "6px" }}>
             Product Images
@@ -396,17 +431,45 @@ export const AdminAddEditProduct: React.FC = () => {
             ))}
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-            <input
-              type="file"
-              accept="image/*"
-              onChange={handleFileUpload}
-              disabled={uploading}
-              style={{ fontSize: "0.85rem" }}
-            />
-            {uploading && <span style={{ fontSize: "0.85rem", color: "#0084ff" }}>Uploading to Cloudinary...</span>}
+          <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handleFileUpload}
+                disabled={uploading}
+                style={{ fontSize: "0.85rem" }}
+              />
+              {uploading && <span style={{ fontSize: "0.85rem", color: "#0084ff" }}>Uploading to Cloudinary...</span>}
+            </div>
+            {uploadError && <div style={{ color: "#d97706", fontSize: "0.8rem" }}>{uploadError}</div>}
+
+            <div style={{ display: "flex", gap: "8px" }}>
+              <input
+                type="url"
+                value={imageUrlInput}
+                onChange={(e) => setImageUrlInput(e.target.value)}
+                placeholder="Or paste an image URL directly..."
+                style={{ flex: 1, padding: "8px 12px", borderRadius: "8px", border: "1.5px solid #cbd5e1", fontSize: "0.85rem" }}
+              />
+              <button
+                type="button"
+                onClick={handleAddImageUrl}
+                style={{
+                  background: "#e0f2fe",
+                  color: "#0284c7",
+                  border: "none",
+                  borderRadius: "8px",
+                  padding: "8px 14px",
+                  fontWeight: 600,
+                  fontSize: "0.85rem",
+                  cursor: "pointer",
+                }}
+              >
+                Add URL
+              </button>
+            </div>
           </div>
-          {uploadError && <div style={{ color: "#dc2626", fontSize: "0.8rem", marginTop: "4px" }}>{uploadError}</div>}
         </div>
 
         {/* Action Buttons */}

@@ -36,10 +36,6 @@ export const NavBar: React.FC<NavBarProps> = ({ onOpenQuote }) => {
             justifyContent: "center",
           }}>
           </div>
-          <div style={{ display: "flex", alignItems: "baseline" }}>
-            <span style={{ fontSize: "1.55rem", fontWeight: 800, color: "#071328", letterSpacing: "-0.03em" }}>3D</span>
-            <span style={{ fontSize: "1.55rem", fontWeight: 700, color: "#0084ff", letterSpacing: "-0.02em" }}>unity</span>
-          </div>
         </Link>
 
         {/* Desktop Navigation Links */}

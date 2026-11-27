@@ -6,8 +6,10 @@ import {
   ArrowRight,
   Send,
   Check,
+  Instagram,
 } from "../components/icons";
 import { inquiriesAPI } from "../services/api";
+import { SEO } from "../components/SEO";
 
 export const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -52,6 +54,11 @@ export const Contact: React.FC = () => {
 
   return (
     <div style={{ paddingBottom: "70px" }}>
+      <SEO
+        title="Contact Us | Instant WhatsApp Quotes & Studio Location"
+        description="Contact 3D Unity in Yogi Chowk, Surat for custom 3D printing, instant WhatsApp quotes, CAD modeling, or bulk manufacturing. Call +91 88669 61005 or visit our studio."
+        keywords="contact 3D unity, 3D printing Surat phone number, 3D printing Yogi Chowk, WhatsApp 3D printing quote, 3D print shop Surat Gujarat"
+      />
       {/* Contact Hero Header */}
       <section className="hero-section" style={{ padding: "40px 0 50px" }}>
         <div className="unity-container">
@@ -181,6 +188,34 @@ export const Contact: React.FC = () => {
                       <div style={{ fontSize: "0.95rem", fontWeight: 700, color: "#071328" }}>
                         215 Apple Square, Yogi Chowk, Surat
                       </div>
+                    </div>
+                  </div>
+                  <ArrowRight size={18} color="#0084ff" />
+                </a>
+
+                <a
+                  href="https://www.instagram.com/3d_unity01?utm_source=qr&cplk=b2F4OWl0d3Nvb2dz"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    padding: "18px 20px",
+                    background: "#ffffff",
+                    borderRadius: "18px",
+                    border: "1px solid #edf2f7",
+                    boxShadow: "var(--card-shadow)",
+                    textDecoration: "none",
+                  }}
+                >
+                  <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+                    <div style={{ width: "44px", height: "44px", borderRadius: "12px", background: "linear-gradient(135deg, #fdf2f8, #fce7f3)", color: "#e1306c", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <Instagram size={20} />
+                    </div>
+                    <div>
+                      <div style={{ fontSize: "0.82rem", color: "#64748b" }}>Follow on Instagram</div>
+                      <div style={{ fontSize: "0.95rem", fontWeight: 700, color: "#071328" }}>@3d_unity01</div>
                     </div>
                   </div>
                   <ArrowRight size={18} color="#0084ff" />

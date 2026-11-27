@@ -1,10 +1,16 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Shield } from "../components/icons";
+import { SEO } from "../components/SEO";
 
 export const PrivacyPolicy: React.FC = () => {
   return (
     <div style={{ paddingBottom: "70px", paddingTop: "30px" }}>
+      <SEO
+        title="Privacy Policy"
+        description="Learn about 3D Unity's privacy policy, customer data protection, proprietary CAD file security, and confidentiality commitments."
+        keywords="3D unity privacy policy, data protection, CAD confidentiality"
+      />
       <div className="unity-container">
         <div style={{ fontSize: "0.85rem", color: "#64748b", marginBottom: "16px" }}>
           <Link to="/" style={{ color: "#64748b", textDecoration: "none" }}>Home</Link> &gt;{" "}

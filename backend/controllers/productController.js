@@ -2,6 +2,18 @@
 const mongoose = require('mongoose');
 const Product = require('../models/Product');
 
+// Helper to normalize and ensure a clean URL-friendly slug
+const sanitizeSlug = (slug, name) => {
+  let target = slug || name || 'product';
+  return target
+    .toString()
+    .trim()
+    .toLowerCase()
+    .replace(/^\/+/, '') // Remove leading slashes
+    .replace(/[^a-z0-9]+/g, '-') // Replace spaces and special characters with dash
+    .replace(/^-+|-+$/g, ''); // Trim leading or trailing dashes
+};
+
 // @desc   Get all products (public)
 // @route  GET /api/products
 // @access Public
@@ -10,7 +22,7 @@ exports.getProducts = async (req, res) => {
     if (mongoose.connection.readyState !== 1) {
       return res.json([]);
     }
-    const products = await Product.find().populate('category', 'name slug');
+    const products = await Product.find().populate('category', 'name slug').sort({ createdAt: -1 });
     res.json(products);
   } catch (err) {
     console.error(err);
@@ -43,7 +55,10 @@ exports.getProductBySlug = async (req, res) => {
     if (mongoose.connection.readyState !== 1) {
       return res.status(503).json({ message: 'Database not connected' });
     }
-    const product = await Product.findOne({ slug: req.params.slug }).populate('category');
+    const rawSlug = req.params.slug.replace(/^\/+/, '');
+    const product = await Product.findOne({
+      $or: [{ slug: rawSlug }, { slug: '/' + rawSlug }],
+    }).populate('category');
     if (!product) return res.status(404).json({ message: 'Product not found' });
     res.json(product);
   } catch (err) {
@@ -56,16 +71,53 @@ exports.getProductBySlug = async (req, res) => {
 // @route  POST /api/products
 // @access Private/Admin
 exports.createProduct = async (req, res) => {
-  const { name, slug, description, shortDescription, images, category, price, sizes, colours, material, customizationAvailable, featured, status } = req.body;
+  const {
+    name,
+    slug,
+    description,
+    shortDescription,
+    images,
+    category,
+    price,
+    sizes,
+    colours,
+    material,
+    customizationAvailable,
+    featured,
+    status,
+  } = req.body;
+
   try {
     if (mongoose.connection.readyState !== 1) {
       return res.status(503).json({ message: 'Database not connected' });
     }
-    const product = new Product({ name, slug, description, shortDescription, images, category, price, sizes, colours, material, customizationAvailable, featured, status });
+
+    const cleanSlug = sanitizeSlug(slug, name);
+
+    // If duplicate slug exists, append a timestamp
+    const existing = await Product.findOne({ slug: cleanSlug });
+    const finalSlug = existing ? `${cleanSlug}-${Date.now().toString().slice(-4)}` : cleanSlug;
+
+    const product = new Product({
+      name,
+      slug: finalSlug,
+      description,
+      shortDescription,
+      images: Array.isArray(images) ? images : [],
+      category,
+      price: Number(price) || 0,
+      sizes: Array.isArray(sizes) ? sizes : [],
+      colours: Array.isArray(colours) ? colours : [],
+      material: material || 'PLA',
+      customizationAvailable: customizationAvailable !== undefined ? customizationAvailable : true,
+      featured: featured !== undefined ? featured : false,
+      status: status || 'active',
+    });
+
     await product.save();
     res.status(201).json(product);
   } catch (err) {
-    console.error(err);
+    console.error('Create product error:', err);
     res.status(400).json({ message: err.message });
   }
 };
@@ -78,11 +130,20 @@ exports.updateProduct = async (req, res) => {
     if (mongoose.connection.readyState !== 1) {
       return res.status(503).json({ message: 'Database not connected' });
     }
-    const product = await Product.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
+
+    const updateData = { ...req.body };
+    if (updateData.slug || updateData.name) {
+      updateData.slug = sanitizeSlug(updateData.slug, updateData.name);
+    }
+
+    const product = await Product.findByIdAndUpdate(req.params.id, updateData, {
+      returnDocument: 'after',
+      runValidators: true,
+    });
     if (!product) return res.status(404).json({ message: 'Product not found' });
     res.json(product);
   } catch (err) {
-    console.error(err);
+    console.error('Update product error:', err);
     res.status(400).json({ message: err.message });
   }
 };

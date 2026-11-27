@@ -8,6 +8,7 @@ import {
   ArrowRight,
   ChevronDown,
 } from "../components/icons";
+import { SEO } from "../components/SEO";
 
 export const Process: React.FC = () => {
   const { openQuote } = (useOutletContext<{ openQuote?: () => void }>() || {});
@@ -73,6 +74,11 @@ export const Process: React.FC = () => {
 
   return (
     <div style={{ paddingBottom: "70px" }}>
+      <SEO
+        title="Our 3D Printing Process | From Concept to Delivery"
+        description="Explore the step-by-step 3D printing workflow at 3D Unity: 3D CAD modeling & slicing, precision printing, post-processing, quality inspection, and doorstep delivery."
+        keywords="3D printing process, 3D slicing, how 3D printing works, post processing 3D prints, FDM printing workflow Surat"
+      />
       {/* Header */}
       <section className="hero-section" style={{ padding: "50px 0 60px" }}>
         <div className="unity-container">

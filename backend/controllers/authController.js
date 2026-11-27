@@ -1,54 +1,40 @@
 // backend/controllers/authController.js
 const jwt = require('jsonwebtoken');
-const Admin = require('../models/Admin');
 
-// @desc   Register a new admin (one-time setup)
-// @route  POST /api/auth/register
-// @access Public (should be disabled after first admin created)
-exports.register = async (req, res) => {
-  const { email, password } = req.body;
-  try {
-    let admin = await Admin.findOne({ email });
-    if (admin) return res.status(400).json({ message: 'Admin already exists' });
-    admin = new Admin({ email });
-    await admin.setPassword(password);
-    await admin.save();
-    const token = jwt.sign(
-      { id: admin._id, role: admin.role },
-      process.env.JWT_SECRET,
-      { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
-    );
-    res.status(201).json({
-      token,
-      admin: { id: admin._id, email: admin.email, role: admin.role },
-    });
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: 'Server error' });
-  }
+const STATIC_ADMIN = {
+  id: 'static-admin-01',
+  email: '3duniti1@gmail.com',
+  password: '3DUnity@1',
+  role: 'admin',
 };
 
-// @desc   Login admin
+// @desc   Login admin (static credentials)
 // @route  POST /api/auth/login
 // @access Public
 exports.login = async (req, res) => {
   const { email, password } = req.body;
   try {
-    const admin = await Admin.findOne({ email });
-    if (!admin) return res.status(401).json({ message: 'Invalid credentials' });
-    const isMatch = await admin.validatePassword(password);
-    if (!isMatch) return res.status(401).json({ message: 'Invalid credentials' });
+    if (
+      !email ||
+      !password ||
+      email.trim().toLowerCase() !== STATIC_ADMIN.email.toLowerCase() ||
+      password !== STATIC_ADMIN.password
+    ) {
+      return res.status(401).json({ message: 'Invalid email or password' });
+    }
+
     const token = jwt.sign(
-      { id: admin._id, role: admin.role },
-      process.env.JWT_SECRET,
+      { id: STATIC_ADMIN.id, email: STATIC_ADMIN.email, role: STATIC_ADMIN.role },
+      process.env.JWT_SECRET || '3dunity_super_secret_jwt_key_change_this_in_production',
       { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
     );
+
     res.json({
       token,
-      admin: { id: admin._id, email: admin.email, role: admin.role },
+      admin: { id: STATIC_ADMIN.id, email: STATIC_ADMIN.email, role: STATIC_ADMIN.role },
     });
   } catch (err) {
-    console.error(err);
+    console.error('Login error:', err);
     res.status(500).json({ message: 'Server error' });
   }
 };
@@ -61,7 +47,7 @@ exports.getMe = async (req, res) => {
     return res.status(401).json({ message: 'Not authorized' });
   }
   res.json({
-    admin: { id: req.admin._id, email: req.admin.email, role: req.admin.role },
+    admin: { id: req.admin.id, email: req.admin.email, role: req.admin.role },
   });
 };
 
@@ -71,4 +57,9 @@ exports.getMe = async (req, res) => {
 exports.logout = async (req, res) => {
   res.clearCookie('token');
   res.json({ message: 'Logged out' });
+};
+
+// Kept for backward compatibility if called
+exports.register = async (req, res) => {
+  res.status(400).json({ message: 'Registration disabled. Static admin authentication is in use.' });
 };

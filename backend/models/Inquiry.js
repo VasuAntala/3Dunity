@@ -8,8 +8,12 @@ const inquirySchema = new mongoose.Schema(
     email: { type: String, default: '', trim: true, lowercase: true },
     inquiryType: {
       type: String,
-      enum: ['product', 'custom', 'service', 'general'],
+      enum: ['product', 'custom', 'service', 'general', 'whatsapp'],
       default: 'general',
+    },
+    source: {
+      type: String,
+      default: 'website',
     },
     product: { type: mongoose.Schema.Types.ObjectId, ref: 'Product', default: null },
     productName: { type: String, default: '' },

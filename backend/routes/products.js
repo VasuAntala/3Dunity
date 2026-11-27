@@ -15,6 +15,7 @@ const router = express.Router();
 // Public routes
 router.get('/', getProducts);
 router.get('/id/:id', getProductById);
+router.get('/slug/:slug', getProductBySlug);
 router.get('/:slug', getProductBySlug);
 
 // Admin routes

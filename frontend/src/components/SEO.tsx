@@ -5,30 +5,41 @@ interface SEOProps {
   title: string;
   description?: string;
   keywords?: string;
+  image?: string;
 }
 
-export const SEO: React.FC<SEOProps> = ({ title, description, keywords }) => {
+export const SEO: React.FC<SEOProps> = ({ title, description, keywords, image }) => {
   useEffect(() => {
     document.title = `${title} | 3D Unity`;
+
+    const setMetaTag = (attribute: string, attrName: string, content: string) => {
+      let meta = document.querySelector(`meta[${attribute}="${attrName}"]`);
+      if (!meta) {
+        meta = document.createElement("meta");
+        meta.setAttribute(attribute, attrName);
+        document.head.appendChild(meta);
+      }
+      meta.setAttribute("content", content);
+    };
+
     if (description) {
-      let meta = document.querySelector('meta[name="description"]');
-      if (!meta) {
-        meta = document.createElement('meta');
-        meta.setAttribute('name', 'description');
-        document.head.appendChild(meta);
-      }
-      meta.setAttribute('content', description);
+      setMetaTag("name", "description", description);
+      setMetaTag("property", "og:description", description);
+      setMetaTag("property", "twitter:description", description);
     }
+
     if (keywords) {
-      let meta = document.querySelector('meta[name="keywords"]');
-      if (!meta) {
-        meta = document.createElement('meta');
-        meta.setAttribute('name', 'keywords');
-        document.head.appendChild(meta);
-      }
-      meta.setAttribute('content', keywords);
+      setMetaTag("name", "keywords", keywords);
     }
-  }, [title, description, keywords]);
+
+    setMetaTag("property", "og:title", `${title} | 3D Unity`);
+    setMetaTag("property", "twitter:title", `${title} | 3D Unity`);
+
+    if (image) {
+      setMetaTag("property", "og:image", image);
+      setMetaTag("property", "twitter:image", image);
+    }
+  }, [title, description, keywords, image]);
 
   return null;
 };
