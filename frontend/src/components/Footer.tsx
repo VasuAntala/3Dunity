@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, Instagram, Youtube, Linkedin, Facebook, ArrowRight, Check } from "./icons";
+import logo from "../assets/logo.jpg";
 
 export const Footer: React.FC = () => {
   const [email, setEmail] = useState("");
@@ -21,24 +22,17 @@ export const Footer: React.FC = () => {
           {/* Col 1: Brand Info */}
           <div className="col-lg-3 col-md-6">
             <Link to="/" style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none", marginBottom: "16px" }}>
-              <div style={{ width: "34px", height: "34px" }}>
-                <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
-                  <polygon points="20,4 36,32 4,32" fill="url(#footer-prism1)" />
-                  <polygon points="20,4 20,32 4,32" fill="url(#footer-prism2)" opacity="0.85" />
-                  <polygon points="20,16 30,32 10,32" fill="#ffffff" opacity="0.3" />
-                  <defs>
-                    <linearGradient id="footer-prism1" x1="4" y1="4" x2="36" y2="32" gradientUnits="userSpaceOnUse">
-                      <stop stopColor="#00b4d8" />
-                      <stop offset="0.5" stopColor="#0084ff" />
-                      <stop offset="1" stopColor="#10b981" />
-                    </linearGradient>
-                    <linearGradient id="footer-prism2" x1="4" y1="4" x2="20" y2="32" gradientUnits="userSpaceOnUse">
-                      <stop stopColor="#0284c7" />
-                      <stop offset="1" stopColor="#0f172a" />
-                    </linearGradient>
-                  </defs>
-                </svg>
-              </div>
+              <img
+                src={logo}
+                alt="3D Unity"
+                style={{
+                  width: "42px",
+                  height: "42px",
+                  borderRadius: "8px",
+                  objectFit: "cover",
+                  flexShrink: 0,
+                }}
+              />
               <div style={{ display: "flex", alignItems: "baseline" }}>
                 <span style={{ fontSize: "1.5rem", fontWeight: 800, color: "#ffffff", letterSpacing: "-0.03em" }}>3D</span>
                 <span style={{ fontSize: "1.5rem", fontWeight: 700, color: "#00b4d8", letterSpacing: "-0.02em" }}>unity</span>
