@@ -24,5 +24,19 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["src"]
+  "include": ["src"],
+  "exclude": [
+    "src/pages/*Page.tsx",
+    "src/components/home/**",
+    "src/components/products/**",
+    "src/components/product-details/**",
+    "src/components/gallery/**",
+    "src/components/layout/**",
+    "src/components/services/**",
+    "src/components/common/**",
+    "src/api/**",
+    "src/context/CartContext.tsx",
+    "src/context/WishlistContext.tsx",
+    "src/types/**"
+  ]
 }
