@@ -1,6 +1,7 @@
 import React from "react";
 import { NavLink, Link, Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import logo from "../assets/logo.jpg";
 import {
   Box,
   Layers,
@@ -43,17 +44,17 @@ export const AdminLayout: React.FC = () => {
         {/* Admin Brand */}
         <div style={{ padding: "24px 20px", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-            <div style={{ width: "32px", height: "32px" }}>
-              <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
-                <polygon points="20,4 36,32 4,32" fill="url(#adm-prism)" />
-                <defs>
-                  <linearGradient id="adm-prism" x1="4" y1="4" x2="36" y2="32" gradientUnits="userSpaceOnUse">
-                    <stop stopColor="#00b4d8" />
-                    <stop offset="1" stopColor="#0084ff" />
-                  </linearGradient>
-                </defs>
-              </svg>
-            </div>
+            <img
+              src={logo}
+              alt="3D Unity"
+              style={{
+                width: "40px",
+                height: "40px",
+                borderRadius: "8px",
+                objectFit: "cover",
+                flexShrink: 0,
+              }}
+            />
             <div>
               <div style={{ fontSize: "1.2rem", fontWeight: 800, color: "#ffffff", letterSpacing: "-0.02em" }}>
                 3D<span style={{ color: "#00b4d8" }}>unity</span>

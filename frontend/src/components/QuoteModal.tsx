@@ -13,7 +13,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, default
     name: "",
     phone: "",
     email: "",
-    inquiryType: "custom-print",
+    inquiryType: "custom",
     product: defaultProduct,
     material: "PLA",
     quantity: 1,
