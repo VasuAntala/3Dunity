@@ -13,6 +13,7 @@ import {
 } from "../components/icons";
 import { productsAPI, inquiriesAPI } from "../services/api";
 import { SEO } from "../components/SEO";
+import { PRODUCTS } from "../data/mockData";
 
 interface ProductDoc {
   _id: string;
@@ -58,12 +59,13 @@ export const ProductDetails: React.FC = () => {
       try {
         const res = await productsAPI.getBySlug(slug);
         const p = res.data;
+        if (!p) throw new Error("Product not found");
         setProduct(p);
 
-        const imgs = Array.isArray(p.images) && p.images.length > 0 ? p.images : ["https://via.placeholder.com/600x400?text=3D+Unity"];
+        const imgs = Array.isArray(p.images) && p.images.length > 0 ? p.images : ["/products/banana-bowl.png"];
         setSelectedImage(imgs[0]);
 
-        const cols = Array.isArray(p.colours) && p.colours.length > 0 ? p.colours : ["Default"];
+        const cols = Array.isArray(p.colours) && p.colours.length > 0 ? p.colours : ["Warm White", "Matte Charcoal"];
         setSelectedColor(cols[0]);
 
         const szs = Array.isArray(p.sizes) && p.sizes.length > 0 ? p.sizes : ["Standard"];
@@ -71,11 +73,32 @@ export const ProductDetails: React.FC = () => {
 
         // Load related
         const allRes = await productsAPI.getAll();
-        if (Array.isArray(allRes.data)) {
+        if (Array.isArray(allRes.data) && allRes.data.length > 0) {
           setRelatedProducts(allRes.data.filter((item: ProductDoc) => item.slug !== slug).slice(0, 5));
+        } else {
+          setRelatedProducts(PRODUCTS.filter((item) => item.slug !== slug).slice(0, 5) as any);
         }
       } catch (err: any) {
-        setError(err.response?.data?.message || "Product not found");
+        // Fallback to real product catalogue
+        const fallback = PRODUCTS.find(
+          (item) => item.slug === slug || item._id === slug || item.productId?.toLowerCase() === slug.toLowerCase()
+        );
+        if (fallback) {
+          const p: any = {
+            ...fallback,
+            colours: fallback.colors?.map((c) => c.name) || ["Warm White", "Matte Charcoal", "Terracotta"],
+          };
+          setProduct(p);
+          const imgs = Array.isArray(p.images) && p.images.length > 0 ? p.images : ["/products/banana-bowl.png"];
+          setSelectedImage(imgs[0]);
+          const cols = Array.isArray(p.colours) && p.colours.length > 0 ? p.colours : ["Warm White"];
+          setSelectedColor(cols[0]);
+          const szs = Array.isArray(p.sizes) && p.sizes.length > 0 ? p.sizes : ["Standard"];
+          setSelectedSize(szs[0]);
+          setRelatedProducts(PRODUCTS.filter((item) => item.slug !== slug).slice(0, 5) as any);
+        } else {
+          setError(err.response?.data?.message || "Product not found");
+        }
       } finally {
         setLoading(false);
       }
@@ -141,7 +164,7 @@ export const ProductDetails: React.FC = () => {
   return (
     <div style={{ paddingBottom: "70px", paddingTop: "20px" }}>
       <SEO
-        title={`${product.name} | Custom 3D Printed`}
+        title={product.name}
         description={product.shortDescription || `${product.name} - Premium custom 3D printed model with multiple color and size options by 3D Unity.`}
         keywords={`${product.name}, 3D printed ${product.name}, buy ${product.name}, 3D printing Surat, ${catName}`}
         image={images[0]}

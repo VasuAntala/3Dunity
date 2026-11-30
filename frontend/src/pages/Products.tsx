@@ -11,12 +11,14 @@ import {
 } from "../components/icons";
 import { productsAPI, categoriesAPI } from "../services/api";
 import { SEO } from "../components/SEO";
+import { PRODUCTS, CATEGORIES } from "../data/mockData";
 
 interface ProductDoc {
   _id: string;
   name: string;
   slug: string;
   category?: { _id: string; name: string; slug: string } | string;
+  categorySlug?: string;
   price?: number;
   originalPrice?: number;
   discount?: string;
@@ -67,10 +69,14 @@ export const Products: React.FC = () => {
           productsAPI.getAll(),
           categoriesAPI.getAll(),
         ]);
-        setProducts(Array.isArray(prodRes.data) ? prodRes.data : []);
-        setCategories(Array.isArray(catRes.data) ? catRes.data : []);
+        const fetchedProducts = Array.isArray(prodRes.data) && prodRes.data.length > 0 ? prodRes.data : (PRODUCTS as any);
+        const fetchedCategories = Array.isArray(catRes.data) && catRes.data.length > 0 ? catRes.data : (CATEGORIES as any);
+        setProducts(fetchedProducts);
+        setCategories(fetchedCategories);
       } catch (err) {
-        console.error("Failed to load products/categories", err);
+        console.error("Failed to load products/categories, using real catalogue data", err);
+        setProducts(PRODUCTS as any);
+        setCategories(CATEGORIES as any);
       } finally {
         setLoading(false);
       }
@@ -107,7 +113,9 @@ export const Products: React.FC = () => {
 
   const filteredProducts = useMemo(() => {
     return products.filter((p) => {
-      const catSlug = typeof p.category === "object" && p.category !== null ? p.category.slug : "";
+      const catSlug = typeof p.category === "object" && p.category !== null 
+        ? p.category.slug 
+        : (p.categorySlug || (typeof p.category === "string" ? p.category.toLowerCase().replace(/\s+/g, '-') : ""));
       if (selectedCategory !== "all" && catSlug !== selectedCategory) {
         return false;
       }
@@ -140,7 +148,7 @@ export const Products: React.FC = () => {
   return (
     <div style={{ paddingBottom: "70px", paddingTop: "20px" }}>
       <SEO
-        title="Explore 3D Printed Products, Home Decor & Gadgets"
+        title="Products & Catalogue"
         description="Browse 3D Unity's catalog of precision 3D printed home decor, desk accessories, artistic sculptures, statues, and customized gifts. Customizable sizes, materials and colors."
         keywords="buy 3D printed products, home decor 3D printing, 3D printed statues Surat, desk organizer 3D, banana bowl, elephant family sculpture, hoodie pen holder, custom gifts 3D India"
       />

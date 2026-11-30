@@ -1,19 +1,22 @@
 export interface Product {
   _id: string;
+  productId?: string;
   name: string;
   slug: string;
   category: string;
   categorySlug: string;
+  subcategory?: string;
   price: number;
   originalPrice?: number;
   discount?: string;
   rating: number;
   reviewsCount: number;
-  badge?: "Bestseller" | "Customised" | "Popular" | "New";
+  badge?: "Bestseller" | "Customised" | "Popular" | "New" | string | null;
   shortDescription: string;
   description: string;
   images: string[];
   materials: string[];
+  material?: string;
   sizes: string[];
   colors: { name: string; hex: string }[];
   inStock: boolean;
@@ -27,6 +30,10 @@ export interface Product {
     surfaceFinish: string;
     durability: string;
     usage: string;
+    waterproof?: string;
+    dimensions?: string;
+    weight?: string;
+    productionTime?: string;
   };
 }
 
@@ -40,496 +47,1024 @@ export interface CategoryItem {
 }
 
 export const CATEGORIES: CategoryItem[] = [
-  { id: "all", name: "All Products", slug: "all", count: 124, iconName: "Grid", description: "Explore entire catalogue" },
-  { id: "decor", name: "Home Decor", slug: "home-decor", count: 28, iconName: "Box", description: "Vases, lamps, sculptures & wall art" },
+  { id: "all", name: "All Products", slug: "all", count: 15, iconName: "Grid", description: "Explore entire catalogue" },
+  { id: "decor", name: "Home Decor", slug: "home-decor", count: 11, iconName: "Box", description: "Vases, sculptures, bowls & artistic accents" },
+  { id: "religious", name: "Religious Decor", slug: "religious-decor", count: 3, iconName: "Sparkles", description: "Idols, puja accessories & divine statues" },
+  { id: "stationery", name: "Stationery & Office", slug: "stationery-office", count: 1, iconName: "Sliders", description: "Desk organizers & creative pen holders" },
   { id: "gifts", name: "Personalized Gifts", slug: "personalized-gifts", count: 18, iconName: "Heart", description: "Keychains, lithophanes & bespoke items" },
-  { id: "toys", name: "Toys & Figures", slug: "toys-figures", count: 22, iconName: "Sparkles", description: "Anime figures, astronauts & gaming gear" },
   { id: "architecture", name: "Architectural Models", slug: "architectural-models", count: 14, iconName: "Layers", description: "Scale buildings, site plans & layouts" },
-  { id: "engineering", name: "Engineering Parts", slug: "engineering-parts", count: 16, iconName: "Sliders", description: "Gears, functional brackets & prototypes" },
-  { id: "utility", name: "Utility Products", slug: "utility-products", count: 11, iconName: "Shield", description: "Stands, organizers & daily accessories" },
-  { id: "more", name: "More Categories", slug: "more", count: 15, iconName: "ArrowRight", description: "Custom commissioned creations" },
+  { id: "engineering", name: "Engineering Parts", slug: "engineering-parts", count: 16, iconName: "Shield", description: "Gears, functional brackets & prototypes" },
 ];
 
 export const PRODUCTS: Product[] = [
   {
-    _id: "prod-1",
-    name: "Geometric Deer Sculpture",
-    slug: "geometric-deer-sculpture",
-    category: "Home Decor",
-    categorySlug: "home-decor",
-    price: 1299,
-    originalPrice: 1699,
-    discount: "23% OFF",
-    rating: 4.8,
-    reviewsCount: 72,
-    badge: "Customised",
-    shortDescription: "A beautifully designed geometric deer sculpture, 3D printed with high precision.",
-    description: "The Geometric Deer Sculpture is a modern and elegant piece of art, crafted using advanced 3D printing technology. Its unique low-poly design adds a contemporary touch to any space, making it a perfect addition to your home, office, or as a thoughtful gift.",
-    images: [
-      "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80",
+    "_id": "real-prod-1",
+    "productId": "BB001",
+    "name": "Banana Bowl",
+    "slug": "banana-bowl",
+    "category": "Home Decor",
+    "categorySlug": "home-decor",
+    "subcategory": "Fruit Bowl",
+    "price": 899,
+    "originalPrice": 1168,
+    "discount": "23% OFF",
+    "rating": 4.8,
+    "reviewsCount": 18,
+    "badge": "Bestseller",
+    "shortDescription": "A unique 3D printed banana-shaped bowl, perfect for decoration and everyday use.",
+    "description": "A unique 3D printed banana-shaped bowl, perfect for decoration and everyday use. Crafted with precision 3D printing technology, offering stunning aesthetics, durable build, and custom options.",
+    "images": [
+      "/products/banana-bowl.png"
     ],
-    materials: ["PLA", "Resin"],
-    sizes: ["Small (15 cm)", "Medium (25 cm)", "Large (35 cm)"],
-    colors: [
-      { name: "White", hex: "#FFFFFF" },
-      { name: "Matte Black", hex: "#1E293B" },
-      { name: "Charcoal", hex: "#475569" },
-      { name: "Warm Beige", hex: "#E2D9CC" },
-      { name: "Sage Green", hex: "#94A388" },
+    "materials": [
+      "PLA",
+      "Marble PLA",
+      "PETG"
     ],
-    inStock: true,
-    isCustomizable: true,
-    featured: true,
-    specs: {
-      material: "High-Grade Eco PLA",
-      technology: "FDM Precision 3D Printing",
-      layerHeight: "0.16 mm",
-      infill: "18% Gyroid",
-      surfaceFinish: "Matte Satin Finish",
-      durability: "High Impact Resistant",
-      usage: "Indoor Living, Office Decor",
-    },
+    "material": "PLA",
+    "sizes": [
+      "Standard",
+      "Large",
+      "Custom"
+    ],
+    "colors": [
+      {
+        "name": "Warm White",
+        "hex": "#F8FAFC"
+      },
+      {
+        "name": "Matte Charcoal",
+        "hex": "#1E293B"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#E07A5F"
+      },
+      {
+        "name": "Golden Bronze",
+        "hex": "#D4AF37"
+      }
+    ],
+    "inStock": true,
+    "isCustomizable": true,
+    "featured": true,
+    "specs": {
+      "material": "PLA",
+      "technology": "FDM Precision Extrusion",
+      "layerHeight": "0.12mm Ultra-Fine",
+      "infill": "20% Gyroid Structural Infill",
+      "surfaceFinish": "STANDARD 3D PRINTED FINISH",
+      "durability": "High Impact Rigidity",
+      "usage": "Indoor Decor & Display",
+      "waterproof": "WATER RESISTANT - WIPE CLEAN WITH A DAMP CLOTH",
+      "dimensions": "Custom / As specified",
+      "weight": "Lightweight & Sturdy",
+      "productionTime": "1-3 Business Days"
+    }
   },
   {
-    _id: "prod-2",
-    name: "Miniature House Model",
-    slug: "miniature-house-model",
-    category: "Architectural Models",
-    categorySlug: "architectural-models",
-    price: 1499,
-    originalPrice: 1999,
-    discount: "25% OFF",
-    rating: 4.9,
-    reviewsCount: 86,
-    badge: "Bestseller",
-    shortDescription: "Precision scaled multi-story villa architectural model with internal lighting.",
-    description: "Built for architects, builders, and hobbyists. Each miniature villa model is precisely rendered from digital CAD blueprints and layered with micron-level accuracy.",
-    images: [
-      "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
+    "_id": "real-prod-2",
+    "productId": "RCS001",
+    "name": "Romantic Coupal Statue",
+    "slug": "romantic-coupal-statue",
+    "category": "Home Decor",
+    "categorySlug": "home-decor",
+    "subcategory": "Couple Statue / Romantic Decore",
+    "price": 539,
+    "originalPrice": 700,
+    "discount": "23% OFF",
+    "rating": 4.9,
+    "reviewsCount": 25,
+    "badge": "Popular",
+    "shortDescription": "A beautiful 3D printed couple statue symbolizing love and togetherness, perfect for home decor or gifting.",
+    "description": "A beautiful 3D printed couple statue symbolizing love and togetherness, perfect for home decor or gifting. Crafted with precision 3D printing technology, offering stunning aesthetics, durable build, and custom options.",
+    "images": [
+      "/products/romantic-coupal-statue.png"
     ],
-    materials: ["PLA", "Resin"],
-    sizes: ["1:100 Scale", "1:50 Scale"],
-    colors: [
-      { name: "Pure White", hex: "#FFFFFF" },
-      { name: "Natural Timber", hex: "#C8A165" },
+    "materials": [
+      "PLA",
+      "Marble PLA",
+      "PETG"
     ],
-    inStock: true,
-    isCustomizable: true,
-    featured: true,
-    specs: {
-      material: "Tough Architectural Resin & PLA",
-      technology: "SLA / FDM Hybrid",
-      layerHeight: "0.1 mm",
-      infill: "20%",
-      surfaceFinish: "Smooth Matte Primer",
-      durability: "Rigid Structural",
-      usage: "Client Presentations, Real Estate Displays",
-    },
+    "material": "PLA",
+    "sizes": [
+      "Standard",
+      "Large",
+      "Custom"
+    ],
+    "colors": [
+      {
+        "name": "Warm White",
+        "hex": "#F8FAFC"
+      },
+      {
+        "name": "Matte Charcoal",
+        "hex": "#1E293B"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#E07A5F"
+      },
+      {
+        "name": "Golden Bronze",
+        "hex": "#D4AF37"
+      }
+    ],
+    "inStock": true,
+    "isCustomizable": true,
+    "featured": true,
+    "specs": {
+      "material": "PLA",
+      "technology": "FDM Precision Extrusion",
+      "layerHeight": "0.12mm Ultra-Fine",
+      "infill": "20% Gyroid Structural Infill",
+      "surfaceFinish": "STANDARD 3D PRINTED FINISH",
+      "durability": "High Impact Rigidity",
+      "usage": "Indoor Decor & Display",
+      "waterproof": "WATER RESISTANT - WIPE CLEAN WITH A DAMP CLOTH",
+      "dimensions": "Custom / As specified",
+      "weight": "Lightweight & Sturdy",
+      "productionTime": "1-3 Business Days"
+    }
   },
   {
-    _id: "prod-3",
-    name: "Astronaut Figurine",
-    slug: "astronaut-figurine",
-    category: "Toys & Figures",
-    categorySlug: "toys-figures",
-    price: 899,
-    originalPrice: 1199,
-    discount: "25% OFF",
-    rating: 4.7,
-    reviewsCount: 95,
-    badge: "Popular",
-    shortDescription: "Cosmic explorer desk ornament with reflective gold visor accent.",
-    description: "An inspiring companion for your desk or study setup. Capturing the wonder of space exploration with high detail helmet gear and backpack pack modules.",
-    images: [
-      "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80",
+    "_id": "real-prod-3",
+    "productId": "EF001",
+    "name": "Elephant Family",
+    "slug": "elephant-family",
+    "category": "Home Decor",
+    "categorySlug": "home-decor",
+    "subcategory": "Animal Decore / Decorative Sculpture",
+    "price": 299,
+    "originalPrice": 388,
+    "discount": "23% OFF",
+    "rating": 5.0,
+    "reviewsCount": 32,
+    "badge": "New",
+    "shortDescription": "A beautiful 3D printed elephant family sculpture symbolizing love, unity and family bonding, perfect for home decor and gifting.",
+    "description": "A beautiful 3D printed elephant family sculpture symbolizing love, unity and family bonding, perfect for home decor and gifting. Crafted with precision 3D printing technology, offering stunning aesthetics, durable build, and custom options.",
+    "images": [
+      "/products/elephant-family.png"
     ],
-    materials: ["PLA", "Resin"],
-    sizes: ["Compact (12 cm)", "Standard (18 cm)"],
-    colors: [
-      { name: "NASA White", hex: "#F8FAFC" },
-      { name: "Lunar Grey", hex: "#64748B" },
+    "materials": [
+      "PLA",
+      "Marble PLA",
+      "PETG"
     ],
-    inStock: true,
-    isCustomizable: false,
-    featured: true,
-    specs: {
-      material: "Bio-sourced PLA+",
-      technology: "FDM Fine Layer",
-      layerHeight: "0.12 mm",
-      infill: "15%",
-      surfaceFinish: "Polished with Metallic Gold Accent",
-      durability: "Durable",
-      usage: "Desk Setup, Bookshelf",
-    },
+    "material": "PLA",
+    "sizes": [
+      "Standard",
+      "Large",
+      "Custom"
+    ],
+    "colors": [
+      {
+        "name": "Warm White",
+        "hex": "#F8FAFC"
+      },
+      {
+        "name": "Matte Charcoal",
+        "hex": "#1E293B"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#E07A5F"
+      },
+      {
+        "name": "Golden Bronze",
+        "hex": "#D4AF37"
+      }
+    ],
+    "inStock": true,
+    "isCustomizable": true,
+    "featured": true,
+    "specs": {
+      "material": "PLA",
+      "technology": "FDM Precision Extrusion",
+      "layerHeight": "0.12mm Ultra-Fine",
+      "infill": "20% Gyroid Structural Infill",
+      "surfaceFinish": "STANDARD 3D PRINTED FINISH",
+      "durability": "High Impact Rigidity",
+      "usage": "Indoor Decor & Display",
+      "waterproof": "WATER RESISTANT - WIPE CLEAN WITH A DAMP CLOTH",
+      "dimensions": "Custom / As specified",
+      "weight": "Lightweight & Sturdy",
+      "productionTime": "1-3 Business Days"
+    }
   },
   {
-    _id: "prod-4",
-    name: "Mechanical Gear Set (Functional)",
-    slug: "mechanical-gear-set",
-    category: "Engineering Parts",
-    categorySlug: "engineering-parts",
-    price: 499,
-    originalPrice: 699,
-    discount: "28% OFF",
-    rating: 4.6,
-    reviewsCount: 61,
-    shortDescription: "Smooth interlocking planetary gear mechanism for engineers and kinetic art lovers.",
-    description: "Demonstrating the power of additive manufacturing. Interlocking bevel and spur gears that rotate with silky smooth precision right off the print bed.",
-    images: [
-      "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=800&q=80",
+    "_id": "real-prod-4",
+    "productId": "HPH001",
+    "name": "Hoodie Pen Holder",
+    "slug": "hoodie-pen-holder",
+    "category": "Stationery & Office",
+    "categorySlug": "stationery-office",
+    "subcategory": "Creative Pen Holder",
+    "price": 465,
+    "originalPrice": 604,
+    "discount": "23% OFF",
+    "rating": 4.8,
+    "reviewsCount": 39,
+    "badge": "Customised",
+    "shortDescription": "A creative hoodie-shaped 3D printed pen holder designed to organize pens and stationery while adding a fun and stylish touch to your desk.",
+    "description": "A creative hoodie-shaped 3D printed pen holder designed to organize pens and stationery while adding a fun and stylish touch to your desk. Crafted with precision 3D printing technology, offering stunning aesthetics, durable build, and custom options.",
+    "images": [
+      "/products/hoodie-pen-holder.png"
     ],
-    materials: ["PETG", "ABS"],
-    sizes: ["Standard (10 cm)", "Large (16 cm)"],
-    colors: [
-      { name: "Engineering Blue", hex: "#0284C7" },
-      { name: "Industrial Grey", hex: "#475569" },
+    "materials": [
+      "PLA",
+      "Marble PLA",
+      "PETG"
     ],
-    inStock: true,
-    isCustomizable: true,
-    featured: true,
-    specs: {
-      material: "High-Strength PETG",
-      technology: "Precision FDM",
-      layerHeight: "0.2 mm",
-      infill: "40% Triangular",
-      surfaceFinish: "Engineered Low-Friction",
-      durability: "High Wear Resistance",
-      usage: "Robotics, Prototyping, Fidget Kinetic",
-    },
+    "material": "PLA",
+    "sizes": [
+      "Standard",
+      "Large",
+      "Custom"
+    ],
+    "colors": [
+      {
+        "name": "Warm White",
+        "hex": "#F8FAFC"
+      },
+      {
+        "name": "Matte Charcoal",
+        "hex": "#1E293B"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#E07A5F"
+      },
+      {
+        "name": "Golden Bronze",
+        "hex": "#D4AF37"
+      }
+    ],
+    "inStock": true,
+    "isCustomizable": true,
+    "featured": true,
+    "specs": {
+      "material": "PLA",
+      "technology": "FDM Precision Extrusion",
+      "layerHeight": "0.12mm Ultra-Fine",
+      "infill": "20% Gyroid Structural Infill",
+      "surfaceFinish": "STANDARD 3D PRINTED FINISH",
+      "durability": "High Impact Rigidity",
+      "usage": "Indoor Decor & Display",
+      "waterproof": "WATER RESISTANT - WIPE CLEAN WITH A DAMP CLOTH",
+      "dimensions": "Custom / As specified",
+      "weight": "Lightweight & Sturdy",
+      "productionTime": "1-3 Business Days"
+    }
   },
   {
-    _id: "prod-5",
-    name: "Spiral Design Parametric Vase",
-    slug: "spiral-design-vase",
-    category: "Home Decor",
-    categorySlug: "home-decor",
-    price: 699,
-    originalPrice: 999,
-    discount: "30% OFF",
-    rating: 4.8,
-    reviewsCount: 72,
-    badge: "Popular",
-    shortDescription: "Generative spiral twisted vase with mesmerizing organic ridges.",
-    description: "A showpiece of computational design. Printed with zero support using spiral vase mode, producing a continuous, seamless, and waterproof organic structure.",
-    images: [
-      "https://images.unsplash.com/photo-1581783342308-f792dbdd27c5?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1616046229478-9901c5536a45?auto=format&fit=crop&w=800&q=80",
+    "_id": "real-prod-5",
+    "productId": "HJS001",
+    "name": "Hanuman Ji Statue",
+    "slug": "hanuman-ji-statue",
+    "category": "Religious Decor",
+    "categorySlug": "religious-decor",
+    "subcategory": "Hanuman Idol",
+    "price": 479,
+    "originalPrice": 622,
+    "discount": "23% OFF",
+    "rating": 4.9,
+    "reviewsCount": 46,
+    "badge": "Bestseller",
+    "shortDescription": "A beautifully designed 3D printed Hanuman Ji statue, perfect for devotional decor and adding a spiritual touch to your home.",
+    "description": "A beautifully designed 3D printed Hanuman Ji statue, perfect for devotional decor and adding a spiritual touch to your home. Crafted with precision 3D printing technology, offering stunning aesthetics, durable build, and custom options.",
+    "images": [
+      "/products/hanuman-ji-statue.png"
     ],
-    materials: ["PLA", "PETG"],
-    sizes: ["Medium (20 cm)", "Tall (28 cm)"],
-    colors: [
-      { name: "Vibrant Orange", hex: "#EA580C" },
-      { name: "Electric Cyan", hex: "#06B6D4" },
-      { name: "Pure White", hex: "#FFFFFF" },
+    "materials": [
+      "PLA",
+      "Marble PLA",
+      "PETG"
     ],
-    inStock: true,
-    isCustomizable: true,
-    featured: true,
-    specs: {
-      material: "Gloss Translucent PLA",
-      technology: "Continuous Spiral Mode",
-      layerHeight: "0.24 mm Wide Extrusion",
-      infill: "100% Solid Single Perimeter",
-      surfaceFinish: "High Gloss Ribbed",
-      durability: "Lightweight & Flexible",
-      usage: "Dried Florals, Table Centrepiece",
-    },
+    "material": "PLA",
+    "sizes": [
+      "Standard",
+      "Large",
+      "Custom"
+    ],
+    "colors": [
+      {
+        "name": "Warm White",
+        "hex": "#F8FAFC"
+      },
+      {
+        "name": "Matte Charcoal",
+        "hex": "#1E293B"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#E07A5F"
+      },
+      {
+        "name": "Golden Bronze",
+        "hex": "#D4AF37"
+      }
+    ],
+    "inStock": true,
+    "isCustomizable": true,
+    "featured": true,
+    "specs": {
+      "material": "PLA",
+      "technology": "FDM Precision Extrusion",
+      "layerHeight": "0.12mm Ultra-Fine",
+      "infill": "20% Gyroid Structural Infill",
+      "surfaceFinish": "STANDARD 3D PRINTED FINISH",
+      "durability": "High Impact Rigidity",
+      "usage": "Indoor Decor & Display",
+      "waterproof": "WATER RESISTANT - WIPE CLEAN WITH A DAMP CLOTH",
+      "dimensions": "Custom / As specified",
+      "weight": "Lightweight & Sturdy",
+      "productionTime": "1-3 Business Days"
+    }
   },
   {
-    _id: "prod-6",
-    name: "Lattice Table Lamp",
-    slug: "lattice-table-lamp",
-    category: "Home Decor",
-    categorySlug: "home-decor",
-    price: 1899,
-    originalPrice: 2499,
-    discount: "24% OFF",
-    rating: 4.9,
-    reviewsCount: 40,
-    badge: "Bestseller",
-    shortDescription: "Intricate voronoi lattice shade casting warm geometrical shadows.",
-    description: "Elevate your ambient lighting with our algorithmically generated lattice table lamp. Designed specifically to diffuse warm LED light through complex geometric apertures.",
-    images: [
-      "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=800&q=80",
+    "_id": "real-prod-6",
+    "productId": "LJS001",
+    "name": "Lakshmi Ji Statue",
+    "slug": "lakshmi-ji-statue",
+    "category": "Religious Decor",
+    "categorySlug": "religious-decor",
+    "subcategory": "Lakshmi Idol",
+    "price": 899,
+    "originalPrice": 1168,
+    "discount": "23% OFF",
+    "rating": 5.0,
+    "reviewsCount": 53,
+    "badge": "Popular",
+    "shortDescription": "A beautiful 3D printed Lakshmi Ji statue symbolizing prosperity, blessings and abundance, perfect for your home temple and festive decor.",
+    "description": "A beautiful 3D printed Lakshmi Ji statue symbolizing prosperity, blessings and abundance, perfect for your home temple and festive decor. Crafted with precision 3D printing technology, offering stunning aesthetics, durable build, and custom options.",
+    "images": [
+      "/products/lakshmi-ji-statue.png"
     ],
-    materials: ["PLA"],
-    sizes: ["Standard 22 cm height"],
-    colors: [
-      { name: "Ivory Warm", hex: "#FFFBEB" },
-      { name: "Charcoal Black", hex: "#1E293B" },
+    "materials": [
+      "PLA",
+      "Marble PLA",
+      "PETG"
     ],
-    inStock: true,
-    isCustomizable: true,
-    featured: false,
-    specs: {
-      material: "Diffusing Heat-Resistant PLA",
-      technology: "FDM Voronoi Slicing",
-      layerHeight: "0.18 mm",
-      infill: "100% Perimeter",
-      surfaceFinish: "Soft Matte",
-      durability: "Stable Rigid",
-      usage: "Bedside Lamp, Living Room Accent",
-    },
+    "material": "PLA",
+    "sizes": [
+      "Standard",
+      "Large",
+      "Custom"
+    ],
+    "colors": [
+      {
+        "name": "Warm White",
+        "hex": "#F8FAFC"
+      },
+      {
+        "name": "Matte Charcoal",
+        "hex": "#1E293B"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#E07A5F"
+      },
+      {
+        "name": "Golden Bronze",
+        "hex": "#D4AF37"
+      }
+    ],
+    "inStock": true,
+    "isCustomizable": true,
+    "featured": true,
+    "specs": {
+      "material": "PLA",
+      "technology": "FDM Precision Extrusion",
+      "layerHeight": "0.12mm Ultra-Fine",
+      "infill": "20% Gyroid Structural Infill",
+      "surfaceFinish": "STANDARD 3D PRINTED FINISH",
+      "durability": "High Impact Rigidity",
+      "usage": "Indoor Decor & Display",
+      "waterproof": "WATER RESISTANT - WIPE CLEAN WITH A DAMP CLOTH",
+      "dimensions": "Custom / As specified",
+      "weight": "Lightweight & Sturdy",
+      "productionTime": "1-3 Business Days"
+    }
   },
   {
-    _id: "prod-7",
-    name: "Castle Model Fantasy Fortress",
-    slug: "castle-model",
-    category: "Architectural Models",
-    categorySlug: "architectural-models",
-    price: 2499,
-    originalPrice: 3200,
-    discount: "22% OFF",
-    rating: 4.8,
-    reviewsCount: 36,
-    shortDescription: "Gothic fortress model with detailed battlements, drawbridge & towers.",
-    description: "Every stone texture and window embrasure captured in microscopic precision. Designed for tabletop RPG campaigns, diorama creators, and architectural enthusiasts.",
-    images: [
-      "https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1599707367072-cd6ada2bc375?auto=format&fit=crop&w=800&q=80",
+    "_id": "real-prod-7",
+    "productId": "LDH001",
+    "name": "Lotus Diya Holder",
+    "slug": "lotus-diya-holder",
+    "category": "Home Decor",
+    "categorySlug": "home-decor",
+    "subcategory": "Lotus Candle / Diya Holder",
+    "price": 199,
+    "originalPrice": 258,
+    "discount": "23% OFF",
+    "rating": 4.8,
+    "reviewsCount": 60,
+    "badge": "New",
+    "shortDescription": "A beautiful lotus-shaped 3D printed tealight holder designed to hold a tealight candle in its aluminium cup. Perfect for festive decoration, home decor and creating a warm and elegant ambience.",
+    "description": "A beautiful lotus-shaped 3D printed tealight holder designed to hold a tealight candle in its aluminium cup. Perfect for festive decoration, home decor and creating a warm and elegant ambience. Crafted with precision 3D printing technology, offering stunning aesthetics, durable build, and custom options.",
+    "images": [
+      "/products/lotus-diya-holder.png"
     ],
-    materials: ["PLA", "Resin"],
-    sizes: ["Large (24 x 20 x 18 cm)"],
-    colors: [
-      { name: "Stone Grey", hex: "#94A3B8" },
-      { name: "Sandstone", hex: "#D6D3D1" },
+    "materials": [
+      "PLA",
+      "Marble PLA",
+      "PETG"
     ],
-    inStock: true,
-    isCustomizable: true,
-    featured: false,
-    specs: {
-      material: "Stone-fill PLA Composite",
-      technology: "Dual Nozzle FDM",
-      layerHeight: "0.14 mm",
-      infill: "15%",
-      surfaceFinish: "Tactile Stone Texture",
-      durability: "Heavy Rigid",
-      usage: "Diorama, Tabletop Gaming, Collectible",
-    },
+    "material": "PLA",
+    "sizes": [
+      "Standard",
+      "Large",
+      "Custom"
+    ],
+    "colors": [
+      {
+        "name": "Warm White",
+        "hex": "#F8FAFC"
+      },
+      {
+        "name": "Matte Charcoal",
+        "hex": "#1E293B"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#E07A5F"
+      },
+      {
+        "name": "Golden Bronze",
+        "hex": "#D4AF37"
+      }
+    ],
+    "inStock": true,
+    "isCustomizable": true,
+    "featured": false,
+    "specs": {
+      "material": "PLA",
+      "technology": "FDM Precision Extrusion",
+      "layerHeight": "0.12mm Ultra-Fine",
+      "infill": "20% Gyroid Structural Infill",
+      "surfaceFinish": "STANDARD 3D PRINTED FINISH",
+      "durability": "High Impact Rigidity",
+      "usage": "Indoor Decor & Display",
+      "waterproof": "WATER RESISTANT - WIPE CLEAN WITH A DAMP CLOTH",
+      "dimensions": "Custom / As specified",
+      "weight": "Lightweight & Sturdy",
+      "productionTime": "1-3 Business Days"
+    }
   },
   {
-    _id: "prod-8",
-    name: "Classic Bust Sculpture",
-    slug: "classic-bust-sculpture",
-    category: "Home Decor",
-    categorySlug: "home-decor",
-    price: 1799,
-    originalPrice: 2299,
-    discount: "21% OFF",
-    rating: 4.7,
-    reviewsCount: 59,
-    shortDescription: "Museum-replica neoclassical bust with flawless surface contours.",
-    description: "Digital photogrammetry scan recreation of classical Hellenistic sculpture. 3D printed with premium marble-infused polymer to evoke timeless classical antiquity.",
-    images: [
-      "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=800&q=80",
+    "_id": "real-prod-8",
+    "productId": "LDH002",
+    "name": "Lotus Diya Holder (Deluxe)",
+    "slug": "lotus-diya-holder-2",
+    "category": "Home Decor",
+    "categorySlug": "home-decor",
+    "subcategory": "Lotus Candle / Diya Holder",
+    "price": 249,
+    "originalPrice": 323,
+    "discount": "23% OFF",
+    "rating": 4.9,
+    "reviewsCount": 22,
+    "badge": "Customised",
+    "shortDescription": "A beautiful lotus-shaped 3D printed tealight holder designed to hold a tealight candle in its aluminium cup. Perfect for festive decoration, home decor and creating a warm and elegant ambience.",
+    "description": "A beautiful lotus-shaped 3D printed tealight holder designed to hold a tealight candle in its aluminium cup. Perfect for festive decoration, home decor and creating a warm and elegant ambience. Crafted with precision 3D printing technology, offering stunning aesthetics, durable build, and custom options.",
+    "images": [
+      "/products/lotus-diya-holder-2.png"
     ],
-    materials: ["Marble PLA", "Resin"],
-    sizes: ["Height 20 cm", "Height 30 cm"],
-    colors: [
-      { name: "Carrara White", hex: "#F8FAFC" },
-      { name: "Bronze Verdigris", hex: "#854D0E" },
+    "materials": [
+      "PLA",
+      "Marble PLA",
+      "PETG"
     ],
-    inStock: true,
-    isCustomizable: false,
-    featured: false,
-    specs: {
-      material: "Marble Composite PLA",
-      technology: "Ultra-Fine Layer FDM",
-      layerHeight: "0.1 mm",
-      infill: "20%",
-      surfaceFinish: "Satin Honed Finish",
-      durability: "Solid Display Weight",
-      usage: "Art Studio, Luxury Living Room",
-    },
+    "material": "PLA",
+    "sizes": [
+      "Standard",
+      "Large",
+      "Custom"
+    ],
+    "colors": [
+      {
+        "name": "Warm White",
+        "hex": "#F8FAFC"
+      },
+      {
+        "name": "Matte Charcoal",
+        "hex": "#1E293B"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#E07A5F"
+      },
+      {
+        "name": "Golden Bronze",
+        "hex": "#D4AF37"
+      }
+    ],
+    "inStock": true,
+    "isCustomizable": true,
+    "featured": false,
+    "specs": {
+      "material": "PLA",
+      "technology": "FDM Precision Extrusion",
+      "layerHeight": "0.12mm Ultra-Fine",
+      "infill": "20% Gyroid Structural Infill",
+      "surfaceFinish": "STANDARD 3D PRINTED FINISH",
+      "durability": "High Impact Rigidity",
+      "usage": "Indoor Decor & Display",
+      "waterproof": "WATER RESISTANT - WIPE CLEAN WITH A DAMP CLOTH",
+      "dimensions": "Custom / As specified",
+      "weight": "Lightweight & Sturdy",
+      "productionTime": "1-3 Business Days"
+    }
   },
   {
-    _id: "prod-9",
-    name: "Custom Name Keychain",
-    slug: "custom-name-keychain",
-    category: "Personalized Gifts",
-    categorySlug: "personalized-gifts",
-    price: 299,
-    originalPrice: 499,
-    discount: "40% OFF",
-    rating: 4.8,
-    reviewsCount: 210,
-    badge: "Customised",
-    shortDescription: "Personalized embossed typography keychain with dual-tone ring.",
-    description: "Give a gift that feels personal. We model your custom text in bold 3D lettering and print it in high-density polymer with rounded comfort corners.",
-    images: [
-      "https://images.unsplash.com/photo-1614036417651-efe5912149d8?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80",
+    "_id": "real-prod-9",
+    "productId": "PHBS001",
+    "name": "Praying Hands Buddha Scuipture",
+    "slug": "praying-hands-buddha-scuipture",
+    "category": "Home Decor",
+    "categorySlug": "home-decor",
+    "subcategory": "Buddha Decor",
+    "price": 819,
+    "originalPrice": 1064,
+    "discount": "23% OFF",
+    "rating": 5.0,
+    "reviewsCount": 29,
+    "badge": null,
+    "shortDescription": "A beautifully designed 3D printed praying hands sculpture, perfect for home decor, meditation spaces and creating a peaceful, elegant ambience. Its minimal design adds a spiritual and stylish touch to any space.",
+    "description": "A beautifully designed 3D printed praying hands sculpture, perfect for home decor, meditation spaces and creating a peaceful, elegant ambience. Its minimal design adds a spiritual and stylish touch to any space. Crafted with precision 3D printing technology, offering stunning aesthetics, durable build, and custom options.",
+    "images": [
+      "/products/praying-hands-buddha-scuipture.png"
     ],
-    materials: ["PLA"],
-    sizes: ["Length 7-9 cm"],
-    colors: [
-      { name: "Gold on Black", hex: "#CA8A04" },
-      { name: "Silver on Navy", hex: "#94A3B8" },
-      { name: "Ruby on White", hex: "#DC2626" },
+    "materials": [
+      "PLA",
+      "Marble PLA",
+      "PETG"
     ],
-    inStock: true,
-    isCustomizable: true,
-    featured: false,
-    specs: {
-      material: "Tough PLA Pro",
-      technology: "Color-Change FDM",
-      layerHeight: "0.16 mm",
-      infill: "100% Solid",
-      surfaceFinish: "Embossed Tactile",
-      durability: "Pocket & Drop Proof",
-      usage: "Car Keys, Backpack Zipper, Birthday Gift",
-    },
+    "material": "PLA",
+    "sizes": [
+      "Standard",
+      "Large",
+      "Custom"
+    ],
+    "colors": [
+      {
+        "name": "Warm White",
+        "hex": "#F8FAFC"
+      },
+      {
+        "name": "Matte Charcoal",
+        "hex": "#1E293B"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#E07A5F"
+      },
+      {
+        "name": "Golden Bronze",
+        "hex": "#D4AF37"
+      }
+    ],
+    "inStock": true,
+    "isCustomizable": true,
+    "featured": false,
+    "specs": {
+      "material": "PLA",
+      "technology": "FDM Precision Extrusion",
+      "layerHeight": "0.12mm Ultra-Fine",
+      "infill": "20% Gyroid Structural Infill",
+      "surfaceFinish": "STANDARD 3D PRINTED FINISH",
+      "durability": "High Impact Rigidity",
+      "usage": "Indoor Decor & Display",
+      "waterproof": "WATER RESISTANT - WIPE CLEAN WITH A DAMP CLOTH",
+      "dimensions": "Custom / As specified",
+      "weight": "Lightweight & Sturdy",
+      "productionTime": "1-3 Business Days"
+    }
   },
   {
-    _id: "prod-10",
-    name: "Gaming Controller Stand",
-    slug: "controller-stand",
-    category: "Utility Products",
-    categorySlug: "utility-products",
-    price: 599,
-    originalPrice: 899,
-    discount: "33% OFF",
-    rating: 4.7,
-    reviewsCount: 88,
-    badge: "Customised",
-    shortDescription: "Minimalist ergonomic stand compatible with PS5, Xbox & Switch controllers.",
-    description: "Keep your gaming desk clutter-free. Perfectly balanced center of gravity ensures your controllers stay secure and ready for the next session.",
-    images: [
-      "https://images.unsplash.com/photo-1600080972464-8e5f35f63d08?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1592840496694-26d035b52b48?auto=format&fit=crop&w=800&q=80",
+    "_id": "real-prod-10",
+    "productId": "BJS001",
+    "name": "Bow Jwellery Stand",
+    "slug": "bow-jwellery-stand",
+    "category": "Home Decor",
+    "categorySlug": "home-decor",
+    "subcategory": "Jwellery Holder",
+    "price": 499,
+    "originalPrice": 648,
+    "discount": "23% OFF",
+    "rating": 4.8,
+    "reviewsCount": 36,
+    "badge": null,
+    "shortDescription": "A cute bow-shaped 3D printed ring holder, perfect for storing and displaying rings. Its elegant and stylish design makes it a beautiful addition to your dressing table, vanity or bedroom decor.",
+    "description": "A cute bow-shaped 3D printed ring holder, perfect for storing and displaying rings. Its elegant and stylish design makes it a beautiful addition to your dressing table, vanity or bedroom decor. Crafted with precision 3D printing technology, offering stunning aesthetics, durable build, and custom options.",
+    "images": [
+      "/products/bow-jwellery-stand.png"
     ],
-    materials: ["PLA", "PETG"],
-    sizes: ["Universal Fit"],
-    colors: [
-      { name: "Stealth Black", hex: "#0F172A" },
-      { name: "Storm White", hex: "#F8FAFC" },
+    "materials": [
+      "PLA",
+      "Marble PLA",
+      "PETG"
     ],
-    inStock: true,
-    isCustomizable: true,
-    featured: false,
-    specs: {
-      material: "Impact PLA",
-      technology: "Structural FDM",
-      layerHeight: "0.2 mm",
-      infill: "25%",
-      surfaceFinish: "Matte Anti-Slip",
-      durability: "Heavy Base Stability",
-      usage: "Desk Setup, Gaming Station",
-    },
+    "material": "PLA",
+    "sizes": [
+      "Standard",
+      "Large",
+      "Custom"
+    ],
+    "colors": [
+      {
+        "name": "Warm White",
+        "hex": "#F8FAFC"
+      },
+      {
+        "name": "Matte Charcoal",
+        "hex": "#1E293B"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#E07A5F"
+      },
+      {
+        "name": "Golden Bronze",
+        "hex": "#D4AF37"
+      }
+    ],
+    "inStock": true,
+    "isCustomizable": true,
+    "featured": false,
+    "specs": {
+      "material": "PLA",
+      "technology": "FDM Precision Extrusion",
+      "layerHeight": "0.12mm Ultra-Fine",
+      "infill": "20% Gyroid Structural Infill",
+      "surfaceFinish": "STANDARD 3D PRINTED FINISH",
+      "durability": "High Impact Rigidity",
+      "usage": "Indoor Decor & Display",
+      "waterproof": "WATER RESISTANT - WIPE CLEAN WITH A DAMP CLOTH",
+      "dimensions": "Custom / As specified",
+      "weight": "Lightweight & Sturdy",
+      "productionTime": "1-3 Business Days"
+    }
   },
   {
-    _id: "prod-11",
-    name: "Honeycomb Desk Organizer",
-    slug: "desk-organizer",
-    category: "Utility Products",
-    categorySlug: "utility-products",
-    price: 699,
-    originalPrice: 999,
-    discount: "30% OFF",
-    rating: 4.7,
-    reviewsCount: 94,
-    shortDescription: "Geometric honeycomb cell pencil, brush, and tool storage desk caddy.",
-    description: "Organize your pens, stylus, paintbrushes, and cables in organic hexagonal compartments designed with optimal tilt angles for quick access.",
-    images: [
-      "https://images.unsplash.com/photo-1585336261026-6812852228ba?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=800&q=80",
+    "_id": "real-prod-11",
+    "productId": "LKDF001",
+    "name": "Little Krishna Decorative Figurine",
+    "slug": "little-krishna-decorative-figurine",
+    "category": "Home Decor",
+    "categorySlug": "home-decor",
+    "subcategory": "Krishna Decor",
+    "price": 289,
+    "originalPrice": 375,
+    "discount": "23% OFF",
+    "rating": 4.9,
+    "reviewsCount": 43,
+    "badge": null,
+    "shortDescription": "A beautiful 3D printed Little Krishna decorative figurine featuring a charming design and peacock feather detail. Perfect for home decor, gifting and adding a divine and elegant touch to your space.",
+    "description": "A beautiful 3D printed Little Krishna decorative figurine featuring a charming design and peacock feather detail. Perfect for home decor, gifting and adding a divine and elegant touch to your space. Crafted with precision 3D printing technology, offering stunning aesthetics, durable build, and custom options.",
+    "images": [
+      "/products/little-krishna-decorative-figurine.png"
     ],
-    materials: ["PLA"],
-    sizes: ["Medium (14 cm width)"],
-    colors: [
-      { name: "Warm Honey Amber", hex: "#D97706" },
-      { name: "Slate Grey", hex: "#475569" },
+    "materials": [
+      "PLA",
+      "Marble PLA",
+      "PETG"
     ],
-    inStock: true,
-    isCustomizable: false,
-    featured: false,
-    specs: {
-      material: "Matte PLA",
-      technology: "FDM Shell Print",
-      layerHeight: "0.2 mm",
-      infill: "20%",
-      surfaceFinish: "Smooth Hexagonal",
-      durability: "Rigid Desk Caddy",
-      usage: "Home Office, Artist Studio",
-    },
+    "material": "PLA",
+    "sizes": [
+      "Standard",
+      "Large",
+      "Custom"
+    ],
+    "colors": [
+      {
+        "name": "Warm White",
+        "hex": "#F8FAFC"
+      },
+      {
+        "name": "Matte Charcoal",
+        "hex": "#1E293B"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#E07A5F"
+      },
+      {
+        "name": "Golden Bronze",
+        "hex": "#D4AF37"
+      }
+    ],
+    "inStock": true,
+    "isCustomizable": true,
+    "featured": false,
+    "specs": {
+      "material": "PLA",
+      "technology": "FDM Precision Extrusion",
+      "layerHeight": "0.12mm Ultra-Fine",
+      "infill": "20% Gyroid Structural Infill",
+      "surfaceFinish": "STANDARD 3D PRINTED FINISH",
+      "durability": "High Impact Rigidity",
+      "usage": "Indoor Decor & Display",
+      "waterproof": "WATER RESISTANT - WIPE CLEAN WITH A DAMP CLOTH",
+      "dimensions": "Custom / As specified",
+      "weight": "Lightweight & Sturdy",
+      "productionTime": "1-3 Business Days"
+    }
   },
   {
-    _id: "prod-12",
-    name: "Scale Car Model (1:24)",
-    slug: "car-model",
-    category: "Toys & Figures",
-    categorySlug: "toys-figures",
-    price: 1999,
-    originalPrice: 2599,
-    discount: "23% OFF",
-    rating: 4.8,
-    reviewsCount: 67,
-    shortDescription: "High-aerodynamics supercar scale prototype with detailed rims and spoiler.",
-    description: "Manufactured with ultra-high resolution SLA resin printing for glass-smooth body curves, intricate wheel spokes, and sharp aerodynamic splitters.",
-    images: [
-      "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1541348263662-e0c8de4259ba?auto=format&fit=crop&w=800&q=80",
+    "_id": "real-prod-12",
+    "productId": "FSFV001",
+    "name": "Face Shaped Flower Vase",
+    "slug": "face-shaped-flower-vase",
+    "category": "Home Decor",
+    "categorySlug": "home-decor",
+    "subcategory": "Decorative Vase",
+    "price": 619,
+    "originalPrice": 804,
+    "discount": "23% OFF",
+    "rating": 5.0,
+    "reviewsCount": 50,
+    "badge": null,
+    "shortDescription": "A stylish 3D printed face-shaped vase, perfect for displaying artificial flowers and adding a modern, artistic and elegant touch to your home décor. Ideal for decorating tables, shelves, bedrooms and living spaces.",
+    "description": "A stylish 3D printed face-shaped vase, perfect for displaying artificial flowers and adding a modern, artistic and elegant touch to your home décor. Ideal for decorating tables, shelves, bedrooms and living spaces. Crafted with precision 3D printing technology, offering stunning aesthetics, durable build, and custom options.",
+    "images": [
+      "/products/face-shaped-flower-vase.png"
     ],
-    materials: ["Resin"],
-    sizes: ["1:24 Scale (19 cm)"],
-    colors: [
-      { name: "Alpine White", hex: "#FFFFFF" },
-      { name: "Racing Red", hex: "#DC2626" },
+    "materials": [
+      "PLA",
+      "Marble PLA",
+      "PETG"
     ],
-    inStock: true,
-    isCustomizable: true,
-    featured: false,
-    specs: {
-      material: "Engineering Tough Resin",
-      technology: "SLA / DLP 8K",
-      layerHeight: "0.05 mm (50 micron)",
-      infill: "Solid Resin",
-      surfaceFinish: "Glass Smooth Lacquered",
-      durability: "Precision Collectible",
-      usage: "Showcase Display, Automotive Enthusiast",
-    },
+    "material": "PLA",
+    "sizes": [
+      "Standard",
+      "Large",
+      "Custom"
+    ],
+    "colors": [
+      {
+        "name": "Warm White",
+        "hex": "#F8FAFC"
+      },
+      {
+        "name": "Matte Charcoal",
+        "hex": "#1E293B"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#E07A5F"
+      },
+      {
+        "name": "Golden Bronze",
+        "hex": "#D4AF37"
+      }
+    ],
+    "inStock": true,
+    "isCustomizable": true,
+    "featured": false,
+    "specs": {
+      "material": "PLA",
+      "technology": "FDM Precision Extrusion",
+      "layerHeight": "0.12mm Ultra-Fine",
+      "infill": "20% Gyroid Structural Infill",
+      "surfaceFinish": "STANDARD 3D PRINTED FINISH",
+      "durability": "High Impact Rigidity",
+      "usage": "Indoor Decor & Display",
+      "waterproof": "WATER RESISTANT - WIPE CLEAN WITH A DAMP CLOTH",
+      "dimensions": "Custom / As specified",
+      "weight": "Lightweight & Sturdy",
+      "productionTime": "1-3 Business Days"
+    }
   },
+  {
+    "_id": "real-prod-13",
+    "productId": "FDV001",
+    "name": "Floral Decorative Vase",
+    "slug": "floral-decorative-vase",
+    "category": "Home Decor",
+    "categorySlug": "home-decor",
+    "subcategory": "Flower Vase",
+    "price": 529,
+    "originalPrice": 687,
+    "discount": "23% OFF",
+    "rating": 4.8,
+    "reviewsCount": 57,
+    "badge": null,
+    "shortDescription": "A cute 3D printed flower planter with an adorable face and floral crown, perfect for home décor and gifting.",
+    "description": "A cute 3D printed flower planter with an adorable face and floral crown, perfect for home décor and gifting. Crafted with precision 3D printing technology, offering stunning aesthetics, durable build, and custom options.",
+    "images": [
+      "/products/floral-decorative-vase.png"
+    ],
+    "materials": [
+      "PLA",
+      "Marble PLA",
+      "PETG"
+    ],
+    "material": "PLA",
+    "sizes": [
+      "Standard",
+      "Large",
+      "Custom"
+    ],
+    "colors": [
+      {
+        "name": "Warm White",
+        "hex": "#F8FAFC"
+      },
+      {
+        "name": "Matte Charcoal",
+        "hex": "#1E293B"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#E07A5F"
+      },
+      {
+        "name": "Golden Bronze",
+        "hex": "#D4AF37"
+      }
+    ],
+    "inStock": true,
+    "isCustomizable": true,
+    "featured": false,
+    "specs": {
+      "material": "PLA",
+      "technology": "FDM Precision Extrusion",
+      "layerHeight": "0.12mm Ultra-Fine",
+      "infill": "20% Gyroid Structural Infill",
+      "surfaceFinish": "STANDARD 3D PRINTED FINISH",
+      "durability": "High Impact Rigidity",
+      "usage": "Indoor Decor & Display",
+      "waterproof": "WATER RESISTANT - WIPE CLEAN WITH A DAMP CLOTH",
+      "dimensions": "Custom / As specified",
+      "weight": "Lightweight & Sturdy",
+      "productionTime": "1-3 Business Days"
+    }
+  },
+  {
+    "_id": "real-prod-14",
+    "productId": "LKFF001",
+    "name": "Littele Krishna Flute Figurine",
+    "slug": "littele-krishna-flute-figurine",
+    "category": "Home Decor",
+    "categorySlug": "home-decor",
+    "subcategory": "Krishna Decor",
+    "price": 319,
+    "originalPrice": 414,
+    "discount": "23% OFF",
+    "rating": 4.9,
+    "reviewsCount": 19,
+    "badge": null,
+    "shortDescription": "A cute 3D printed Little Krishna figurine playing the flute, perfect for home décor and gifting.",
+    "description": "A cute 3D printed Little Krishna figurine playing the flute, perfect for home décor and gifting. Crafted with precision 3D printing technology, offering stunning aesthetics, durable build, and custom options.",
+    "images": [
+      "/products/littele-krishna-flute-figurine.png"
+    ],
+    "materials": [
+      "PLA",
+      "Marble PLA",
+      "PETG"
+    ],
+    "material": "PLA",
+    "sizes": [
+      "Standard",
+      "Large",
+      "Custom"
+    ],
+    "colors": [
+      {
+        "name": "Warm White",
+        "hex": "#F8FAFC"
+      },
+      {
+        "name": "Matte Charcoal",
+        "hex": "#1E293B"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#E07A5F"
+      },
+      {
+        "name": "Golden Bronze",
+        "hex": "#D4AF37"
+      }
+    ],
+    "inStock": true,
+    "isCustomizable": true,
+    "featured": false,
+    "specs": {
+      "material": "PLA",
+      "technology": "FDM Precision Extrusion",
+      "layerHeight": "0.12mm Ultra-Fine",
+      "infill": "20% Gyroid Structural Infill",
+      "surfaceFinish": "STANDARD 3D PRINTED FINISH",
+      "durability": "High Impact Rigidity",
+      "usage": "Indoor Decor & Display",
+      "waterproof": "WATER RESISTANT - WIPE CLEAN WITH A DAMP CLOTH",
+      "dimensions": "Custom / As specified",
+      "weight": "Lightweight & Sturdy",
+      "productionTime": "1-3 Business Days"
+    }
+  },
+  {
+    "_id": "real-prod-15",
+    "productId": "GLKDF001",
+    "name": "Goddess Lakshmi Decorative Figutine",
+    "slug": "goddess-lakshmi-decorative-figutine",
+    "category": "Home Decor",
+    "categorySlug": "home-decor",
+    "subcategory": "Goddess Decore",
+    "price": 709,
+    "originalPrice": 921,
+    "discount": "23% OFF",
+    "rating": 5.0,
+    "reviewsCount": 26,
+    "badge": null,
+    "shortDescription": "A beautiful 3D printed Goddess Lakshmi figurine, perfect for home decor, पूजा and gifting.",
+    "description": "A beautiful 3D printed Goddess Lakshmi figurine, perfect for home decor, पूजा and gifting. Crafted with precision 3D printing technology, offering stunning aesthetics, durable build, and custom options.",
+    "images": [
+      "/products/goddess-lakshmi-decorative-figutine.png"
+    ],
+    "materials": [
+      "PLA",
+      "Marble PLA",
+      "PETG"
+    ],
+    "material": "PLA",
+    "sizes": [
+      "Standard",
+      "Large",
+      "Custom"
+    ],
+    "colors": [
+      {
+        "name": "Warm White",
+        "hex": "#F8FAFC"
+      },
+      {
+        "name": "Matte Charcoal",
+        "hex": "#1E293B"
+      },
+      {
+        "name": "Terracotta",
+        "hex": "#E07A5F"
+      },
+      {
+        "name": "Golden Bronze",
+        "hex": "#D4AF37"
+      }
+    ],
+    "inStock": true,
+    "isCustomizable": true,
+    "featured": false,
+    "specs": {
+      "material": "PLA",
+      "technology": "FDM Precision Extrusion",
+      "layerHeight": "0.12mm Ultra-Fine",
+      "infill": "20% Gyroid Structural Infill",
+      "surfaceFinish": "STANDARD 3D PRINTED FINISH",
+      "durability": "High Impact Rigidity",
+      "usage": "Indoor Decor & Display",
+      "waterproof": "WATER RESISTANT - WIPE CLEAN WITH A DAMP CLOTH",
+      "dimensions": "Custom / As specified",
+      "weight": "Lightweight & Sturdy",
+      "productionTime": "1-3 Business Days"
+    }
+  }
 ];
 
 export const GALLERY_ITEMS = [
-  { id: "g1", title: "Parametric Orange Spiral Vase", category: "Home Decor", image: "https://images.unsplash.com/photo-1581783342308-f792dbdd27c5?auto=format&fit=crop&w=800&q=80" },
-  { id: "g2", title: "Low-Poly Geometric Deer", category: "Home Decor", image: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=800&q=80" },
-  { id: "g3", title: "Modern Multi-Story Villa Model", category: "Architectural Models", image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80" },
-  { id: "g4", title: "High-Tolerance Interlocking Gears", category: "Engineering Parts", image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" },
-  { id: "g5", title: "Classical Marble Bust Sculpture", category: "Home Decor", image: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80" },
-  { id: "g6", title: "Fantasy Miniature Castle", category: "Architectural Models", image: "https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?auto=format&fit=crop&w=800&q=80" },
-  { id: "g7", title: "Detailed Space Astronaut Figurine", category: "Toys & Figures", image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80" },
-  { id: "g8", title: "Custom Gold Monogram Keychain", category: "Personalized Gifts", image: "https://images.unsplash.com/photo-1614036417651-efe5912149d8?auto=format&fit=crop&w=800&q=80" },
+  { id: "g1", title: "Banana Bowl Modern Centerpiece", category: "Home Decor", image: "/products/banana-bowl.png" },
+  { id: "g2", title: "Romantic Couple Love Sculpture", category: "Home Decor", image: "/products/romantic-coupal-statue.png" },
+  { id: "g3", title: "Elephant Family Bonding Sculpture", category: "Home Decor", image: "/products/elephant-family.png" },
+  { id: "g4", title: "Creative Hoodie Pen Holder", category: "Stationery & Office", image: "/products/hoodie-pen-holder.png" },
+  { id: "g5", title: "Devotional Hanuman Ji Statue", category: "Religious Decor", image: "/products/hanuman-ji-statue.png" },
+  { id: "g6", title: "Lakshmi Ji Prosperity Idol", category: "Religious Decor", image: "/products/lakshmi-ji-statue.png" },
+  { id: "g7", title: "Lotus Diya Candle Holder", category: "Home Decor", image: "/products/lotus-diya-holder.png" },
+  { id: "g8", title: "Praying Hands Buddha Figurine", category: "Home Decor", image: "/products/praying-hands-buddha-scuipture.png" },
 ];
 
 export const TESTIMONIALS = [
   {
     id: "t1",
     name: "Rohan Mehta",
-    role: "Product Designer",
+    role: "Interior Designer",
     avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80",
-    text: "Excellent print quality and great attention to detail. My custom model turned out exactly as I imagined! Fast turnaround and great communication.",
+    text: "The Banana Bowl and Face Shaped Vase looked stunning in our recent living room makeover project. Crisp layer finish and prompt delivery!",
   },
   {
     id: "t2",
     name: "Priya Shah",
-    role: "Architect",
+    role: "Devotee & Art Collector",
     avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=150&q=80",
-    text: "Professional service, quick delivery and very helpful support. Highly recommended for architectural scale models and client presentation prototypes.",
+    text: "The Lakshmi Ji and Hanuman Ji statues are beautifully detailed with smooth devotional finish. Perfect for our home mandir.",
   },
   {
     id: "t3",
     name: "Hitesh Patel",
-    role: "Startup Founder",
+    role: "Corporate Executive",
     avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80",
-    text: "The best place for custom 3D printing in India. Great quality and reasonable pricing. Their design team helped optimize our enclosure files for FDM.",
+    text: "Bought the Hoodie Pen Holder for my office desk and Elephant Family for gifting. Top quality 3D prints at great prices in Surat!",
   },
 ];
-

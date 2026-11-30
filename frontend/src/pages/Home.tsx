@@ -40,7 +40,7 @@ export const Home: React.FC = () => {
   return (
     <div style={{ paddingBottom: "40px" }}>
       <SEO
-        title="Premium 3D Printing, Custom Gifts & Architectural Scale Models in Surat"
+        title="Premium 3D Printing Studio & Custom Models"
         description="3D Unity delivers high-precision custom 3D printing, rapid prototyping, bespoke personalized gifts, home decor, and architectural models in Surat, Gujarat. Fast turnaround & Pan-India delivery."
         keywords="3D printing Surat, custom 3D printing India, rapid prototyping Surat, 3D printed gifts, architectural 3D models, 3D unity, PLA 3D printing, buy 3D models Surat, 3D print online India"
       />

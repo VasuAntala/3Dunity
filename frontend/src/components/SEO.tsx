@@ -10,7 +10,16 @@ interface SEOProps {
 
 export const SEO: React.FC<SEOProps> = ({ title, description, keywords, image }) => {
   useEffect(() => {
-    document.title = `${title} | 3D Unity`;
+    // Keep "3D Unity" prominently at the start of the title so browser tabs show brand clearly
+    const cleanTitle = title.replace(/\s*\|\s*3D\s*Unity/gi, "").trim();
+    const formattedTitle = cleanTitle ? `3D Unity | ${cleanTitle}` : "3D Unity | Premium 3D Printing Studio";
+    document.title = formattedTitle;
+
+    // Update favicon dynamically to 3D Unity original logo
+    const favicons = document.querySelectorAll("link[rel~='icon']");
+    favicons.forEach((el) => {
+      (el as HTMLLinkElement).href = "/favicon.png";
+    });
 
     const setMetaTag = (attribute: string, attrName: string, content: string) => {
       let meta = document.querySelector(`meta[${attribute}="${attrName}"]`);
@@ -32,8 +41,8 @@ export const SEO: React.FC<SEOProps> = ({ title, description, keywords, image })
       setMetaTag("name", "keywords", keywords);
     }
 
-    setMetaTag("property", "og:title", `${title} | 3D Unity`);
-    setMetaTag("property", "twitter:title", `${title} | 3D Unity`);
+    setMetaTag("property", "og:title", formattedTitle);
+    setMetaTag("property", "twitter:title", formattedTitle);
 
     if (image) {
       setMetaTag("property", "og:image", image);
