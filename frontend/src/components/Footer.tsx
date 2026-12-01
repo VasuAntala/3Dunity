@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin, Instagram, Youtube, Linkedin, Facebook, ArrowRight, Check } from "./icons";
+import { Phone, Mail, MapPin, Instagram, Facebook, ArrowRight, Check } from "./icons";
 import logo from "../assets/logo.jpg";
 
 export const Footer: React.FC = () => {
