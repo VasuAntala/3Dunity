@@ -53,28 +53,6 @@ export const Footer: React.FC = () => {
               }}>
                 <Instagram size={16} />
               </a>
-              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" style={{
-                width: "36px",
-                height: "36px",
-                borderRadius: "50%",
-                background: "rgba(255,255,255,0.08)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}>
-                <Youtube size={16} />
-              </a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" style={{
-                width: "36px",
-                height: "36px",
-                borderRadius: "50%",
-                background: "rgba(255,255,255,0.08)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}>
-                <Linkedin size={16} />
-              </a>
               <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" style={{
                 width: "36px",
                 height: "36px",
@@ -111,7 +89,6 @@ export const Footer: React.FC = () => {
               <li><Link to="/terms">Terms & Conditions</Link></li>
               <li><Link to="/process">Shipping & Delivery</Link></li>
               <li><Link to="/contact">Return & Refund</Link></li>
-              <li><Link to="/admin/login">Admin Portal</Link></li>
             </ul>
           </div>
 
@@ -142,10 +119,10 @@ export const Footer: React.FC = () => {
                     fontSize: "0.78rem",
                     background: "rgba(255,255,255,0.06)",
                     borderColor: "rgba(255,255,255,0.15)",
-                    color: "#ffffff",
+                    // color: "#ffffff",
                   }}
                 >
-                  Get Directions <ArrowRight size={13} />
+                  <div style={{color:"white", margin:"0"}}>Get Directions</div> <ArrowRight size={13} style={{color:"white"}} />
                 </a>
               </div>
             </div>
@@ -204,11 +181,9 @@ export const Footer: React.FC = () => {
         {/* Footer Bottom Bar */}
         <div className="footer-bottom">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px" }}>
-            <span>© 2025 3Dunity. All Rights Reserved.</span>
+            <span>© 2026 3Dunity. All Rights Reserved.</span>
             <div style={{ display: "flex", gap: "20px" }}>
-              <Link to="/privacy-policy">Privacy Policy</Link>
-              <Link to="/terms">Terms & Conditions</Link>
-              <Link to="/contact">Sitemap</Link>
+              Developed By Codiq IT Solution
             </div>
           </div>
         </div>
