@@ -506,7 +506,7 @@ export const Products: React.FC = () => {
                       boxShadow: "var(--card-shadow)",
                     }}>
                       <div style={{ width: "140px", height: "130px", borderRadius: "12px", overflow: "hidden", flexShrink: 0, background: "#f1f5f9" }}>
-                        <img src={img} alt={p.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                        <img src={img} alt={p.name} style={{ width: "100%", height: "100%", objectFit: "contain" }} />
                       </div>
                       <div style={{ flex: 1 }}>
                         <div style={{ fontSize: "0.8rem", color: "#0084ff", fontWeight: 600, textTransform: "uppercase" }}>{catName}</div>

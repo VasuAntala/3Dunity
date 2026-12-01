@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { X, Check, Send, WhatsAppIcon } from "./icons";
 import { inquiriesAPI } from "../services/api";
 
@@ -6,9 +6,15 @@ interface QuoteModalProps {
   isOpen: boolean;
   onClose: () => void;
   defaultProduct?: string;
+  defaultImage?: string;
 }
 
-export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, defaultProduct = "" }) => {
+export const QuoteModal: React.FC<QuoteModalProps> = ({
+  isOpen,
+  onClose,
+  defaultProduct = "",
+  defaultImage = "",
+}) => {
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -19,11 +25,34 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, default
     quantity: 1,
     message: defaultProduct ? `Hi, I am interested in custom order for ${defaultProduct}.` : "",
   });
+  const [referenceImage, setReferenceImage] = useState(defaultImage);
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
 
+  useEffect(() => {
+    if (isOpen) {
+      setSubmitted(false);
+      setError("");
+      setReferenceImage(defaultImage);
+      setFormData((prev) => ({
+        ...prev,
+        product: defaultProduct,
+        message: defaultProduct
+          ? `Hi, I am interested in ordering a similar creation to "${defaultProduct}".`
+          : "",
+      }));
+    }
+  }, [isOpen, defaultProduct, defaultImage]);
+
   if (!isOpen) return null;
+
+  const getFullImageUrl = (imgPath: string) => {
+    if (!imgPath) return "";
+    if (/^https?:\/\//i.test(imgPath)) return imgPath;
+    const normalized = imgPath.startsWith("/") ? imgPath : `/${imgPath}`;
+    return `${window.location.origin}${normalized}`;
+  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -33,6 +62,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, default
     e.preventDefault();
     setLoading(true);
     setError("");
+    const fullImageUrl = getFullImageUrl(referenceImage);
     try {
       await inquiriesAPI.create({
         name: formData.name,
@@ -43,6 +73,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, default
         preferredColour: formData.material,
         quantity: Number(formData.quantity) || 1,
         message: formData.message,
+        referenceImage: fullImageUrl,
       });
       setSubmitted(true);
     } catch (err: any) {
@@ -54,9 +85,18 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, default
 
   const handleWhatsAppDirect = async () => {
     const phone = import.meta.env.VITE_WHATSAPP_NUMBER || "918866961005";
-    const text = encodeURIComponent(
-      `Hello 3D Unity! I want a quote for:\n• Name: ${formData.name || "Customer"}\n• Type: ${formData.inquiryType}\n• Material: ${formData.material}\n• Qty: ${formData.quantity}\n• Details: ${formData.message || "Custom 3D requirement"}`
-    );
+    const fullImageUrl = getFullImageUrl(referenceImage);
+    const lines = [
+      "Hello 3D Unity! I want a quote for:",
+      `• Name: ${formData.name || "Customer"}`,
+      formData.product ? `• Product: ${formData.product}` : "",
+      `• Type: ${formData.inquiryType}`,
+      `• Material: ${formData.material}`,
+      `• Qty: ${formData.quantity}`,
+      `• Details: ${formData.message || "Custom 3D requirement"}`,
+      fullImageUrl ? `• Reference Image: ${fullImageUrl}` : "",
+    ].filter(Boolean);
+    const text = encodeURIComponent(lines.join("\n"));
 
     // Auto-record inquiry in database so it arrives in Admin Inquiries page
     try {
@@ -68,7 +108,8 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, default
         productName: formData.product || "Custom Quote",
         preferredColour: formData.material,
         quantity: Number(formData.quantity) || 1,
-        message: `Quote Modal WhatsApp Click:\n• Name: ${formData.name || "Customer"}\n• Phone: ${formData.phone || "Not provided"}\n• Email: ${formData.email || "Not provided"}\n• Type: ${formData.inquiryType}\n• Material: ${formData.material}\n• Quantity: ${formData.quantity}\n• Message: ${formData.message || "Requested direct WhatsApp quote"}`,
+        referenceImage: fullImageUrl,
+        message: `Quote Modal WhatsApp Click:\n• Name: ${formData.name || "Customer"}\n• Phone: ${formData.phone || "Not provided"}\n• Email: ${formData.email || "Not provided"}\n• Product: ${formData.product || "Custom Quote"}\n• Type: ${formData.inquiryType}\n• Material: ${formData.material}\n• Quantity: ${formData.quantity}\n• Message: ${formData.message || "Requested direct WhatsApp quote"}${fullImageUrl ? `\n• Reference Image: ${fullImageUrl}` : ""}`,
       });
     } catch (e) {
       console.warn("Could not auto-log quote WhatsApp inquiry:", e);
@@ -160,6 +201,35 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, default
                 Upload or describe your model requirements. We will analyze volume, material and deliver a transparent estimate.
               </p>
             </div>
+
+            {(referenceImage || formData.product) && (
+              <div style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "12px",
+                background: "#f8fafc",
+                border: "1px solid #e2e8f0",
+                borderRadius: "12px",
+                padding: "10px 12px",
+                marginBottom: "16px",
+              }}>
+                {referenceImage && (
+                  <img
+                    src={referenceImage}
+                    alt={formData.product || "Selected creation"}
+                    style={{ width: "52px", height: "52px", borderRadius: "8px", objectFit: "contain", background: "#ffffff", flexShrink: 0 }}
+                  />
+                )}
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ fontSize: "0.72rem", fontWeight: 700, color: "#0084ff", textTransform: "uppercase" }}>
+                    Reference Product
+                  </div>
+                  <div style={{ fontSize: "0.92rem", fontWeight: 700, color: "#0f172a", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                    {formData.product || "Selected Gallery Creation"}
+                  </div>
+                </div>
+              </div>
+            )}
 
             {error && (
               <div style={{ background: "#fee2e2", color: "#dc2626", padding: "10px 14px", borderRadius: "10px", fontSize: "0.85rem", marginBottom: "16px" }}>

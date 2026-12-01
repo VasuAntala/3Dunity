@@ -1,0 +1,414 @@
+{
+  "categories": [
+    {
+      "name": "Home Decor",
+      "slug": "home-decor",
+      "description": "3D printed home decor collection",
+      "isActive": true
+    },
+    {
+      "name": "Stationery & Office",
+      "slug": "stationery-office",
+      "description": "3D printed stationery & office collection",
+      "isActive": true
+    },
+    {
+      "name": "Religious Decor",
+      "slug": "religious-decor",
+      "description": "3D printed religious decor collection",
+      "isActive": true
+    }
+  ],
+  "products": [
+    {
+      "productId": "BB001",
+      "name": "Banana Bowl",
+      "slug": "banana-bowl",
+      "categorySlug": "home-decor",
+      "shortDescription": "A unique 3D printed banana-shaped bowl, perfect for decoration and everyday use.",
+      "description": "A unique 3D printed banana-shaped bowl, perfect for decoration and everyday use.\nSubcategory: Fruit Bowl\nSurface Finish: Standard 3D Printed Finish\nCare: Water resistant - wipe clean with a damp cloth",
+      "images": [
+        "/products/banana-bowl.png"
+      ],
+      "price": 899,
+      "sizes": [
+        "Standard",
+        "Custom Size"
+      ],
+      "colours": [
+        "White",
+        "Black",
+        "Gold",
+        "Custom Colour"
+      ],
+      "material": "PLA",
+      "customizationAvailable": true,
+      "featured": true,
+      "status": "active"
+    },
+    {
+      "productId": "RCS001",
+      "name": "Romantic Coupal Statue",
+      "slug": "romantic-coupal-statue",
+      "categorySlug": "home-decor",
+      "shortDescription": "A beautiful 3D printed couple statue symbolizing love and togetherness, perfect for home decor or gifting.",
+      "description": "A beautiful 3D printed couple statue symbolizing love and togetherness, perfect for home decor or gifting.\nSubcategory: Couple Statue / Romantic Decore\nSurface Finish: Standard 3D Printed Finish\nCare: Water resistant - wipe clean with a damp cloth",
+      "images": [
+        "/products/romantic-coupal-statue.png"
+      ],
+      "price": 539,
+      "sizes": [
+        "Standard",
+        "Custom Size"
+      ],
+      "colours": [
+        "White",
+        "Black",
+        "Gold",
+        "Custom Colour"
+      ],
+      "material": "PLA",
+      "customizationAvailable": true,
+      "featured": true,
+      "status": "active"
+    },
+    {
+      "productId": "EF001",
+      "name": "Elephant Family",
+      "slug": "elephant-family",
+      "categorySlug": "home-decor",
+      "shortDescription": "A beautiful 3D printed elephant family sculpture symbolizing love, unity and family bonding, perfect for home decor and gifting.",
+      "description": "A beautiful 3D printed elephant family sculpture symbolizing love, unity and family bonding, perfect for home decor and gifting.\nSubcategory: Animal Decore / Decorative Sculpture\nSurface Finish: Standard 3D Printed Finish\nCare: Water resistant - wipe clean with a damp cloth",
+      "images": [
+        "/products/elephant-family.png"
+      ],
+      "price": 299,
+      "sizes": [
+        "Standard",
+        "Custom Size"
+      ],
+      "colours": [
+        "White",
+        "Black",
+        "Gold",
+        "Custom Colour"
+      ],
+      "material": "PLA",
+      "customizationAvailable": true,
+      "featured": true,
+      "status": "active"
+    },
+    {
+      "productId": "HPH001",
+      "name": "Hoodie Pen Holder",
+      "slug": "hoodie-pen-holder",
+      "categorySlug": "stationery-office",
+      "shortDescription": "A creative hoodie-shaped 3D printed pen holder designed to organize pens and stationery while adding a fun and stylish touch to your desk.",
+      "description": "A creative hoodie-shaped 3D printed pen holder designed to organize pens and stationery while adding a fun and stylish touch to your desk.\nSubcategory: Creative Pen Holder\nSurface Finish: Standard 3D Printed Finish\nCare: Water resistant - wipe clean with a damp cloth",
+      "images": [
+        "/products/hoodie-pen-holder.png"
+      ],
+      "price": 465,
+      "sizes": [
+        "Standard",
+        "Custom Size"
+      ],
+      "colours": [
+        "White",
+        "Black",
+        "Gold",
+        "Custom Colour"
+      ],
+      "material": "PLA",
+      "customizationAvailable": true,
+      "featured": true,
+      "status": "active"
+    },
+    {
+      "productId": "HJS001",
+      "name": "Hanuman Ji Statue",
+      "slug": "hanuman-ji-statue",
+      "categorySlug": "religious-decor",
+      "shortDescription": "A beautifully designed 3D printed Hanuman Ji statue, perfect for devotional decor and adding a spiritual touch to your home.",
+      "description": "A beautifully designed 3D printed Hanuman Ji statue, perfect for devotional decor and adding a spiritual touch to your home.\nSubcategory: Hanuman Idol\nSurface Finish: Standard 3D Printed Finish\nCare: Water resistant - wipe clean with a damp cloth",
+      "images": [
+        "/products/hanuman-ji-statue.png"
+      ],
+      "price": 479,
+      "sizes": [
+        "Standard",
+        "Custom Size"
+      ],
+      "colours": [
+        "White",
+        "Black",
+        "Gold",
+        "Custom Colour"
+      ],
+      "material": "PLA",
+      "customizationAvailable": true,
+      "featured": true,
+      "status": "active"
+    },
+    {
+      "productId": "LJS001",
+      "name": "Lakshmi Ji Statue",
+      "slug": "lakshmi-ji-statue",
+      "categorySlug": "religious-decor",
+      "shortDescription": "A beautiful 3D printed Lakshmi Ji statue symbolizing prosperity, blessings and abundance, perfect for your home temple and festive decor.",
+      "description": "A beautiful 3D printed Lakshmi Ji statue symbolizing prosperity, blessings and abundance, perfect for your home temple and festive decor.\nSubcategory: Lakshmi Idol\nSurface Finish: Standard 3D Printed Finish\nCare: Water resistant - wipe clean with a damp cloth",
+      "images": [
+        "/products/lakshmi-ji-statue.png"
+      ],
+      "price": 899,
+      "sizes": [
+        "Standard",
+        "Custom Size"
+      ],
+      "colours": [
+        "White",
+        "Black",
+        "Gold",
+        "Custom Colour"
+      ],
+      "material": "PLA",
+      "customizationAvailable": true,
+      "featured": true,
+      "status": "active"
+    },
+    {
+      "productId": "LDH001",
+      "name": "Lotus Diya Holder",
+      "slug": "lotus-diya-holder",
+      "categorySlug": "home-decor",
+      "shortDescription": "A beautiful lotus-shaped 3D printed tealight holder designed to hold a tealight candle in its aluminium cup. Perfect for festive decoration, home decor and creating a warm and elegant ambience.",
+      "description": "A beautiful lotus-shaped 3D printed tealight holder designed to hold a tealight candle in its aluminium cup. Perfect for festive decoration, home decor and creating a warm and elegant ambience.\nSubcategory: Lotus Candle / Diya Holder\nSurface Finish: Standard 3D Printed Finish\nCare: Water resistant - wipe clean with a damp cloth",
+      "images": [
+        "/products/lotus-diya-holder.png"
+      ],
+      "price": 199,
+      "sizes": [
+        "Standard",
+        "Custom Size"
+      ],
+      "colours": [
+        "White",
+        "Black",
+        "Gold",
+        "Custom Colour"
+      ],
+      "material": "PLA",
+      "customizationAvailable": true,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "productId": "LDH001",
+      "name": "Lotus Diya Holder",
+      "slug": "lotus-diya-holder-2",
+      "categorySlug": "home-decor",
+      "shortDescription": "A beautiful lotus-shaped 3D printed tealight holder designed to hold a tealight candle in its aluminium cup. Perfect for festive decoration, home decor and creating a warm and elegant ambience.",
+      "description": "A beautiful lotus-shaped 3D printed tealight holder designed to hold a tealight candle in its aluminium cup. Perfect for festive decoration, home decor and creating a warm and elegant ambience.\nSubcategory: Lotus Candle / Diya Holder\nSurface Finish: Standard 3D Printed Finish\nCare: Water resistant - wipe clean with a damp cloth",
+      "images": [
+        "/products/lotus-diya-holder-2.png"
+      ],
+      "price": 249,
+      "sizes": [
+        "Standard",
+        "Custom Size"
+      ],
+      "colours": [
+        "White",
+        "Black",
+        "Gold",
+        "Custom Colour"
+      ],
+      "material": "PLA",
+      "customizationAvailable": true,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "productId": "PHBS001",
+      "name": "Praying Hands Buddha Scuipture",
+      "slug": "praying-hands-buddha-scuipture",
+      "categorySlug": "home-decor",
+      "shortDescription": "A beautifully designed 3D printed praying hands sculpture, perfect for home decor, meditation spaces and creating a peaceful, elegant ambience. Its minimal design adds a spiritual and stylish touch to any space.",
+      "description": "A beautifully designed 3D printed praying hands sculpture, perfect for home decor, meditation spaces and creating a peaceful, elegant ambience. Its minimal design adds a spiritual and stylish touch to any space.\nSubcategory: Buddha Decor\nSurface Finish: Standard 3D Printed Finish\nCare: Water resistant - wipe clean with a damp cloth",
+      "images": [
+        "/products/praying-hands-buddha-scuipture.png"
+      ],
+      "price": 819,
+      "sizes": [
+        "Standard",
+        "Custom Size"
+      ],
+      "colours": [
+        "White",
+        "Black",
+        "Gold",
+        "Custom Colour"
+      ],
+      "material": "PLA",
+      "customizationAvailable": true,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "productId": "BJS001",
+      "name": "Bow Jwellery Stand",
+      "slug": "bow-jwellery-stand",
+      "categorySlug": "home-decor",
+      "shortDescription": "A cute bow-shaped 3D printed ring holder, perfect for storing and displaying rings. Its elegant and stylish design makes it a beautiful addition to your dressing table, vanity or bedroom decor.",
+      "description": "A cute bow-shaped 3D printed ring holder, perfect for storing and displaying rings. Its elegant and stylish design makes it a beautiful addition to your dressing table, vanity or bedroom decor.\nSubcategory: Jwellery Holder\nSurface Finish: Standard 3D Printed Finish\nCare: Water resistant - wipe clean with a damp cloth",
+      "images": [
+        "/products/bow-jwellery-stand.png"
+      ],
+      "price": 499,
+      "sizes": [
+        "Standard",
+        "Custom Size"
+      ],
+      "colours": [
+        "White",
+        "Black",
+        "Gold",
+        "Custom Colour"
+      ],
+      "material": "PLA",
+      "customizationAvailable": true,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "productId": "LKDF001",
+      "name": "Little Krishna Decorative Figurine",
+      "slug": "little-krishna-decorative-figurine",
+      "categorySlug": "home-decor",
+      "shortDescription": "A beautiful 3D printed Little Krishna decorative figurine featuring a charming design and peacock feather detail. Perfect for home decor, gifting and adding a divine and elegant touch to your space.",
+      "description": "A beautiful 3D printed Little Krishna decorative figurine featuring a charming design and peacock feather detail. Perfect for home decor, gifting and adding a divine and elegant touch to your space.\nSubcategory: Krishna Decor\nSurface Finish: Standard 3D Printed Finish\nCare: Water resistant - wipe clean with a damp cloth",
+      "images": [
+        "/products/little-krishna-decorative-figurine.png"
+      ],
+      "price": 289,
+      "sizes": [
+        "Standard",
+        "Custom Size"
+      ],
+      "colours": [
+        "White",
+        "Black",
+        "Gold",
+        "Custom Colour"
+      ],
+      "material": "PLA",
+      "customizationAvailable": true,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "productId": "FSFV001",
+      "name": "Face Shaped Flower Vase",
+      "slug": "face-shaped-flower-vase",
+      "categorySlug": "home-decor",
+      "shortDescription": "A stylish 3D printed face-shaped vase, perfect for displaying artificial flowers and adding a modern, artistic and elegant touch to your home décor. Ideal for decorating tables, shelves, bedrooms and living spaces.",
+      "description": "A stylish 3D printed face-shaped vase, perfect for displaying artificial flowers and adding a modern, artistic and elegant touch to your home décor. Ideal for decorating tables, shelves, bedrooms and living spaces.\nSubcategory: Decorative Vase\nSurface Finish: Standard 3D Printed Finish\nCare: Water resistant - wipe clean with a damp cloth",
+      "images": [
+        "/products/face-shaped-flower-vase.png"
+      ],
+      "price": 619,
+      "sizes": [
+        "Standard",
+        "Custom Size"
+      ],
+      "colours": [
+        "White",
+        "Black",
+        "Gold",
+        "Custom Colour"
+      ],
+      "material": "PLA",
+      "customizationAvailable": true,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "productId": "FDV001",
+      "name": "Floral Decorative Vase",
+      "slug": "floral-decorative-vase",
+      "categorySlug": "home-decor",
+      "shortDescription": "A cute 3D printed flower planter with an adorable face and floral crown, perfect for home décor and gifting.",
+      "description": "A cute 3D printed flower planter with an adorable face and floral crown, perfect for home décor and gifting.\nSubcategory: Flower Vase\nSurface Finish: Standard 3D Printed Finish\nCare: Water resistant - wipe clean with a damp cloth",
+      "images": [
+        "/products/floral-decorative-vase.png"
+      ],
+      "price": 529,
+      "sizes": [
+        "Standard",
+        "Custom Size"
+      ],
+      "colours": [
+        "White",
+        "Black",
+        "Gold",
+        "Custom Colour"
+      ],
+      "material": "PLA",
+      "customizationAvailable": true,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "productId": "LKFF001",
+      "name": "Littele Krishna Flute Figurine",
+      "slug": "littele-krishna-flute-figurine",
+      "categorySlug": "home-decor",
+      "shortDescription": "A cute 3D printed Little Krishna figurine playing the flute, perfect for home décor and gifting.",
+      "description": "A cute 3D printed Little Krishna figurine playing the flute, perfect for home décor and gifting.\nSubcategory: Krishna Decor\nSurface Finish: Standard 3D Printed Finish\nCare: Water resistant - wipe clean with a damp cloth",
+      "images": [
+        "/products/littele-krishna-flute-figurine.png"
+      ],
+      "price": 319,
+      "sizes": [
+        "Standard",
+        "Custom Size"
+      ],
+      "colours": [
+        "White",
+        "Black",
+        "Gold",
+        "Custom Colour"
+      ],
+      "material": "PLA",
+      "customizationAvailable": true,
+      "featured": false,
+      "status": "active"
+    },
+    {
+      "productId": "GLKDF001",
+      "name": "Goddess Lakshmi Decorative Figutine",
+      "slug": "goddess-lakshmi-decorative-figutine",
+      "categorySlug": "home-decor",
+      "shortDescription": "A beautiful 3D printed Goddess Lakshmi figurine, perfect for home decor, पूजा and gifting.",
+      "description": "A beautiful 3D printed Goddess Lakshmi figurine, perfect for home decor, पूजा and gifting.\nSubcategory: Goddess Decore\nSurface Finish: Standard 3D Printed Finish\nCare: Water resistant - wipe clean with a damp cloth",
+      "images": [
+        "/products/goddess-lakshmi-decorative-figutine.png"
+      ],
+      "price": 709,
+      "sizes": [
+        "Standard",
+        "Custom Size"
+      ],
+      "colours": [
+        "White",
+        "Black",
+        "Gold",
+        "Custom Colour"
+      ],
+      "material": "PLA",
+      "customizationAvailable": true,
+      "featured": false,
+      "status": "active"
+    }
+  ]
+}

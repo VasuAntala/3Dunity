@@ -52,7 +52,7 @@ export const Footer: React.FC = () => {
                 justifyContent: "center",
               }}>
                 <Instagram size={16} />
-              </a>
+              </a>    
               <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" style={{
                 width: "36px",
                 height: "36px",
@@ -88,8 +88,7 @@ export const Footer: React.FC = () => {
               <li><Link to="/privacy-policy">Privacy Policy</Link></li>
               <li><Link to="/terms">Terms & Conditions</Link></li>
               <li><Link to="/process">Shipping & Delivery</Link></li>
-              <li><Link to="/contact">Return & Refund</Link></li>
-            </ul>
+              <li><Link to="/contact">Return & Refund</Link></li>            </ul>
           </div>
 
           {/* Col 4: Contact Us */}
