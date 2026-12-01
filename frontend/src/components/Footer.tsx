@@ -118,10 +118,10 @@ export const Footer: React.FC = () => {
                     fontSize: "0.78rem",
                     background: "rgba(255,255,255,0.06)",
                     borderColor: "rgba(255,255,255,0.15)",
-                    color: "#ffffff",
+                    // color: "#ffffff",
                   }}
                 >
-                  Get Directions <ArrowRight size={13} />
+                  <div style={{color:"white", margin:"0"}}>Get Directions</div> <ArrowRight size={13} style={{color:"white"}} />
                 </a>
               </div>
             </div>
@@ -180,11 +180,9 @@ export const Footer: React.FC = () => {
         {/* Footer Bottom Bar */}
         <div className="footer-bottom">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px" }}>
-            <span>© 2025 3Dunity. All Rights Reserved.</span>
+            <span>© 2026 3Dunity. All Rights Reserved.</span>
             <div style={{ display: "flex", gap: "20px" }}>
-              <Link to="/privacy-policy">Privacy Policy</Link>
-              <Link to="/terms">Terms & Conditions</Link>
-              <Link to="/contact">Sitemap</Link>
+              Developed By Codiq IT Solution
             </div>
           </div>
         </div>

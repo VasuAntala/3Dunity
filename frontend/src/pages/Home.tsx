@@ -117,8 +117,8 @@ export const Home: React.FC = () => {
                 border: "1px solid rgba(226, 232, 240, 0.8)",
               }}>
                 <img
-                  src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=80"
-                  alt="3D Unity High Precision 3D Printing Studio"
+                  src="/hero-studio-real.jpg"
+                  alt="3D Unity Real 3D Printing Studio & Custom Printed Decor Collection"
                   style={{
                     width: "100%",
                     height: "380px",
@@ -130,16 +130,16 @@ export const Home: React.FC = () => {
                 {/* Floating Studio Badge */}
                 <div style={{
                   position: "absolute",
-                  bottom: "35px",
-                  left: "35px",
-                  background: "rgba(255, 255, 255, 0.95)",
+                  bottom: "28px",
+                  left: "28px",
+                  background: "rgba(255, 255, 255, 0.94)",
                   backdropFilter: "blur(8px)",
-                  padding: "12px 18px",
+                  padding: "10px 14px",
                   borderRadius: "14px",
-                  boxShadow: "0 10px 25px rgba(0,0,0,0.1)",
+                  boxShadow: "0 10px 25px rgba(0,0,0,0.12)",
                   display: "flex",
                   alignItems: "center",
-                  gap: "12px",
+                  gap: "10px",
                 }}>
                   <div style={{ width: "40px", height: "40px", borderRadius: "10px", background: "var(--brand-gradient)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center" }}>
                     <Printer size={20} />

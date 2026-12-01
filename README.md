@@ -1,8 +1,17 @@
-# 3D Unity — Full-Stack 3D Printing Business Website
+# 3D Unity — Custom 3D Printing & Product Showcase Website
 
-**Business:** 3D Unity | Surat, Gujarat, India  
-**Email:** 3duniti1@gmail.com | **Phone:** +91 88669 61005  
-**Address:** 215 Apple Square, Yogi Chowk, Surat, Gujarat 395010
+A full-stack web application for **3D Unity**, a custom 3D printing studio based in Surat, Gujarat, India. Designed for showcasing 3D-printed home decor, religious idols, stationery, personalized gifts, and rapid prototyping services with direct WhatsApp and quote inquiry workflows.
+
+---
+
+## Key Features
+
+- **Product Catalogue & Real Gallery:** Interactive product browsing by category, material (`PLA`, `PETG`, `ABS`, `Resin`, `Marble PLA`), price range, customization availability, and search.
+- **Detailed Product Views:** Product image previews, specifications (material, finish, water resistance, print technology), color/size selection, and direct inquiry actions.
+- **Custom Quote & WhatsApp Integration:** Built-in quote request modal and pre-filled WhatsApp inquiry links that log customer inquiries for follow-up.
+- **SEO Ready:** Dynamic page titles, meta descriptions, keywords, Open Graph / Twitter tags, `robots.txt`, JSON-LD `LocalBusiness` structured data, and dynamic sitemap support.
+- **Responsive Design:** Mobile-friendly navigation and layout built for desktop, tablet, and mobile browsers.
+- **Protected Management Console:** Role-restricted backend & admin interface for managing products, categories, inquiries, media uploads, and site configuration.
 
 ---
 
@@ -10,181 +19,106 @@
 
 | Layer | Technology |
 |---|---|
-| Frontend | React 19 + TypeScript + Vite + Bootstrap 5 |
-| Backend | Node.js + Express 5 + MongoDB (Mongoose) |
-| Auth | JWT (jsonwebtoken) |
-| Image Storage | Cloudinary |
-| Styling | Custom CSS Design System + Bootstrap 5 |
+| Frontend | React 19, TypeScript, Vite 7, React Router 7, Bootstrap 5, Axios |
+| Backend | Node.js, Express 5, MongoDB (Mongoose) |
+| Security & Auth | JWT, bcryptjs, Helmet, CORS, Express Rate Limit |
+| Media & Uploads | Multer, Cloudinary |
 
 ---
 
 ## Project Structure
 
-```
+```text
 3D_Unity_Website/
-├── frontend/          # React + Vite frontend
+├── frontend/                  # React + TypeScript + Vite application
+│   ├── public/                # Static assets (logo, favicons, hero & product images)
 │   ├── src/
-│   │   ├── components/    # Shared UI components
-│   │   ├── context/       # React Context (Auth)
-│   │   ├── data/          # Mock data (mockData.ts)
-│   │   ├── layouts/       # Admin layout wrapper
-│   │   ├── pages/         # All page components
-│   │   │   └── admin/     # Admin panel pages
-│   │   ├── services/      # Axios API service (api.ts)
-│   │   └── styles/        # CSS design system (theme.css)
-│   ├── .env.example
+│   │   ├── assets/            # Bundled visual assets
+│   │   ├── components/        # Reusable UI components, SEO, Header/Footer, Modals
+│   │   ├── context/           # Auth state provider
+│   │   ├── data/              # Product catalogue & gallery fallback data
+│   │   ├── layouts/           # Admin console layout wrapper
+│   │   ├── pages/             # Public pages and admin console views
+│   │   ├── services/          # API client layer
+│   │   └── styles/            # Custom theme CSS
+│   ├── .env.example           # Sample frontend environment configuration
 │   └── package.json
 │
-├── backend/           # Express + MongoDB backend
-│   ├── config/        # Database connection
-│   ├── controllers/   # Route handler logic
-│   ├── middleware/    # Auth + error handling
-│   ├── models/        # Mongoose schemas
-│   ├── routes/        # Express routers
-│   ├── utils/         # Cloudinary helper
-│   ├── .env.example
+├── backend/                   # Express + MongoDB REST API
+│   ├── config/                # Database connection setup
+│   ├── controllers/           # Request handlers (products, categories, inquiries, etc.)
+│   ├── middleware/            # Authentication & error middleware
+│   ├── models/                # Mongoose data schemas
+│   ├── routes/                # Express API route definitions
+│   ├── utils/                 # Media upload helpers
+│   ├── .env.example           # Sample backend environment configuration
 │   ├── package.json
-│   └── server.js
+│   └── server.js              # Backend entry point
 │
+├── .gitignore
 └── README.md
 ```
 
 ---
 
-## Quick Start
+## Local Setup
 
-### 1. Clone & Install
+### 1. Install Dependencies
 
 ```bash
-# Install backend dependencies
+# Install backend packages
 cd backend
 npm install
 
-# Install frontend dependencies
+# Install frontend packages
 cd ../frontend
 npm install
 ```
 
-### 2. Configure Environment Variables
+### 2. Environment Configuration
 
-**Backend** — copy `.env.example` to `.env` and fill in your values:
+Create your local `.env` files from the provided templates and supply your own private credentials. **Never commit `.env` files or credentials to version control.**
 
-```bash
-cp backend/.env.example backend/.env
-```
+- **Backend (`backend/.env`):** Copy `backend/.env.example` and configure:
+  - `PORT` — Server port (default: `5000`)
+  - `MONGODB_URI` — Your MongoDB connection string
+  - `JWT_SECRET` — Strong random signing secret for authentication tokens
+  - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` — Cloudinary media credentials
+  - `WHATSAPP_NUMBER` — Business WhatsApp number (with country code, no `+`)
+  - `CORS_ORIGIN` — Allowed frontend origin URL
 
-```env
-MONGODB_URI=mongodb+srv://<user>:<pass>@cluster0.mongodb.net/3dunity?retryWrites=true&w=majority
-JWT_SECRET=your_super_secret_jwt_key_here
-JWT_EXPIRES_IN=7d
-PORT=5000
-CORS_ORIGIN=http://localhost:5173
+- **Frontend (`frontend/.env`):** Copy `frontend/.env.example` and configure:
+  - `VITE_API_URL` — Backend API base URL
+  - `VITE_WHATSAPP_NUMBER` — Business WhatsApp number for inquiry links
 
-# Cloudinary (get from cloudinary.com dashboard)
-CLOUDINARY_CLOUD_NAME=your_cloud_name
-CLOUDINARY_API_KEY=your_api_key
-CLOUDINARY_API_SECRET=your_api_secret
-```
-
-**Frontend** — copy `.env.example` to `.env`:
+### 3. Start Development Servers
 
 ```bash
-cp frontend/.env.example frontend/.env
-```
-
-```env
-VITE_API_URL=http://localhost:5000
-VITE_WHATSAPP_NUMBER=918866961005
-```
-
-### 3. Run Development Servers
-
-```bash
-# Terminal 1 — Backend
+# Terminal 1 — Start Backend API
 cd backend
 npm run dev
-# → Runs on http://localhost:5000
 
-# Terminal 2 — Frontend
+# Terminal 2 — Start Frontend App
 cd frontend
 npm run dev
-# → Runs on http://localhost:5173
 ```
 
 ---
 
-## Admin Panel
+## Public Routes
 
-Navigate to `http://localhost:5173/admin/login`
-
-**Default Admin** — Register first via the API, or use the demo fallback (backend offline):
-- Any email/password → creates a local demo session for UI testing
-
-**To create an admin account:**
-```bash
-# POST http://localhost:5000/api/auth/register
-{
-  "name": "Admin",
-  "email": "admin@3dunity.com",
-  "password": "yourpassword"
-}
-```
-
----
-
-## Public Pages
-
-| Path | Page |
+| Route | Description |
 |---|---|
-| `/` | Home |
-| `/about` | About Us |
-| `/products` | Products Listing |
-| `/products/:slug` | Product Details |
-| `/services` | Our Services |
-| `/process` | How It Works |
-| `/gallery` | Gallery |
-| `/contact` | Contact Us |
-| `/privacy-policy` | Privacy Policy |
-| `/terms` | Terms & Conditions |
-
-## Admin Pages
-
-| Path | Page |
-|---|---|
-| `/admin/login` | Admin Login |
-| `/admin/dashboard` | Dashboard Overview |
-| `/admin/products` | Product Management |
-| `/admin/products/add` | Add Product |
-| `/admin/products/edit/:id` | Edit Product |
-| `/admin/categories` | Category Management |
-| `/admin/inquiries` | Customer Inquiries |
-| `/admin/settings` | Website Settings |
-
----
-
-## API Endpoints
-
-| Method | Endpoint | Auth | Description |
-|---|---|---|---|
-| POST | `/api/auth/register` | No | Register admin |
-| POST | `/api/auth/login` | No | Login admin |
-| GET | `/api/products` | No | List products |
-| GET | `/api/products/:slug` | No | Get product |
-| POST | `/api/products` | ✅ | Create product |
-| PUT | `/api/products/:id` | ✅ | Update product |
-| DELETE | `/api/products/:id` | ✅ | Delete product |
-| GET | `/api/categories` | No | List categories |
-| POST | `/api/categories` | ✅ | Create category |
-| DELETE | `/api/categories/:id` | ✅ | Delete category |
-| POST | `/api/inquiries` | No | Submit inquiry |
-| GET | `/api/inquiries` | ✅ | List inquiries |
-| PUT | `/api/inquiries/:id` | ✅ | Update inquiry status |
-| GET | `/api/settings` | No | Get site settings |
-| PUT | `/api/settings` | ✅ | Update settings |
-| GET | `/api/dashboard/stats` | ✅ | Dashboard stats |
-| POST | `/api/upload` | ✅ | Upload image to Cloudinary |
-| GET | `/api/sitemap` | No | XML sitemap |
-| GET | `/api/health` | No | Health check |
+| `/` | Home page with studio hero, categories, featured products & gallery preview |
+| `/products` | Full product catalogue with filters, search & sorting |
+| `/products/:slug` | Detailed product view with specs & inquiry options |
+| `/services` | 3D printing, CAD modeling & prototyping services |
+| `/process` | Step-by-step 3D printing workflow |
+| `/gallery` | Showcase of completed 3D prints & creations |
+| `/about` | Studio overview, technology & mission |
+| `/contact` | Contact details, studio location & inquiry form |
+| `/privacy-policy` | Privacy policy |
+| `/terms` | Terms & conditions |
 
 ---
 
@@ -193,14 +127,14 @@ Navigate to `http://localhost:5173/admin/login`
 ```bash
 cd frontend
 npm run build
-# Output in frontend/dist/ — deploy to Vercel, Netlify, etc.
 ```
+
+The production bundle is generated in `frontend/dist/` and can be deployed to any static hosting provider (such as Vercel or Netlify), paired with your hosted Node.js backend service.
 
 ---
 
-## Notes
+## Security & Operational Notes
 
-- No shopping cart or payment gateway — inquiry/WhatsApp only
-- Images stored on Cloudinary (free tier: 25 GB storage)
-- WhatsApp Business integration via direct wa.me links
-- Pan India delivery supported
+- All secrets, database URIs, API keys, and admin credentials must be stored exclusively in `.env` files (already excluded via `.gitignore`) or your hosting provider's environment manager.
+- Inquiry-first storefront workflow (no online payment gateway stored or required).
+- Pan-India shipping supported.
