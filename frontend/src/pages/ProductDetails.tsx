@@ -195,7 +195,7 @@ export const ProductDetails: React.FC = () => {
               <img
                 src={selectedImage}
                 alt={product.name}
-                style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                style={{ width: "100%", height: "100%", objectFit: "contain" }}
               />
             </div>
 
@@ -217,7 +217,7 @@ export const ProductDetails: React.FC = () => {
                     flexShrink: 0,
                   }}
                 >
-                  <img src={img} alt={`Thumb ${idx + 1}`} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                  <img src={img} alt={`Thumb ${idx + 1}`} style={{ width: "100%", height: "100%", objectFit: "contain" }} />
                 </button>
               ))}
             </div>

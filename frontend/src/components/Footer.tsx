@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin, Instagram, Youtube, Linkedin, Facebook, ArrowRight, Check } from "./icons";
+import { Phone, Mail, MapPin, Instagram, Facebook, ArrowRight, Check } from "./icons";
 import logo from "../assets/logo.jpg";
 
 export const Footer: React.FC = () => {
@@ -52,29 +52,7 @@ export const Footer: React.FC = () => {
                 justifyContent: "center",
               }}>
                 <Instagram size={16} />
-              </a>
-              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" style={{
-                width: "36px",
-                height: "36px",
-                borderRadius: "50%",
-                background: "rgba(255,255,255,0.08)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}>
-                <Youtube size={16} />
-              </a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" style={{
-                width: "36px",
-                height: "36px",
-                borderRadius: "50%",
-                background: "rgba(255,255,255,0.08)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}>
-                <Linkedin size={16} />
-              </a>
+              </a>    
               <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" style={{
                 width: "36px",
                 height: "36px",
@@ -110,9 +88,7 @@ export const Footer: React.FC = () => {
               <li><Link to="/privacy-policy">Privacy Policy</Link></li>
               <li><Link to="/terms">Terms & Conditions</Link></li>
               <li><Link to="/process">Shipping & Delivery</Link></li>
-              <li><Link to="/contact">Return & Refund</Link></li>
-              <li><Link to="/admin/login">Admin Portal</Link></li>
-            </ul>
+              <li><Link to="/contact">Return & Refund</Link></li>            </ul>
           </div>
 
           {/* Col 4: Contact Us */}

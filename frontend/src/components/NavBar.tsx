@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { NavLink, Link, useNavigate } from "react-router-dom";
-import { Search, ShoppingBag, ArrowRight, X } from "./icons";
+import { Search, ArrowRight, X } from "./icons";
 import logo from "../assets/logo.jpg";
 
 interface NavBarProps {
@@ -83,7 +83,7 @@ export const NavBar: React.FC<NavBarProps> = ({ onOpenQuote }) => {
             <Search size={18} />
           </button>
 
-          {/* Quick Quote / Cart badge button */}
+          {/* Quick Quote / Cart badge button
           <Link
             to="/products"
             style={{
@@ -119,7 +119,7 @@ export const NavBar: React.FC<NavBarProps> = ({ onOpenQuote }) => {
             }}>
               0
             </span>
-          </Link>
+          </Link> */}
 
           {/* CTA Quote Button */}
           <button

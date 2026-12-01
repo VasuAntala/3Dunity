@@ -183,7 +183,7 @@ export const AdminProducts: React.FC = () => {
                           <img
                             src={primaryImg}
                             alt={p.name}
-                            style={{ width: "48px", height: "48px", borderRadius: "10px", objectFit: "cover" }}
+                            style={{ width: "48px", height: "48px", borderRadius: "10px", objectFit: "contain", background: "#f8fafc" }}
                           />
                           <div>
                             <div style={{ fontWeight: 700, color: "#0f172a" }}>{p.name}</div>

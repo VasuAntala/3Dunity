@@ -452,12 +452,13 @@ export const Home: React.FC = () => {
                   overflow: "hidden",
                   boxShadow: "var(--card-shadow)",
                   position: "relative",
+                  background: "#f1f5f9",
                 }}>
                   <img
                     src={item.image}
                     alt={item.title}
                     loading="lazy"
-                    style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.3s" }}
+                    style={{ width: "100%", height: "100%", objectFit: "contain", transition: "transform 0.3s" }}
                   />
                   <div style={{
                     position: "absolute",
@@ -499,11 +500,24 @@ export const Home: React.FC = () => {
                     "{t.text}"
                   </p>
                   <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-                    <img
-                      src={t.avatar}
-                      alt={t.name}
-                      style={{ width: "44px", height: "44px", borderRadius: "50%", objectFit: "cover" }}
-                    />
+                    <div
+                      aria-hidden="true"
+                      style={{
+                        width: "44px",
+                        height: "44px",
+                        borderRadius: "50%",
+                        background: "var(--brand-gradient)",
+                        color: "#ffffff",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        fontWeight: 700,
+                        fontSize: "1.05rem",
+                        flexShrink: 0,
+                      }}
+                    >
+                      {t.name.charAt(0).toUpperCase()}
+                    </div>
                     <div>
                       <div style={{ fontWeight: 700, fontSize: "0.92rem", color: "#071328" }}>{t.name}</div>
                       <div style={{ fontSize: "0.78rem", color: "#64748b" }}>{t.role}</div>

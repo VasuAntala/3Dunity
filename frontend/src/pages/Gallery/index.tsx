@@ -28,7 +28,7 @@ interface CategoryDoc {
 }
 
 export const Gallery: React.FC = () => {
-  const { openQuote } = (useOutletContext<{ openQuote?: () => void }>() || {});
+  const { openQuote } = (useOutletContext<{ openQuote?: (options?: { product?: string; image?: string }) => void }>() || {});
   const [selectedFilter, setSelectedFilter] = useState("all");
   const [activeModalItem, setActiveModalItem] = useState<GalleryDoc | null>(null);
 
@@ -187,7 +187,7 @@ export const Gallery: React.FC = () => {
                       src={item.image}
                       alt={item.title}
                       loading="lazy"
-                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                      style={{ width: "100%", height: "100%", objectFit: "contain" }}
                     />
                     <div style={{
                       position: "absolute",
@@ -234,7 +234,7 @@ export const Gallery: React.FC = () => {
                 Let's turn it into a stunning 3D printed reality. Share your sketch, photo or file.
               </p>
               <button
-                onClick={openQuote}
+                onClick={() => openQuote && openQuote()}
                 className="btn-secondary-outline"
                 style={{ background: "#ffffff", color: "#0284c7", fontWeight: 700, border: "none" }}
               >
@@ -308,7 +308,7 @@ export const Gallery: React.FC = () => {
             <img
               src={activeModalItem.image}
               alt={activeModalItem.title}
-              style={{ width: "100%", height: "360px", objectFit: "cover" }}
+              style={{ width: "100%", height: "360px", objectFit: "contain", background: "#f1f5f9" }}
             />
 
             <div style={{ padding: "24px 30px" }}>
@@ -324,8 +324,11 @@ export const Gallery: React.FC = () => {
               <div style={{ display: "flex", gap: "12px" }}>
                 <button
                   onClick={() => {
+                    const selected = activeModalItem;
                     setActiveModalItem(null);
-                    if (openQuote) openQuote();
+                    if (openQuote && selected) {
+                      openQuote({ product: selected.title, image: selected.image });
+                    }
                   }}
                   className="btn-primary-gradient"
                 >

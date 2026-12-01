@@ -404,7 +404,7 @@ export const AdminAddEditProduct: React.FC = () => {
           <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginBottom: "12px" }}>
             {formData.images.map((imgUrl, idx) => (
               <div key={idx} style={{ position: "relative", width: "80px", height: "80px", borderRadius: "8px", overflow: "hidden", border: "1px solid #e2e8f0" }}>
-                <img src={imgUrl} alt="Product preview" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                <img src={imgUrl} alt="Product preview" style={{ width: "100%", height: "100%", objectFit: "contain", background: "#f8fafc" }} />
                 <button
                   type="button"
                   onClick={() => handleRemoveImage(idx)}
