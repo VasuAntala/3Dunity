@@ -1,5 +1,7 @@
 // backend/server.js
 require('dotenv').config();
+const fs = require('fs');
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
@@ -21,7 +23,7 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 const cookieParser = require('cookie-parser');
 app.use(cookieParser());
 app.use(cors({ origin: process.env.CORS_ORIGIN || '*', credentials: true }));
-app.use(helmet());
+app.use(helmet({ contentSecurityPolicy: false }));
 app.use(
   rateLimit({
     windowMs: 15 * 60 * 1000,
@@ -42,6 +44,18 @@ app.use('/api/sitemap', require('./routes/sitemap'));
 
 // Health check
 app.get('/api/health', (req, res) => res.json({ status: 'ok', time: new Date().toISOString() }));
+
+// Serve built frontend (for single-server / shared hosting deployment)
+const publicDir = path.join(__dirname, 'public');
+if (fs.existsSync(publicDir)) {
+  app.use(express.static(publicDir));
+  app.use((req, res, next) => {
+    if (req.method === 'GET' && !req.path.startsWith('/api')) {
+      return res.sendFile(path.join(publicDir, 'index.html'));
+    }
+    next();
+  });
+}
 
 // Error handling
 app.use(notFound);
