@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:backend": "npm run build && npm --prefix ../backend run build",
     "lint": "eslint .",
     "preview": "vite preview"
   },
