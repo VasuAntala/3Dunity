@@ -58,7 +58,7 @@ export const Home: React.FC = () => {
                 High-quality, customizable 3D models for personal, professional and business needs. From one-off artistic decor to functional engineering prototypes.
               </p>
 
-              <div style={{ display: "flex", gap: "16px", flexWrap: "wrap", marginBottom: "40px" }}>
+              <div className="hero-actions" style={{ marginBottom: "36px" }}>
                 <Link to="/products" className="btn-primary-gradient" style={{ fontSize: "1rem", padding: "12px 28px" }}>
                   Explore Products <ArrowRight size={18} />
                 </Link>
@@ -108,40 +108,16 @@ export const Home: React.FC = () => {
 
             {/* Right Col: 3D Printer Visual Composite */}
             <div className="col-lg-6">
-              <div style={{
-                position: "relative",
-                background: "linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(240,249,255,0.9) 100%)",
-                borderRadius: "28px",
-                padding: "20px",
-                boxShadow: "0 20px 40px -10px rgba(0, 132, 255, 0.12)",
-                border: "1px solid rgba(226, 232, 240, 0.8)",
-              }}>
+              <div className="hero-visual-card">
                 <img
                   src="/hero-studio-real.jpg"
                   alt="3D Unity Real 3D Printing Studio & Custom Printed Decor Collection"
-                  style={{
-                    width: "100%",
-                    height: "380px",
-                    objectFit: "cover",
-                    borderRadius: "20px",
-                  }}
+                  className="hero-visual-img"
                 />
 
                 {/* Floating Studio Badge */}
-                <div style={{
-                  position: "absolute",
-                  bottom: "28px",
-                  left: "28px",
-                  background: "rgba(255, 255, 255, 0.94)",
-                  backdropFilter: "blur(8px)",
-                  padding: "10px 14px",
-                  borderRadius: "14px",
-                  boxShadow: "0 10px 25px rgba(0,0,0,0.12)",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "10px",
-                }}>
-                  <div style={{ width: "40px", height: "40px", borderRadius: "10px", background: "var(--brand-gradient)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <div className="hero-studio-badge">
+                  <div style={{ width: "40px", height: "40px", borderRadius: "10px", background: "var(--brand-gradient)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                     <Printer size={20} />
                   </div>
                   <div>
@@ -406,7 +382,7 @@ export const Home: React.FC = () => {
                 </p>
                 <button
                   onClick={openQuote}
-                  className="btn-secondary-outline"
+                  className="btn-secondary-outline btn-mobile-full"
                   style={{ background: "#ffffff", color: "#0284c7", fontWeight: 700, padding: "12px 28px", border: "none" }}
                 >
                   Get a Quote Now <ArrowRight size={16} />

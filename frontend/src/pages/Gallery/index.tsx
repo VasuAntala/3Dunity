@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useOutletContext } from "react-router-dom";
+import { Link, useOutletContext } from "react-router-dom";
 import {
   ArrowRight,
   Eye,
@@ -12,10 +12,12 @@ import {
 } from "../../components/icons";
 import { productsAPI, categoriesAPI } from "../../services/api";
 import { SEO } from "../../components/SEO";
+import { PRODUCTS, CATEGORIES } from "../../data/mockData";
 
 interface GalleryDoc {
   id: string;
   title: string;
+  slug?: string;
   category: string;
   image: string;
   description?: string;
@@ -27,13 +29,59 @@ interface CategoryDoc {
   slug: string;
 }
 
+const mapProductsToGallery = (productsList: any[]): GalleryDoc[] => {
+  const mapped: GalleryDoc[] = [];
+  productsList.forEach((p: any) => {
+    const catName =
+      typeof p.category === "object" && p.category !== null
+        ? p.category.name
+        : typeof p.category === "string" && p.category.trim()
+        ? p.category
+        : "3D Creation";
+    const imgs =
+      Array.isArray(p.images) && p.images.length > 0
+        ? p.images
+        : ["/products/banana-bowl.png"];
+    imgs.forEach((img: string, idx: number) => {
+      mapped.push({
+        id: `${p._id || p.slug}-${idx}`,
+        title: p.name + (imgs.length > 1 ? ` (Angle ${idx + 1})` : ""),
+        slug: p.slug,
+        category: catName,
+        image: img,
+        description: p.shortDescription || p.description,
+      });
+    });
+  });
+  return mapped;
+};
+
+const getFallbackCategories = (mappedItems: GalleryDoc[]): CategoryDoc[] => {
+  const activeNames = new Set(mappedItems.map((m) => m.category.toLowerCase()));
+  const fromConfig = CATEGORIES.filter(
+    (c) => c.slug !== "all" && activeNames.has(c.name.toLowerCase())
+  ).map((c) => ({
+    _id: c.id,
+    name: c.name,
+    slug: c.slug,
+  }));
+  if (fromConfig.length > 0) return fromConfig;
+  return Array.from(new Set(mappedItems.map((m) => m.category))).map((name, idx) => ({
+    _id: `cat-${idx}`,
+    name,
+    slug: name.toLowerCase().replace(/\s+/g, "-"),
+  }));
+};
+
 export const Gallery: React.FC = () => {
   const { openQuote } = (useOutletContext<{ openQuote?: (options?: { product?: string; image?: string }) => void }>() || {});
   const [selectedFilter, setSelectedFilter] = useState("all");
   const [activeModalItem, setActiveModalItem] = useState<GalleryDoc | null>(null);
 
-  const [items, setItems] = useState<GalleryDoc[]>([]);
-  const [categories, setCategories] = useState<CategoryDoc[]>([]);
+  const [items, setItems] = useState<GalleryDoc[]>(() => mapProductsToGallery(PRODUCTS));
+  const [categories, setCategories] = useState<CategoryDoc[]>(() =>
+    getFallbackCategories(mapProductsToGallery(PRODUCTS))
+  );
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -44,28 +92,22 @@ export const Gallery: React.FC = () => {
           productsAPI.getAll(),
           categoriesAPI.getAll(),
         ]);
-        const productsList = Array.isArray(prodRes.data) ? prodRes.data : [];
-        const catsList = Array.isArray(catRes.data) ? catRes.data : [];
-
-        setCategories(catsList);
-
-        const mapped: GalleryDoc[] = [];
-        productsList.forEach((p: any) => {
-          const catName = typeof p.category === "object" && p.category !== null ? p.category.name : "3D Creation";
-          const imgs = Array.isArray(p.images) && p.images.length > 0 ? p.images : ["https://via.placeholder.com/600x400?text=3D+Unity"];
-          imgs.forEach((img: string, idx: number) => {
-            mapped.push({
-              id: `${p._id}-${idx}`,
-              title: p.name + (imgs.length > 1 ? ` (Angle ${idx + 1})` : ""),
-              category: catName,
-              image: img,
-              description: p.shortDescription || p.description,
-            });
-          });
-        });
+        const productsList =
+          Array.isArray(prodRes.data) && prodRes.data.length > 0 ? prodRes.data : PRODUCTS;
+        const mapped = mapProductsToGallery(productsList);
         setItems(mapped);
+
+        const apiCats = Array.isArray(catRes.data) && catRes.data.length > 0 ? catRes.data : [];
+        const activeCatNames = new Set(mapped.map((m) => m.category.toLowerCase()));
+        const matchedApiCats = apiCats.filter((c: CategoryDoc) =>
+          activeCatNames.has(c.name.toLowerCase())
+        );
+        setCategories(matchedApiCats.length > 0 ? matchedApiCats : getFallbackCategories(mapped));
       } catch (err) {
-        console.error("Failed to load gallery items", err);
+        console.error("Failed to load live gallery items, displaying catalogue fallback", err);
+        const fallbackMapped = mapProductsToGallery(PRODUCTS);
+        setItems(fallbackMapped);
+        setCategories(getFallbackCategories(fallbackMapped));
       } finally {
         setLoading(false);
       }
@@ -114,6 +156,7 @@ export const Gallery: React.FC = () => {
         }}>
           <button
             onClick={() => setSelectedFilter("all")}
+            className="gallery-filter-btn"
             style={{
               display: "inline-flex",
               alignItems: "center",
@@ -134,6 +177,7 @@ export const Gallery: React.FC = () => {
             <button
               key={c._id}
               onClick={() => setSelectedFilter(c.name)}
+              className="gallery-filter-btn"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -156,7 +200,7 @@ export const Gallery: React.FC = () => {
 
       {/* Gallery Photo Grid */}
       <div className="unity-container">
-        {loading ? (
+        {loading && items.length === 0 ? (
           <div style={{ textAlign: "center", padding: "60px 20px", color: "#64748b" }}>
             Loading dynamic creations from database...
           </div>
@@ -235,7 +279,7 @@ export const Gallery: React.FC = () => {
               </p>
               <button
                 onClick={() => openQuote && openQuote()}
-                className="btn-secondary-outline"
+                className="btn-secondary-outline btn-mobile-full"
                 style={{ background: "#ffffff", color: "#0284c7", fontWeight: 700, border: "none" }}
               >
                 Get a Custom Quote <ArrowRight size={16} />
@@ -260,39 +304,28 @@ export const Gallery: React.FC = () => {
 
       {/* Lightbox / Item Detail Modal */}
       {activeModalItem && (
-        <div style={{
-          position: "fixed",
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          background: "rgba(15, 23, 42, 0.75)",
-          backdropFilter: "blur(6px)",
-          zIndex: 3000,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          padding: "20px",
-        }}>
+        <div className="quote-modal-overlay" style={{ zIndex: 3000 }}>
           <div style={{
             background: "#ffffff",
             borderRadius: "24px",
             maxWidth: "680px",
             width: "100%",
-            overflow: "hidden",
+            maxHeight: "90vh",
+            overflowY: "auto",
             boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.3)",
             position: "relative",
           }}>
             <button
               onClick={() => setActiveModalItem(null)}
+              aria-label="Close gallery preview"
               style={{
                 position: "absolute",
-                top: "16px",
-                right: "16px",
-                width: "38px",
-                height: "38px",
+                top: "14px",
+                right: "14px",
+                width: "40px",
+                height: "40px",
                 borderRadius: "50%",
-                background: "rgba(0,0,0,0.6)",
+                background: "rgba(0,0,0,0.65)",
                 border: "none",
                 color: "#ffffff",
                 display: "flex",
@@ -308,20 +341,29 @@ export const Gallery: React.FC = () => {
             <img
               src={activeModalItem.image}
               alt={activeModalItem.title}
-              style={{ width: "100%", height: "360px", objectFit: "contain", background: "#f1f5f9" }}
+              style={{ width: "100%", maxHeight: "340px", height: "auto", minHeight: "200px", objectFit: "contain", background: "#f1f5f9" }}
             />
 
-            <div style={{ padding: "24px 30px" }}>
+            <div style={{ padding: "20px 22px 24px" }}>
               <span style={{ fontSize: "0.8rem", fontWeight: 700, color: "#0084ff", textTransform: "uppercase" }}>
                 {activeModalItem.category}
               </span>
-              <h3 style={{ fontSize: "1.45rem", fontWeight: 800, color: "#071328", marginTop: "4px", marginBottom: "8px" }}>
+              <h3 style={{ fontSize: "1.35rem", fontWeight: 800, color: "#071328", marginTop: "4px", marginBottom: "8px" }}>
                 {activeModalItem.title}
               </h3>
               <p style={{ color: "#64748b", fontSize: "0.95rem", lineHeight: 1.6, marginBottom: "20px" }}>
                 {activeModalItem.description || "Precision engineered and finished at the 3D Unity studio in Surat, Gujarat."}
               </p>
-              <div style={{ display: "flex", gap: "12px" }}>
+              <div className="responsive-cta-group">
+                {activeModalItem.slug && (
+                  <Link
+                    to={`/products/${activeModalItem.slug}`}
+                    onClick={() => setActiveModalItem(null)}
+                    className="btn-primary-gradient"
+                  >
+                    View Product <ArrowRight size={16} />
+                  </Link>
+                )}
                 <button
                   onClick={() => {
                     const selected = activeModalItem;
@@ -330,7 +372,7 @@ export const Gallery: React.FC = () => {
                       openQuote({ product: selected.title, image: selected.image });
                     }
                   }}
-                  className="btn-primary-gradient"
+                  className={activeModalItem.slug ? "btn-secondary-outline" : "btn-primary-gradient"}
                 >
                   Order Similar Creation <ArrowRight size={16} />
                 </button>

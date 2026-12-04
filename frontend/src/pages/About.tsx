@@ -36,7 +36,7 @@ export const About: React.FC = () => {
               <p className="hero-subtitle">
                 Based in Surat, Gujarat, 3D Unity was founded with a singular ambition: to bridge the gap between creative imagination and physical engineering using advanced additive manufacturing.
               </p>
-              <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
+              <div className="hero-actions">
                 <button onClick={openQuote} className="btn-primary-gradient" style={{ padding: "12px 28px" }}>
                   Start a Project <ArrowRight size={16} />
                 </button>
@@ -154,8 +154,8 @@ export const About: React.FC = () => {
               </p>
             </div>
 
-            <div style={{ display: "flex", gap: "12px" }}>
-              <Link to="/contact" className="btn-primary-gradient" style={{ padding: "12px 24px" }}>
+            <div className="responsive-cta-group">
+              <Link to="/contact" className="btn-primary-gradient btn-mobile-full" style={{ padding: "12px 24px" }}>
                 Schedule a Visit <ArrowRight size={16} />
               </Link>
             </div>

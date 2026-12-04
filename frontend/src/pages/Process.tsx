@@ -90,7 +90,7 @@ export const Process: React.FC = () => {
             <p className="hero-subtitle" style={{ margin: "0 auto 30px" }}>
               Our seamless, precision-guided workflow ensures your custom models and batch orders are delivered with zero surprises and unmatched structural fidelity.
             </p>
-            <button onClick={openQuote} className="btn-primary-gradient" style={{ padding: "12px 28px" }}>
+            <button onClick={openQuote} className="btn-primary-gradient btn-mobile-full" style={{ padding: "12px 28px" }}>
               Start Your Project Today <ArrowRight size={16} />
             </button>
           </div>

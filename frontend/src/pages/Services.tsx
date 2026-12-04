@@ -92,7 +92,7 @@ export const Services: React.FC = () => {
               <p className="hero-subtitle">
                 From concept to creation, we provide end-to-end 3D printing and digital manufacturing services tailored for individuals, architects, creators, and businesses.
               </p>
-              <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
+              <div className="hero-actions">
                 <button onClick={openQuote} className="btn-primary-gradient" style={{ padding: "12px 28px" }}>
                   Get a Quote <ArrowRight size={16} />
                 </button>

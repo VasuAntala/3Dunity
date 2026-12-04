@@ -46,9 +46,14 @@ export const Products: React.FC = () => {
   const categoryParam = searchParams.get("category") || "all";
   const searchParam = searchParams.get("search") || "";
 
-  const [products, setProducts] = useState<ProductDoc[]>([]);
-  const [categories, setCategories] = useState<CategoryDoc[]>([]);
-  const [loading, setLoading] = useState(true);
+  const fallbackCats = useMemo(
+    () => CATEGORIES.filter((c) => c.slug !== "all").map((c) => ({ _id: c.id, name: c.name, slug: c.slug })),
+    []
+  );
+
+  const [products, setProducts] = useState<ProductDoc[]>(() => PRODUCTS as any);
+  const [categories, setCategories] = useState<CategoryDoc[]>(() => fallbackCats);
+  const [loading, setLoading] = useState(false);
 
   const [selectedCategory, setSelectedCategory] = useState<string>(categoryParam);
   const [selectedMaterials, setSelectedMaterials] = useState<string[]>([]);
@@ -59,30 +64,39 @@ export const Products: React.FC = () => {
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState(searchParam);
 
+  useEffect(() => {
+    setSelectedCategory(categoryParam);
+  }, [categoryParam]);
+
+  useEffect(() => {
+    setSearchTerm(searchParam);
+  }, [searchParam]);
+
   const materialsList = ["PLA", "Resin", "PETG", "ABS", "Marble PLA"];
 
   useEffect(() => {
     const fetchData = async () => {
-      setLoading(true);
       try {
         const [prodRes, catRes] = await Promise.all([
           productsAPI.getAll(),
           categoriesAPI.getAll(),
         ]);
         const fetchedProducts = Array.isArray(prodRes.data) && prodRes.data.length > 0 ? prodRes.data : (PRODUCTS as any);
-        const fetchedCategories = Array.isArray(catRes.data) && catRes.data.length > 0 ? catRes.data : (CATEGORIES as any);
+        const fetchedCategories = Array.isArray(catRes.data) && catRes.data.length > 0
+          ? catRes.data.filter((c: CategoryDoc) => c.slug !== "all")
+          : fallbackCats;
         setProducts(fetchedProducts);
         setCategories(fetchedCategories);
       } catch (err) {
-        console.error("Failed to load products/categories, using real catalogue data", err);
+        console.error("Failed to load live products/categories, using real catalogue data", err);
         setProducts(PRODUCTS as any);
-        setCategories(CATEGORIES as any);
+        setCategories(fallbackCats);
       } finally {
         setLoading(false);
       }
     };
     fetchData();
-  }, []);
+  }, [fallbackCats]);
 
   const handleCategoryChange = (slug: string) => {
     setSelectedCategory(slug);
@@ -356,7 +370,7 @@ export const Products: React.FC = () => {
                 Showing <strong style={{ color: "#0f172a" }}>{filteredProducts.length}</strong> products
               </div>
 
-              <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
                 {/* Sort By Dropdown */}
                 <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                   <span style={{ fontSize: "0.85rem", color: "#64748b" }}>Sort By:</span>
@@ -364,13 +378,14 @@ export const Products: React.FC = () => {
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value)}
                     style={{
-                      padding: "6px 12px",
+                      padding: "8px 12px",
                       borderRadius: "8px",
                       border: "1px solid #cbd5e1",
                       fontSize: "0.85rem",
                       background: "#ffffff",
                       color: "#0f172a",
                       outline: "none",
+                      minHeight: "38px",
                     }}
                   >
                     <option value="featured">Latest / Featured</option>
@@ -381,16 +396,17 @@ export const Products: React.FC = () => {
                 </div>
 
                 {/* Grid / List View Toggle */}
-                <div style={{ display: "flex", gap: "4px" }}>
+                <div style={{ display: "flex", gap: "6px" }}>
                   <button
                     onClick={() => setViewMode("grid")}
+                    aria-label="Grid View"
                     style={{
                       background: viewMode === "grid" ? "#0084ff" : "#f1f5f9",
                       color: viewMode === "grid" ? "#ffffff" : "#64748b",
                       border: "none",
-                      width: "32px",
-                      height: "32px",
-                      borderRadius: "6px",
+                      width: "38px",
+                      height: "38px",
+                      borderRadius: "8px",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
@@ -402,13 +418,14 @@ export const Products: React.FC = () => {
                   </button>
                   <button
                     onClick={() => setViewMode("list")}
+                    aria-label="List View"
                     style={{
                       background: viewMode === "list" ? "#0084ff" : "#f1f5f9",
                       color: viewMode === "list" ? "#ffffff" : "#64748b",
                       border: "none",
-                      width: "32px",
-                      height: "32px",
-                      borderRadius: "6px",
+                      width: "38px",
+                      height: "38px",
+                      borderRadius: "8px",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
@@ -501,14 +518,15 @@ export const Products: React.FC = () => {
                       border: "1px solid #edf2f7",
                       padding: "16px",
                       display: "flex",
-                      gap: "20px",
+                      flexWrap: "wrap",
+                      gap: "16px",
                       alignItems: "center",
                       boxShadow: "var(--card-shadow)",
                     }}>
-                      <div style={{ width: "140px", height: "130px", borderRadius: "12px", overflow: "hidden", flexShrink: 0, background: "#f1f5f9" }}>
+                      <div style={{ width: "120px", height: "120px", borderRadius: "12px", overflow: "hidden", flexShrink: 0, background: "#f1f5f9" }}>
                         <img src={img} alt={p.name} style={{ width: "100%", height: "100%", objectFit: "contain" }} />
                       </div>
-                      <div style={{ flex: 1 }}>
+                      <div style={{ flex: "1 1 220px", minWidth: 0 }}>
                         <div style={{ fontSize: "0.8rem", color: "#0084ff", fontWeight: 600, textTransform: "uppercase" }}>{catName}</div>
                         <Link to={`/products/${p.slug}`} style={{ fontSize: "1.15rem", fontWeight: 700, color: "#071328", textDecoration: "none" }}>
                           {p.name}
@@ -520,8 +538,8 @@ export const Products: React.FC = () => {
                           <span className="product-price">₹{(p.price || 0).toLocaleString("en-IN")}</span>
                         </div>
                       </div>
-                      <div>
-                        <Link to={`/products/${p.slug}`} className="btn-primary-gradient" style={{ padding: "10px 20px" }}>
+                      <div className="btn-mobile-full">
+                        <Link to={`/products/${p.slug}`} className="btn-primary-gradient btn-mobile-full" style={{ padding: "10px 20px" }}>
                           View Details <ArrowRight size={16} />
                         </Link>
                       </div>

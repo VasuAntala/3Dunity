@@ -74,7 +74,7 @@ export const Contact: React.FC = () => {
               <p className="hero-subtitle">
                 Have a question, project idea, or custom requirement? We're here to help you bring it to life with 3D printing.
               </p>
-              <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
+              <div className="hero-actions">
                 <button onClick={scrollToForm} className="btn-primary-gradient" style={{ padding: "12px 28px" }}>
                   <Send size={16} /> Send Us a Message
                 </button>
@@ -372,7 +372,7 @@ export const Contact: React.FC = () => {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="btn-primary-gradient"
+                      className="btn-primary-gradient btn-mobile-full"
                       style={{ padding: "14px 32px", fontSize: "1rem" }}
                     >
                       <Send size={18} /> {loading ? "Sending..." : "Send Message"}

@@ -61,15 +61,16 @@ export const NavBar: React.FC<NavBarProps> = ({ onOpenQuote }) => {
         </nav>
 
         {/* Right Actions */}
-        <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
           {/* Search Trigger */}
           <button
             onClick={() => setSearchOpen(!searchOpen)}
+            aria-label="Toggle product search"
             style={{
               background: "#f1f5f9",
               border: "none",
-              width: "40px",
-              height: "40px",
+              width: "42px",
+              height: "42px",
               borderRadius: "50%",
               display: "flex",
               alignItems: "center",
@@ -133,11 +134,14 @@ export const NavBar: React.FC<NavBarProps> = ({ onOpenQuote }) => {
           {/* Mobile Hamburger Toggle */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="d-lg-none"
+            className="d-lg-none d-inline-flex align-items-center justify-content-center"
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             style={{
               background: "#f8fafc",
               border: "1px solid #cbd5e1",
-              borderRadius: "8px",
+              borderRadius: "10px",
+              width: "44px",
+              height: "44px",
               padding: "8px",
               cursor: "pointer",
               color: "#0f172a",
@@ -158,10 +162,10 @@ export const NavBar: React.FC<NavBarProps> = ({ onOpenQuote }) => {
       {searchOpen && (
         <div style={{ background: "#ffffff", borderTop: "1px solid #f1f5f9", padding: "12px 0", boxShadow: "0 4px 12px rgba(0,0,0,0.05)" }}>
           <div className="unity-container">
-            <form onSubmit={handleSearchSubmit} style={{ display: "flex", gap: "10px" }}>
+            <form onSubmit={handleSearchSubmit} className="nav-search-form" style={{ display: "flex", gap: "10px" }}>
               <input
                 type="text"
-                placeholder="Search 3D models, sculptures, miniature houses, gears, keychains..."
+                placeholder="Search 3D models, statues, vases..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 autoFocus
@@ -172,6 +176,7 @@ export const NavBar: React.FC<NavBarProps> = ({ onOpenQuote }) => {
                   border: "1.5px solid #0084ff",
                   outline: "none",
                   fontSize: "0.95rem",
+                  minHeight: "44px",
                 }}
               />
               <button type="submit" className="btn-primary-gradient">Search</button>

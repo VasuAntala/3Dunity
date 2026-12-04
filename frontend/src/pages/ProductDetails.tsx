@@ -260,7 +260,7 @@ export const ProductDetails: React.FC = () => {
             </p>
 
             {/* 3 Features Pills */}
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "10px", marginBottom: "28px" }}>
+            <div className="product-specs-pills" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "10px", marginBottom: "28px" }}>
               <div style={{ background: "#f8fafc", border: "1px solid #edf2f7", borderRadius: "12px", padding: "10px", textAlign: "center" }}>
                 <Check size={18} color="#0084ff" />
                 <div style={{ fontSize: "0.75rem", fontWeight: 700, color: "#0f172a", marginTop: "4px" }}>High Precision</div>
@@ -337,18 +337,20 @@ export const ProductDetails: React.FC = () => {
             )}
 
             {/* Quantity & CTA Buttons */}
-            <div style={{ display: "flex", gap: "12px", alignItems: "center", marginBottom: "20px" }}>
-              <div style={{ display: "flex", alignItems: "center", border: "1.5px solid #cbd5e1", borderRadius: "10px", background: "#ffffff" }}>
+            <div className="product-cta-row" style={{ display: "flex", gap: "12px", alignItems: "center", marginBottom: "14px" }}>
+              <div className="qty-stepper" style={{ display: "flex", alignItems: "center", border: "1.5px solid #cbd5e1", borderRadius: "10px", background: "#ffffff" }}>
                 <button
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  style={{ width: "38px", height: "42px", background: "none", border: "none", fontSize: "1.1rem", cursor: "pointer", color: "#334155" }}
+                  aria-label="Decrease quantity"
+                  style={{ width: "42px", height: "44px", background: "none", border: "none", fontSize: "1.1rem", cursor: "pointer", color: "#334155" }}
                 >
                   -
                 </button>
-                <span style={{ width: "32px", textAlign: "center", fontWeight: 700, fontSize: "0.95rem" }}>{quantity}</span>
+                <span style={{ width: "34px", textAlign: "center", fontWeight: 700, fontSize: "0.95rem" }}>{quantity}</span>
                 <button
                   onClick={() => setQuantity(quantity + 1)}
-                  style={{ width: "38px", height: "42px", background: "none", border: "none", fontSize: "1.1rem", cursor: "pointer", color: "#334155" }}
+                  aria-label="Increase quantity"
+                  style={{ width: "42px", height: "44px", background: "none", border: "none", fontSize: "1.1rem", cursor: "pointer", color: "#334155" }}
                 >
                   +
                 </button>
@@ -372,7 +374,7 @@ export const ProductDetails: React.FC = () => {
             </button>
 
             {/* Production & Delivery notes */}
-            <div style={{ display: "flex", justifyContent: "space-between", marginTop: "24px", paddingTop: "16px", borderTop: "1px solid #e2e8f0", fontSize: "0.82rem", color: "#64748b" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "10px", marginTop: "24px", paddingTop: "16px", borderTop: "1px solid #e2e8f0", fontSize: "0.82rem", color: "#64748b" }}>
               <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                 <Box size={16} color="#0084ff" /> Made to Order (3-5 days production)
               </span>

@@ -3,7 +3,7 @@ import { MapPin, Mail, Phone, Instagram, Facebook } from "./icons";
 
 export const TopBar: React.FC = () => {
   return (
-    <div className="top-info-bar">
+    <div className="top-info-bar d-none d-md-block">
       <div className="unity-container" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "8px" }}>
         {/* Left: Contact Info */}
         <div style={{ display: "flex", alignItems: "center", gap: "20px", flexWrap: "wrap" }}>

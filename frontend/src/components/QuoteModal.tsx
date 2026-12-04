@@ -120,31 +120,8 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
   };
 
   return (
-    <div style={{
-      position: "fixed",
-      top: 0,
-      left: 0,
-      right: 0,
-      bottom: 0,
-      backgroundColor: "rgba(15, 23, 42, 0.6)",
-      backdropFilter: "blur(4px)",
-      zIndex: 2000,
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      padding: "20px",
-    }}>
-      <div style={{
-        background: "#ffffff",
-        borderRadius: "24px",
-        maxWidth: "560px",
-        width: "100%",
-        padding: "32px",
-        position: "relative",
-        boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)",
-        maxHeight: "90vh",
-        overflowY: "auto",
-      }}>
+    <div className="quote-modal-overlay">
+      <div className="quote-modal-card">
         <button
           onClick={onClose}
           style={{
@@ -185,7 +162,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
             <p style={{ color: "#64748b", fontSize: "0.95rem", lineHeight: 1.6, marginBottom: "24px" }}>
               Thank you for sharing your requirements. Our 3D printing engineering team will review your specifications and get in touch within 2-4 hours.
             </p>
-            <div style={{ display: "flex", gap: "12px", justifyContent: "center" }}>
+            <div className="responsive-cta-group" style={{ justifyContent: "center" }}>
               <button onClick={handleWhatsAppDirect} className="btn-primary-gradient" style={{ background: "#25d366" }}>
                 <WhatsAppIcon size={18} /> Chat Directly on WhatsApp
               </button>
@@ -378,7 +355,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                 />
               </div>
 
-              <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
+              <div className="responsive-cta-group">
                 <button
                   type="submit"
                   disabled={loading}
@@ -390,17 +367,11 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                 <button
                   type="button"
                   onClick={handleWhatsAppDirect}
+                  className="btn-primary-gradient"
                   style={{
                     background: "#25d366",
-                    color: "#ffffff",
-                    fontWeight: 600,
-                    borderRadius: "9999px",
                     padding: "12px 20px",
-                    border: "none",
-                    cursor: "pointer",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "8px",
+                    boxShadow: "0 4px 14px rgba(37, 211, 102, 0.3)",
                   }}
                 >
                   <WhatsAppIcon size={18} /> WhatsApp
