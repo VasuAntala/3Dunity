@@ -90,7 +90,7 @@ export const PrivacyPolicy: React.FC = () => {
               </p>
               <div style={{ background: "#f8fafc", padding: "16px 20px", borderRadius: "12px", border: "1px solid #e2e8f0" }}>
                 <div><strong>Business Name:</strong> 3D Unity</div>
-                <div><strong>Email:</strong> 3duniti1@gmail.com</div>
+                <div><strong>Email:</strong> 3dunity1@gmail.com</div>
                 <div><strong>Mobile:</strong> +91 88669 61005</div>
                 <div><strong>Address:</strong> 215 Apple Square, Yogi Chowk, Surat, Gujarat - 395010</div>
               </div>

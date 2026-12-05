@@ -3,7 +3,7 @@ import { authAPI } from "../services/api";
 
 const STATIC_ADMIN = {
   id: "static-admin-01",
-  email: "3duniti1@gmail.com",
+  email: "3dunity1@gmail.com",
   password: "3DUnity@1",
   role: "admin",
 };

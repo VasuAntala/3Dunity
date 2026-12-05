@@ -138,7 +138,7 @@ export const Contact: React.FC = () => {
                 </a>
 
                 <a
-                  href="mailto:3duniti1@gmail.com"
+                  href="mailto:3dunity1@gmail.com"
                   style={{
                     display: "flex",
                     alignItems: "center",
@@ -157,7 +157,7 @@ export const Contact: React.FC = () => {
                     </div>
                     <div>
                       <div style={{ fontSize: "0.82rem", color: "#64748b" }}>Email Us</div>
-                      <div style={{ fontSize: "1rem", fontWeight: 700, color: "#071328" }}>3duniti1@gmail.com</div>
+                      <div style={{ fontSize: "1rem", fontWeight: 700, color: "#071328" }}>3dunity1@gmail.com</div>
                     </div>
                   </div>
                   <ArrowRight size={18} color="#0084ff" />

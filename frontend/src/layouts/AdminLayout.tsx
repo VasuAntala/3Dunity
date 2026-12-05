@@ -13,7 +13,7 @@ import {
 } from "../components/icons";
 
 export const AdminLayout: React.FC = () => {
-  const { logout } = useAuth();
+  const { admin, logout } = useAuth();
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -149,7 +149,7 @@ export const AdminLayout: React.FC = () => {
             Workspace: <strong style={{ color: "#071328" }}>3D Unity Production Manager</strong>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
-            <span style={{ fontSize: "0.85rem", color: "#64748b" }}>Logged in as: <strong>admin@3dunity.com</strong></span>
+            <span style={{ fontSize: "0.85rem", color: "#64748b" }}>Logged in as: <strong>{admin?.email || "3dunity1@gmail.com"}</strong></span>
             <div style={{
               width: "36px",
               height: "36px",

@@ -137,7 +137,7 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
           </div>
           <div className="mobile-contact-item">
             <Mail size={14} color="var(--color-primary)" />
-            <span>hello@3dunity.com</span>
+            <span>3dunity1@gmail.com</span>
           </div>
           <div className="mobile-contact-item">
             <Phone size={14} color="var(--color-primary)" />

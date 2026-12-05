@@ -15,7 +15,7 @@ export const TopBar: React.FC = () => {
           </span>
           <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
             <Mail size={14} color="#00b4d8" />
-            <a href="mailto:3duniti1@gmail.com">3duniti1@gmail.com</a>
+            <a href="mailto:3dunity1@gmail.com">3dunity1@gmail.com</a>
           </span>
           <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
             <Phone size={14} color="#00b4d8" />

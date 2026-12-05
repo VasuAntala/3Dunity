@@ -4,7 +4,7 @@ import { Shield, ArrowRight } from "../../components/icons";
 import { useAuth } from "../../context/AuthContext";
 
 export const AdminLogin: React.FC = () => {
-  const [email, setEmail] = useState("3duniti1@gmail.com");
+  const [email, setEmail] = useState("3dunity1@gmail.com");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const { login, isAuthenticated } = useAuth();
@@ -72,7 +72,7 @@ export const AdminLogin: React.FC = () => {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="3duniti1@gmail.com"
+              placeholder="3dunity1@gmail.com"
               style={{ width: "100%", padding: "12px 16px", borderRadius: "12px", border: "1.5px solid #cbd5e1", fontSize: "0.92rem", outline: "none" }}
             />
           </div>

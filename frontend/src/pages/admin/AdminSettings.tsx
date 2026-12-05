@@ -5,7 +5,7 @@ import { settingsAPI } from "../../services/api";
 export const AdminSettings: React.FC = () => {
   const [settings, setSettings] = useState({
     businessName: "3D Unity",
-    email: "3duniti1@gmail.com",
+    email: "3dunity1@gmail.com",
     whatsappNumber: "918866961005",
     phone: "+91 88669 61005",
     address: "215 Apple Square, Yogi Chowk, Surat, Gujarat 395010",

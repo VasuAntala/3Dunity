@@ -5,7 +5,7 @@ const websiteSettingsSchema = new mongoose.Schema(
   {
     businessName: { type: String, default: '3D Unity' },
     tagline: { type: String, default: 'Turning Creative Ideas Into 3D Reality' },
-    email: { type: String, default: '3duniti1@gmail.com' },
+    email: { type: String, default: '3dunity1@gmail.com' },
     phone: { type: String, default: '+91 88669 61005' },
     whatsappNumber: { type: String, default: '918866961005' },
     address: { type: String, default: '215 Apple Square, Yogi Chowk, Surat, Gujarat 395010' },

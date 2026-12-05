@@ -101,7 +101,7 @@ export const Footer: React.FC = () => {
               </div>
               <div style={{ display: "flex", alignItems: "flex-start", gap: "8px" }}>
                 <Mail size={15} color="#00b4d8" style={{ marginTop: "3px", flexShrink: 0 }} />
-                <a href="mailto:3duniti1@gmail.com">3duniti1@gmail.com</a>
+                <a href="mailto:3dunity1@gmail.com">3dunity1@gmail.com</a>
               </div>
               <div style={{ display: "flex", alignItems: "flex-start", gap: "8px" }}>
                 <MapPin size={15} color="#00b4d8" style={{ marginTop: "3px", flexShrink: 0 }} />

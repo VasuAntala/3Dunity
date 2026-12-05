@@ -5,7 +5,7 @@ const WebsiteSettings = require('../models/WebsiteSettings');
 const DEFAULT_SETTINGS = {
   businessName: '3D Unity',
   tagline: 'Turning Creative Ideas Into 3D Reality',
-  email: '3duniti1@gmail.com',
+  email: '3dunity1@gmail.com',
   phone: '+91 88669 61005',
   whatsappNumber: '918866961005',
   address: '215 Apple Square, Yogi Chowk, Surat, Gujarat 395010',
