@@ -12,7 +12,6 @@ import {
   Shield,
   Lightbulb,
   Printer,
-  Star,
   QuoteIcon,
 } from "../components/icons";
 import { CATEGORIES, PRODUCTS, GALLERY_ITEMS, TESTIMONIALS } from "../data/mockData";
@@ -197,11 +196,6 @@ export const Home: React.FC = () => {
                     <Link to={`/products/${p.slug}`} className="product-title" title={p.name}>
                       {p.name}
                     </Link>
-                    <div className="product-rating">
-                      <Star size={14} />
-                      <span style={{ fontWeight: 600, color: "#0f172a" }}>{p.rating}</span>
-                      <span>({p.reviewsCount})</span>
-                    </div>
 
                     <div className="product-bottom-row">
                       <div>

@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useParams, Link, useOutletContext } from "react-router-dom";
 import {
-  Star,
   Check,
   Heart,
   Truck,
@@ -46,7 +45,8 @@ export const ProductDetails: React.FC = () => {
   const [error, setError] = useState("");
 
   const [selectedImage, setSelectedImage] = useState<string>("");
-  const [selectedColor, setSelectedColor] = useState<string>("");
+  const [customColorMode, setCustomColorMode] = useState<boolean>(false);
+  const [customColorText, setCustomColorText] = useState<string>("");
   const [selectedSize, setSelectedSize] = useState<string>("");
   const [quantity, setQuantity] = useState<number>(1);
   const [activeTab, setActiveTab] = useState<"desc" | "specs" | "custom" | "shipping">("desc");
@@ -65,8 +65,8 @@ export const ProductDetails: React.FC = () => {
         const imgs = Array.isArray(p.images) && p.images.length > 0 ? p.images : ["/products/banana-bowl.png"];
         setSelectedImage(imgs[0]);
 
-        const cols = Array.isArray(p.colours) && p.colours.length > 0 ? p.colours : ["Warm White", "Matte Charcoal"];
-        setSelectedColor(cols[0]);
+        setCustomColorMode(false);
+        setCustomColorText("");
 
         const szs = Array.isArray(p.sizes) && p.sizes.length > 0 ? p.sizes : ["Standard"];
         setSelectedSize(szs[0]);
@@ -91,8 +91,8 @@ export const ProductDetails: React.FC = () => {
           setProduct(p);
           const imgs = Array.isArray(p.images) && p.images.length > 0 ? p.images : ["/products/banana-bowl.png"];
           setSelectedImage(imgs[0]);
-          const cols = Array.isArray(p.colours) && p.colours.length > 0 ? p.colours : ["Warm White"];
-          setSelectedColor(cols[0]);
+          setCustomColorMode(false);
+          setCustomColorText("");
           const szs = Array.isArray(p.sizes) && p.sizes.length > 0 ? p.sizes : ["Standard"];
           setSelectedSize(szs[0]);
           setRelatedProducts(PRODUCTS.filter((item) => item.slug !== slug).slice(0, 5) as any);
@@ -106,11 +106,15 @@ export const ProductDetails: React.FC = () => {
     fetchProduct();
   }, [slug]);
 
+  const effectiveColor = customColorMode
+    ? customColorText.trim() || "Custom Color"
+    : "Standard (As Shown)";
+
   const handleWhatsAppInquiry = async () => {
     if (!product) return;
     const phone = "918866961005";
     const text = encodeURIComponent(
-      `Hello 3D Unity! I would like to inquire/order:\n• Product: ${product.name}\n• Price: ₹${product.price}\n• Selected Color: ${selectedColor}\n• Selected Size: ${selectedSize}\n• Quantity: ${quantity}\n• URL: ${window.location.href}`
+      `Hello 3D Unity! I would like to inquire/order:\n• Product: ${product.name}\n• Price: ₹${product.price}\n• Color: ${effectiveColor}\n• Selected Size: ${selectedSize}\n• Quantity: ${quantity}\n• URL: ${window.location.href}`
     );
 
     // Auto-record inquiry in database so it immediately arrives in Admin Inquiries page
@@ -123,10 +127,10 @@ export const ProductDetails: React.FC = () => {
         source: "whatsapp",
         product: product._id,
         productName: product.name,
-        preferredColour: selectedColor,
+        preferredColour: effectiveColor,
         preferredSize: selectedSize,
         quantity: quantity,
-        message: `Customer clicked "Inquire on WhatsApp" for: ${product.name}\n• Color: ${selectedColor} | Size: ${selectedSize} | Qty: ${quantity}\n• Product URL: ${window.location.href}`,
+        message: `Customer clicked "Inquire on WhatsApp" for: ${product.name}\n• Color: ${effectiveColor} | Size: ${selectedSize} | Qty: ${quantity}\n• Product URL: ${window.location.href}`,
       });
     } catch (e) {
       console.warn("Could not auto-log WhatsApp inquiry:", e);
@@ -157,9 +161,8 @@ export const ProductDetails: React.FC = () => {
 
   const catName = typeof product.category === "object" && product.category !== null ? product.category.name : "Products";
   const catSlug = typeof product.category === "object" && product.category !== null ? product.category.slug : "all";
-  const images = Array.isArray(product.images) && product.images.length > 0 ? product.images : ["https://via.placeholder.com/600x400?text=3D+Unity"];
+  const images = Array.isArray(product.images) && product.images.length > 0 ? product.images : ["/products/banana-bowl.png"];
   const sizes = Array.isArray(product.sizes) && product.sizes.length > 0 ? product.sizes : ["Standard"];
-  const colours = Array.isArray(product.colours) && product.colours.length > 0 ? product.colours : ["Default"];
 
   return (
     <div style={{ paddingBottom: "70px", paddingTop: "20px" }}>
@@ -225,18 +228,9 @@ export const ProductDetails: React.FC = () => {
 
           {/* RIGHT: Product Info & Actions */}
           <div className="col-lg-6">
-            <h1 style={{ fontSize: "2.2rem", fontWeight: 800, color: "#071328", marginBottom: "10px" }}>
+            <h1 style={{ fontSize: "2.2rem", fontWeight: 800, color: "#071328", marginBottom: "14px" }}>
               {product.name}
             </h1>
-
-            {/* Rating */}
-            <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "16px" }}>
-              <div style={{ display: "flex", color: "#f59e0b" }}>
-                <Star size={18} />
-              </div>
-              <span style={{ fontWeight: 700, color: "#0f172a", fontSize: "0.95rem" }}>{product.rating || 4.8}</span>
-              <span style={{ color: "#64748b", fontSize: "0.85rem" }}>({product.reviewsCount || 15} Customer Reviews)</span>
-            </div>
 
             {/* Price Row */}
             <div style={{ display: "flex", alignItems: "baseline", gap: "12px", marginBottom: "20px" }}>
@@ -278,34 +272,51 @@ export const ProductDetails: React.FC = () => {
               </div>
             </div>
 
-            {/* Colors */}
-            {colours.length > 0 && (
-              <div style={{ marginBottom: "20px" }}>
-                <label style={{ display: "block", fontSize: "0.85rem", fontWeight: 700, color: "#0f172a", marginBottom: "8px" }}>
-                  Available Colors: <span style={{ color: "#0084ff" }}>{selectedColor}</span>
-                </label>
-                <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
-                  {colours.map((c) => (
-                    <button
-                      key={c}
-                      onClick={() => setSelectedColor(c)}
-                      style={{
-                        padding: "6px 14px",
-                        borderRadius: "8px",
-                        border: selectedColor === c ? "2px solid #0084ff" : "1px solid #cbd5e1",
-                        background: selectedColor === c ? "#f0f7ff" : "#ffffff",
-                        color: selectedColor === c ? "#0084ff" : "#334155",
-                        fontWeight: 600,
-                        fontSize: "0.85rem",
-                        cursor: "pointer",
-                      }}
-                    >
-                      {c}
-                    </button>
-                  ))}
+            {/* Custom Color Button Only */}
+            <div style={{ marginBottom: "20px" }}>
+              <button
+                type="button"
+                onClick={() => setCustomColorMode((prev) => !prev)}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  padding: "10px 18px",
+                  minHeight: "44px",
+                  borderRadius: "10px",
+                  border: customColorMode ? "2px solid #0084ff" : "1.5px solid #cbd5e1",
+                  background: customColorMode ? "#f0f7ff" : "#ffffff",
+                  color: customColorMode ? "#0084ff" : "#334155",
+                  fontWeight: 600,
+                  fontSize: "0.88rem",
+                  cursor: "pointer",
+                  transition: "all 0.2s ease",
+                }}
+              >
+                <Sliders size={16} />
+                {customColorMode ? "Custom Color Selected" : "Customise Color"}
+              </button>
+
+              {customColorMode && (
+                <div style={{ marginTop: "10px" }}>
+                  <input
+                    type="text"
+                    placeholder="Enter custom color (e.g., Matte Black, Gold, Pastel Pink)"
+                    value={customColorText}
+                    onChange={(e) => setCustomColorText(e.target.value)}
+                    style={{
+                      width: "100%",
+                      padding: "10px 14px",
+                      borderRadius: "10px",
+                      border: "1.5px solid #0084ff",
+                      fontSize: "0.88rem",
+                      outline: "none",
+                      background: "#ffffff",
+                    }}
+                  />
                 </div>
-              </div>
-            )}
+              )}
+            </div>
 
             {/* Size Selector */}
             {sizes.length > 0 && (

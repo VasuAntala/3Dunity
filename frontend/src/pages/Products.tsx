@@ -2,7 +2,6 @@ import React, { useState, useEffect, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
   Heart,
-  Star,
   ArrowRight,
   Grid,
   List,
@@ -154,7 +153,6 @@ export const Products: React.FC = () => {
       const priceB = b.price || 0;
       if (sortBy === "price-low") return priceA - priceB;
       if (sortBy === "price-high") return priceB - priceA;
-      if (sortBy === "rating") return (b.rating || 5) - (a.rating || 5);
       return 0;
     });
   }, [products, selectedCategory, selectedMaterials, customizableOnly, priceMax, searchTerm, sortBy]);
@@ -391,7 +389,6 @@ export const Products: React.FC = () => {
                     <option value="featured">Latest / Featured</option>
                     <option value="price-low">Price: Low to High</option>
                     <option value="price-high">Price: High to Low</option>
-                    <option value="rating">Top Rated</option>
                   </select>
                 </div>
 
@@ -480,11 +477,6 @@ export const Products: React.FC = () => {
                           <Link to={`/products/${p.slug}`} className="product-title">
                             {p.name}
                           </Link>
-                          <div className="product-rating">
-                            <Star size={14} />
-                            <span style={{ fontWeight: 600, color: "#0f172a" }}>{p.rating || 4.8}</span>
-                            <span>({p.reviewsCount || 12})</span>
-                          </div>
 
                           <div className="product-bottom-row">
                             <div>
