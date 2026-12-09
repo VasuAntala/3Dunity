@@ -6,16 +6,23 @@ interface SEOProps {
   description?: string;
   keywords?: string;
   image?: string;
+  noIndex?: boolean;
+  structuredData?: Record<string, unknown>;
 }
 
-export const SEO: React.FC<SEOProps> = ({ title, description, keywords, image }) => {
+export const SEO: React.FC<SEOProps> = ({
+  title,
+  description,
+  keywords,
+  image,
+  noIndex = false,
+  structuredData,
+}) => {
   useEffect(() => {
-    // Keep "3D Unity" prominently at the start of the title so browser tabs show brand clearly
     const cleanTitle = title.replace(/\s*\|\s*3D\s*Unity/gi, "").trim();
     const formattedTitle = cleanTitle ? `3D Unity | ${cleanTitle}` : "3D Unity | Premium 3D Printing Studio";
     document.title = formattedTitle;
 
-    // Update favicon dynamically to 3D Unity original logo
     const favicons = document.querySelectorAll("link[rel~='icon']");
     favicons.forEach((el) => {
       (el as HTMLLinkElement).href = "/favicon.png";
@@ -31,6 +38,19 @@ export const SEO: React.FC<SEOProps> = ({ title, description, keywords, image })
       meta.setAttribute("content", content);
     };
 
+    const pageUrl = `${window.location.origin}${window.location.pathname}`;
+    let canonical = document.querySelector("link[rel='canonical']") as HTMLLinkElement | null;
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.setAttribute("rel", "canonical");
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute("href", pageUrl);
+
+    setMetaTag("name", "robots", noIndex ? "noindex, nofollow" : "index, follow");
+    setMetaTag("property", "og:url", pageUrl);
+    setMetaTag("property", "twitter:url", pageUrl);
+
     if (description) {
       setMetaTag("name", "description", description);
       setMetaTag("property", "og:description", description);
@@ -45,13 +65,34 @@ export const SEO: React.FC<SEOProps> = ({ title, description, keywords, image })
     setMetaTag("property", "twitter:title", formattedTitle);
 
     if (image) {
-      setMetaTag("property", "og:image", image);
-      setMetaTag("property", "twitter:image", image);
+      const absoluteImage = /^https?:\/\//i.test(image)
+        ? image
+        : `${window.location.origin}${image.startsWith("/") ? image : `/${image}`}`;
+      setMetaTag("property", "og:image", absoluteImage);
+      setMetaTag("property", "twitter:image", absoluteImage);
     }
-  }, [title, description, keywords, image]);
+
+    const scriptId = "dynamic-seo-jsonld";
+    const existingScript = document.getElementById(scriptId);
+    if (structuredData) {
+      const script = existingScript || document.createElement("script");
+      script.id = scriptId;
+      script.setAttribute("type", "application/ld+json");
+      script.textContent = JSON.stringify(structuredData);
+      if (!existingScript) {
+        document.head.appendChild(script);
+      }
+    } else if (existingScript) {
+      existingScript.remove();
+    }
+
+    return () => {
+      const el = document.getElementById(scriptId);
+      if (el) el.remove();
+    };
+  }, [title, description, keywords, image, noIndex, structuredData]);
 
   return null;
 };
 
 export default SEO;
-

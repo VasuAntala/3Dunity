@@ -171,6 +171,24 @@ export const ProductDetails: React.FC = () => {
         description={product.shortDescription || `${product.name} - Premium custom 3D printed model with multiple color and size options by 3D Unity.`}
         keywords={`${product.name}, 3D printed ${product.name}, buy ${product.name}, 3D printing Surat, ${catName}`}
         image={images[0]}
+        structuredData={{
+          "@context": "https://schema.org",
+          "@type": "Product",
+          name: product.name,
+          description: product.shortDescription || product.description || product.name,
+          image: images[0]
+            ? (/^https?:\/\//i.test(images[0]) ? images[0] : `${window.location.origin}${images[0].startsWith("/") ? images[0] : `/${images[0]}`}`)
+            : undefined,
+          category: catName,
+          brand: { "@type": "Brand", name: "3D Unity" },
+          offers: {
+            "@type": "Offer",
+            priceCurrency: "INR",
+            price: product.price || 0,
+            availability: "https://schema.org/InStock",
+            url: `${window.location.origin}/products/${product.slug}`,
+          },
+        }}
       />
       {/* Breadcrumb Navigation */}
       <div className="unity-container" style={{ marginBottom: "24px" }}>
