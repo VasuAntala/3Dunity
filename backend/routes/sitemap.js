@@ -1,14 +1,18 @@
 // backend/routes/sitemap.js
 const express = require('express');
+const mongoose = require('mongoose');
 const router = express.Router();
 const Product = require('../models/Product');
 
 // @desc  Simple XML sitemap
-// @route GET /api/sitemap
+// @route GET /sitemap.xml or /api/sitemap
 router.get('/', async (req, res) => {
   try {
-    const products = await Product.find({ status: 'active' }).select('slug updatedAt').lean();
-    const baseUrl = process.env.SITE_URL || 'https://3dunity.com';
+    const products =
+      mongoose.connection.readyState === 1
+        ? await Product.find({ status: 'active' }).select('slug updatedAt').lean()
+        : [];
+    const baseUrl = process.env.SITE_URL || `${req.protocol}://${req.get('host')}`;
 
     const staticRoutes = [
       { loc: '/', priority: '1.0', changefreq: 'weekly' },

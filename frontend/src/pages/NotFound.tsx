@@ -1,10 +1,12 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Box, ArrowRight } from "../components/icons";
+import { SEO } from "../components/SEO";
 
 export const NotFound: React.FC = () => {
   return (
     <div style={{ padding: "100px 20px", textAlign: "center" }}>
+      <SEO title="Page Not Found" noIndex />
       <div className="unity-container" style={{ maxWidth: "560px" }}>
         <div style={{
           width: "80px",
