@@ -45,6 +45,11 @@ app.use('/api/sitemap', require('./routes/sitemap'));
 // Health check
 app.get('/api/health', (req, res) => res.json({ status: 'ok', time: new Date().toISOString() }));
 
+// Serve uploaded images statically
+const uploadsDir = path.join(__dirname, 'uploads');
+fs.mkdirSync(uploadsDir, { recursive: true });
+app.use('/uploads', express.static(uploadsDir));
+
 // Serve built frontend (for single-server / shared hosting deployment)
 const publicDir = path.join(__dirname, 'public');
 if (fs.existsSync(publicDir)) {
