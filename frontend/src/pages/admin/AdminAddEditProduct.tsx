@@ -87,6 +87,24 @@ export const AdminAddEditProduct: React.FC = () => {
         }
       };
       loadProduct();
+    } else {
+      setFormData({
+        name: "",
+        slug: "",
+        category: categories[0]?._id || "",
+        price: 999,
+        shortDescription: "",
+        description: "",
+        images: [],
+        materials: "PLA, PETG",
+        sizes: "Standard",
+        colours: "White, Black",
+        customizationAvailable: true,
+        featured: false,
+        status: "active",
+      });
+      setImageUrlInput("");
+      setUploadError("");
     }
   }, [id, isEditMode]);
 
@@ -110,30 +128,44 @@ export const AdminAddEditProduct: React.FC = () => {
   };
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+    const files = e.target.files ? Array.from(e.target.files) : [];
+    if (files.length === 0) return;
 
     setUploading(true);
     setUploadError("");
     try {
-      const res = await uploadAPI.upload(file, "3dunity/products");
-      const url = res.data?.data?.url || res.data?.url;
-      if (url) {
-        setFormData((prev) => ({ ...prev, images: [...prev.images, url] }));
+      const uploadedUrls: string[] = [];
+      for (const file of files) {
+        const res = await uploadAPI.upload(file, "3dunity/products");
+        const url = res.data?.data?.url || res.data?.url;
+        if (url) {
+          uploadedUrls.push(url);
+        }
+      }
+      if (uploadedUrls.length > 0) {
+        setFormData((prev) => ({
+          ...prev,
+          images: [...prev.images, ...uploadedUrls],
+        }));
       }
     } catch (err: any) {
       setUploadError(
         err.response?.data?.message ||
-          "Image upload failed (Cloudinary not configured). You can paste an image URL directly below."
+          "Image upload failed. Please ensure the backend server is running or paste an image URL below."
       );
     } finally {
       setUploading(false);
+      e.target.value = "";
     }
   };
 
   const handleAddImageUrl = () => {
-    if (!imageUrlInput.trim()) return;
-    setFormData((prev) => ({ ...prev, images: [...prev.images, imageUrlInput.trim()] }));
+    const trimmed = imageUrlInput.trim();
+    if (!trimmed) return;
+    setFormData((prev) => ({
+      ...prev,
+      images: prev.images.includes(trimmed) ? prev.images : [...prev.images, trimmed],
+    }));
     setImageUrlInput("");
   };
 
@@ -146,10 +178,25 @@ export const AdminAddEditProduct: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (uploading) {
+      setError("Please wait for the image upload to finish before saving.");
+      return;
+    }
     if (!formData.category) {
       setError("Please select or create a category first");
       return;
     }
+
+    const pendingUrl = imageUrlInput.trim();
+    const finalImages = pendingUrl
+      ? Array.from(new Set([...formData.images, pendingUrl]))
+      : formData.images.filter(Boolean);
+
+    if (finalImages.length === 0) {
+      setError("Please upload at least one product image or enter an image URL before saving.");
+      return;
+    }
+
     setLoading(true);
     setError("");
 
@@ -163,6 +210,7 @@ export const AdminAddEditProduct: React.FC = () => {
 
     const payload = {
       ...formData,
+      images: finalImages,
       slug: cleanSlug,
       sizes: formData.sizes.split(",").map((s) => s.trim()).filter(Boolean),
       colours: formData.colours.split(",").map((c) => c.trim()).filter(Boolean),
@@ -200,7 +248,7 @@ export const AdminAddEditProduct: React.FC = () => {
         <Link to="/admin/products" style={{ color: "#64748b", fontSize: "0.88rem", textDecoration: "none" }}>
           &larr; Back to Products
         </Link>
-        <h1 style={{ fontSize: "1.8rem", fontWeight: 800, color: "#071328", marginTop: "8px" }}>
+        <h1 className="admin-page-title" style={{ marginTop: "8px" }}>
           {isEditMode ? "Edit Product" : "Add New 3D Product"}
         </h1>
         <p style={{ color: "#64748b", fontSize: "0.9rem", margin: 0 }}>
@@ -220,13 +268,7 @@ export const AdminAddEditProduct: React.FC = () => {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} style={{
-        background: "#ffffff",
-        borderRadius: "20px",
-        border: "1px solid #edf2f7",
-        padding: "32px",
-        boxShadow: "var(--card-shadow)",
-      }}>
+      <form onSubmit={handleSubmit} className="admin-form-card">
         {/* Name & Slug */}
         <div className="row g-3" style={{ marginBottom: "20px" }}>
           <div className="col-md-6">
@@ -308,7 +350,7 @@ export const AdminAddEditProduct: React.FC = () => {
             <label style={{ display: "block", fontSize: "0.85rem", fontWeight: 600, color: "#334155", marginBottom: "6px" }}>
               Customization & Highlighting
             </label>
-            <div style={{ display: "flex", gap: "20px", marginTop: "10px" }}>
+            <div style={{ display: "flex", gap: "16px", flexWrap: "wrap", marginTop: "10px" }}>
               <label style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "0.85rem", cursor: "pointer" }}>
                 <input
                   type="checkbox"
@@ -432,35 +474,38 @@ export const AdminAddEditProduct: React.FC = () => {
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
               <input
                 type="file"
                 accept="image/*"
+                multiple
                 onChange={handleFileUpload}
                 disabled={uploading}
-                style={{ fontSize: "0.85rem" }}
+                style={{ fontSize: "0.85rem", maxWidth: "100%" }}
               />
-              {uploading && <span style={{ fontSize: "0.85rem", color: "#0084ff" }}>Uploading to Cloudinary...</span>}
+              {uploading && <span style={{ fontSize: "0.85rem", color: "#0084ff", fontWeight: 600 }}>Uploading image(s)...</span>}
             </div>
             {uploadError && <div style={{ color: "#d97706", fontSize: "0.8rem" }}>{uploadError}</div>}
 
-            <div style={{ display: "flex", gap: "8px" }}>
+            <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
               <input
                 type="url"
                 value={imageUrlInput}
                 onChange={(e) => setImageUrlInput(e.target.value)}
                 placeholder="Or paste an image URL directly..."
-                style={{ flex: 1, padding: "8px 12px", borderRadius: "8px", border: "1.5px solid #cbd5e1", fontSize: "0.85rem" }}
+                style={{ flex: "1 1 200px", minWidth: 0, padding: "10px 12px", borderRadius: "8px", border: "1.5px solid #cbd5e1", fontSize: "0.85rem" }}
               />
               <button
                 type="button"
                 onClick={handleAddImageUrl}
+                className="btn-mobile-full"
                 style={{
                   background: "#e0f2fe",
                   color: "#0284c7",
                   border: "none",
                   borderRadius: "8px",
-                  padding: "8px 14px",
+                  padding: "10px 16px",
+                  minHeight: "42px",
                   fontWeight: 600,
                   fontSize: "0.85rem",
                   cursor: "pointer",
@@ -473,9 +518,9 @@ export const AdminAddEditProduct: React.FC = () => {
         </div>
 
         {/* Action Buttons */}
-        <div style={{ display: "flex", gap: "14px" }}>
-          <button type="submit" disabled={loading} className="btn-primary-gradient" style={{ padding: "12px 28px" }}>
-            {loading ? "Saving..." : isEditMode ? "Update Product" : "Save Product to Catalog"} <ArrowRight size={16} />
+        <div className="responsive-cta-group">
+          <button type="submit" disabled={loading || uploading} className="btn-primary-gradient" style={{ padding: "12px 28px" }}>
+            {uploading ? "Uploading Image(s)..." : loading ? "Saving..." : isEditMode ? "Update Product" : "Save Product to Catalog"} <ArrowRight size={16} />
           </button>
           <Link to="/admin/products" className="btn-secondary-outline" style={{ padding: "12px 24px" }}>
             Cancel
