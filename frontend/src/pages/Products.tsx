@@ -10,7 +10,6 @@ import {
 } from "../components/icons";
 import { productsAPI, categoriesAPI } from "../services/api";
 import { SEO } from "../components/SEO";
-import { PRODUCTS, CATEGORIES } from "../data/mockData";
 
 interface ProductDoc {
   _id: string;
@@ -32,6 +31,7 @@ interface ProductDoc {
   colours?: string[];
   customizationAvailable?: boolean;
   featured?: boolean;
+  status?: string;
 }
 
 interface CategoryDoc {
@@ -45,14 +45,9 @@ export const Products: React.FC = () => {
   const categoryParam = searchParams.get("category") || "all";
   const searchParam = searchParams.get("search") || "";
 
-  const fallbackCats = useMemo(
-    () => CATEGORIES.filter((c) => c.slug !== "all").map((c) => ({ _id: c.id, name: c.name, slug: c.slug })),
-    []
-  );
-
-  const [products, setProducts] = useState<ProductDoc[]>(() => PRODUCTS as any);
-  const [categories, setCategories] = useState<CategoryDoc[]>(() => fallbackCats);
-  const [loading, setLoading] = useState(false);
+  const [products, setProducts] = useState<ProductDoc[]>([]);
+  const [categories, setCategories] = useState<CategoryDoc[]>([]);
+  const [loading, setLoading] = useState(true);
 
   const [selectedCategory, setSelectedCategory] = useState<string>(categoryParam);
   const [selectedMaterials, setSelectedMaterials] = useState<string[]>([]);
@@ -75,27 +70,30 @@ export const Products: React.FC = () => {
 
   useEffect(() => {
     const fetchData = async () => {
+      setLoading(true);
       try {
         const [prodRes, catRes] = await Promise.all([
           productsAPI.getAll(),
           categoriesAPI.getAll(),
         ]);
-        const fetchedProducts = Array.isArray(prodRes.data) && prodRes.data.length > 0 ? prodRes.data : (PRODUCTS as any);
-        const fetchedCategories = Array.isArray(catRes.data) && catRes.data.length > 0
+        const fetchedProducts = Array.isArray(prodRes.data)
+          ? prodRes.data.filter((p: ProductDoc) => p.status !== "inactive")
+          : [];
+        const fetchedCategories = Array.isArray(catRes.data)
           ? catRes.data.filter((c: CategoryDoc) => c.slug !== "all")
-          : fallbackCats;
+          : [];
         setProducts(fetchedProducts);
         setCategories(fetchedCategories);
       } catch (err) {
-        console.error("Failed to load live products/categories, using real catalogue data", err);
-        setProducts(PRODUCTS as any);
-        setCategories(fallbackCats);
+        console.error("Failed to load products/categories:", err);
+        setProducts([]);
+        setCategories([]);
       } finally {
         setLoading(false);
       }
     };
     fetchData();
-  }, [fallbackCats]);
+  }, []);
 
   const handleCategoryChange = (slug: string) => {
     setSelectedCategory(slug);

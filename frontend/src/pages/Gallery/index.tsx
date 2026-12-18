@@ -12,7 +12,6 @@ import {
 } from "../../components/icons";
 import { productsAPI, categoriesAPI } from "../../services/api";
 import { SEO } from "../../components/SEO";
-import { PRODUCTS, CATEGORIES } from "../../data/mockData";
 
 interface GalleryDoc {
   id: string;
@@ -56,16 +55,7 @@ const mapProductsToGallery = (productsList: any[]): GalleryDoc[] => {
   return mapped;
 };
 
-const getFallbackCategories = (mappedItems: GalleryDoc[]): CategoryDoc[] => {
-  const activeNames = new Set(mappedItems.map((m) => m.category.toLowerCase()));
-  const fromConfig = CATEGORIES.filter(
-    (c) => c.slug !== "all" && activeNames.has(c.name.toLowerCase())
-  ).map((c) => ({
-    _id: c.id,
-    name: c.name,
-    slug: c.slug,
-  }));
-  if (fromConfig.length > 0) return fromConfig;
+const deriveCategoriesFromItems = (mappedItems: GalleryDoc[]): CategoryDoc[] => {
   return Array.from(new Set(mappedItems.map((m) => m.category))).map((name, idx) => ({
     _id: `cat-${idx}`,
     name,
@@ -78,10 +68,8 @@ export const Gallery: React.FC = () => {
   const [selectedFilter, setSelectedFilter] = useState("all");
   const [activeModalItem, setActiveModalItem] = useState<GalleryDoc | null>(null);
 
-  const [items, setItems] = useState<GalleryDoc[]>(() => mapProductsToGallery(PRODUCTS));
-  const [categories, setCategories] = useState<CategoryDoc[]>(() =>
-    getFallbackCategories(mapProductsToGallery(PRODUCTS))
-  );
+  const [items, setItems] = useState<GalleryDoc[]>([]);
+  const [categories, setCategories] = useState<CategoryDoc[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -92,22 +80,22 @@ export const Gallery: React.FC = () => {
           productsAPI.getAll(),
           categoriesAPI.getAll(),
         ]);
-        const productsList =
-          Array.isArray(prodRes.data) && prodRes.data.length > 0 ? prodRes.data : PRODUCTS;
+        const productsList = Array.isArray(prodRes.data)
+          ? prodRes.data.filter((p: any) => p.status !== "inactive")
+          : [];
         const mapped = mapProductsToGallery(productsList);
         setItems(mapped);
 
-        const apiCats = Array.isArray(catRes.data) && catRes.data.length > 0 ? catRes.data : [];
+        const apiCats = Array.isArray(catRes.data) ? catRes.data : [];
         const activeCatNames = new Set(mapped.map((m) => m.category.toLowerCase()));
         const matchedApiCats = apiCats.filter((c: CategoryDoc) =>
           activeCatNames.has(c.name.toLowerCase())
         );
-        setCategories(matchedApiCats.length > 0 ? matchedApiCats : getFallbackCategories(mapped));
+        setCategories(matchedApiCats.length > 0 ? matchedApiCats : deriveCategoriesFromItems(mapped));
       } catch (err) {
-        console.error("Failed to load live gallery items, displaying catalogue fallback", err);
-        const fallbackMapped = mapProductsToGallery(PRODUCTS);
-        setItems(fallbackMapped);
-        setCategories(getFallbackCategories(fallbackMapped));
+        console.error("Failed to load live gallery items:", err);
+        setItems([]);
+        setCategories([]);
       } finally {
         setLoading(false);
       }
