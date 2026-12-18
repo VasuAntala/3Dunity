@@ -1,3 +1,4 @@
+import React, { useState, useEffect } from "react";
 import React, { useState, useRef, useEffect } from "react";
 import { Link, useOutletContext } from "react-router-dom";
 import {
@@ -17,12 +18,81 @@ import {
   Printer,
   QuoteIcon,
 } from "../components/icons";
-import { CATEGORIES, PRODUCTS, GALLERY_ITEMS, TESTIMONIALS } from "../data/mockData";
+import { TESTIMONIALS } from "../data/mockData";
+import { productsAPI, categoriesAPI } from "../services/api";
 import { SEO } from "../components/SEO";
 
+interface HomeProduct {
+  _id: string;
+  name: string;
+  slug: string;
+  price?: number;
+  originalPrice?: number;
+  badge?: string;
+  images?: string[];
+  featured?: boolean;
+  status?: string;
+  category?: { _id: string; name: string; slug: string } | string;
+}
+
+interface HomeCategory {
+  _id: string;
+  name: string;
+  slug: string;
+  icon?: string;
+}
+
 export const Home: React.FC = () => {
-  const { openQuote } = (useOutletContext<{ openQuote?: () => void }>() || {});
+  const { openQuote } = (useOutletContext<{ openQuote?: (options?: { product?: string; image?: string }) => void }>() || {});
   const [activeCategory, setActiveCategory] = useState("all");
+  const [products, setProducts] = useState<HomeProduct[]>([]);
+  const [categories, setCategories] = useState<HomeCategory[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const loadHomeData = async () => {
+      try {
+        const [prodRes, catRes] = await Promise.all([
+          productsAPI.getAll(),
+          categoriesAPI.getAll(),
+        ]);
+        const prodList = Array.isArray(prodRes.data)
+          ? prodRes.data.filter((p: HomeProduct) => p.status !== "inactive")
+          : [];
+        const catList = Array.isArray(catRes.data)
+          ? catRes.data.filter((c: HomeCategory) => c.slug !== "all")
+          : [];
+        setProducts(prodList);
+        setCategories(catList);
+      } catch (err) {
+        console.error("Failed to load home data:", err);
+        setProducts([]);
+        setCategories([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadHomeData();
+  }, []);
+
+  const flaggedFeatured = products.filter((p) => p.featured);
+  const featuredProducts = (flaggedFeatured.length > 0 ? flaggedFeatured : products).slice(0, 5);
+  const galleryPreview = products
+    .filter((p) => Array.isArray(p.images) && p.images.length > 0)
+    .slice(0, 6)
+    .map((p) => ({
+      id: p._id,
+      slug: p.slug,
+      title: p.name,
+      image: p.images![0],
+      category:
+        typeof p.category === "object" && p.category !== null
+          ? p.category.name
+          : "3D Creation",
+    }));
+
+  const getCategoryIcon = (iconName?: string) => {
+
   const sliderTrackRef = useRef<HTMLDivElement | null>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
@@ -93,7 +163,7 @@ export const Home: React.FC = () => {
                 </Link>
                 <button
                   type="button"
-                  onClick={openQuote}
+                  onClick={() => openQuote && openQuote()}
                   className="btn-secondary-outline"
                   style={{ fontSize: "1rem", padding: "12px 28px" }}
                 >
@@ -173,6 +243,21 @@ export const Home: React.FC = () => {
             </Link>
           </div>
 
+          <div className="row g-3 row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-7">
+            {categories.slice(0, 7).map((cat) => (
+              <div key={cat._id} className="col">
+                <Link
+                  to={`/products?category=${cat.slug}`}
+                  className={`category-pill-card ${activeCategory === cat.slug ? "active" : ""}`}
+                  onClick={() => setActiveCategory(cat.slug)}
+                >
+                  <div className="category-icon-box">
+                    {getCategoryIcon(cat.icon)}
+                  </div>
+                  <h4 className="category-name">{cat.name}</h4>
+                </Link>
+              </div>
+            ))}
           <div className="collection-slider-wrapper">
             <button
               type="button"
@@ -234,46 +319,59 @@ export const Home: React.FC = () => {
             </Link>
           </div>
 
-          <div className="row g-4 row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5">
-            {featuredProducts.map((p) => (
-              <div key={p._id} className="col">
-                <div className="product-card">
-                  {p.badge && (
-                    <span className={`badge-overlay ${p.badge === "Bestseller" ? "badge-bestseller" : p.badge === "Customised" ? "badge-customised" : "badge-popular"}`}>
-                      {p.badge}
-                    </span>
-                  )}
-                  <button className="product-wishlist-btn" title="Save to favorites">
-                    <Heart size={16} />
-                  </button>
+          {loading ? (
+            <div style={{ textAlign: "center", padding: "40px", color: "#64748b" }}>
+              Loading products...
+            </div>
+          ) : featuredProducts.length === 0 ? (
+            <div style={{ textAlign: "center", padding: "40px", color: "#64748b" }}>
+              No products available in the catalog yet.
+            </div>
+          ) : (
+            <div className="row g-4 row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5">
+              {featuredProducts.map((p) => {
+                const imgSrc = Array.isArray(p.images) && p.images.length > 0 ? p.images[0] : "/products/banana-bowl.png";
+                return (
+                  <div key={p._id} className="col">
+                    <div className="product-card">
+                      {p.badge && (
+                        <span className={`badge-overlay ${p.badge === "Bestseller" ? "badge-bestseller" : p.badge === "Customised" ? "badge-customised" : "badge-popular"}`}>
+                          {p.badge}
+                        </span>
+                      )}
+                      <button className="product-wishlist-btn" title="Save to favorites">
+                        <Heart size={16} />
+                      </button>
 
-                  <Link to={`/products/${p.slug}`} className="product-image-wrap">
-                    <img src={p.images[0]} alt={p.name} loading="lazy" />
-                  </Link>
-
-                  <div className="product-info">
-                    <Link to={`/products/${p.slug}`} className="product-title" title={p.name}>
-                      {p.name}
-                    </Link>
-
-                    <div className="product-bottom-row">
-                      <div>
-                        <span className="product-price">₹{p.price.toLocaleString("en-IN")}</span>
-                        {p.originalPrice && (
-                          <span style={{ fontSize: "0.8rem", color: "#94a3b8", textDecoration: "line-through", marginLeft: "6px" }}>
-                            ₹{p.originalPrice.toLocaleString("en-IN")}
-                          </span>
-                        )}
-                      </div>
-                      <Link to={`/products/${p.slug}`} className="product-action-btn" title="View details">
-                        <ArrowRight size={16} />
+                      <Link to={`/products/${p.slug}`} className="product-image-wrap">
+                        <img src={imgSrc} alt={p.name} loading="lazy" />
                       </Link>
+
+                      <div className="product-info">
+                        <Link to={`/products/${p.slug}`} className="product-title" title={p.name}>
+                          {p.name}
+                        </Link>
+
+                        <div className="product-bottom-row">
+                          <div>
+                            <span className="product-price">₹{(p.price || 0).toLocaleString("en-IN")}</span>
+                            {p.originalPrice && (
+                              <span style={{ fontSize: "0.8rem", color: "#94a3b8", textDecoration: "line-through", marginLeft: "6px" }}>
+                                ₹{p.originalPrice.toLocaleString("en-IN")}
+                              </span>
+                            )}
+                          </div>
+                          <Link to={`/products/${p.slug}`} className="product-action-btn" title="View details">
+                            <ArrowRight size={16} />
+                          </Link>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </div>
-            ))}
-          </div>
+                );
+              })}
+            </div>
+          )}
         </div>
       </section>
 
@@ -434,7 +532,7 @@ export const Home: React.FC = () => {
                   Tell us your idea, sketch or upload your 3D file. We will turn it into high-precision tangible reality.
                 </p>
                 <button
-                  onClick={openQuote}
+                  onClick={() => openQuote && openQuote()}
                   className="btn-secondary-outline btn-mobile-full"
                   style={{ background: "#ffffff", color: "#0284c7", fontWeight: 700, padding: "12px 28px", border: "none" }}
                 >

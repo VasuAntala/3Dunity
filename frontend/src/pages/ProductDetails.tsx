@@ -12,6 +12,7 @@ import {
 } from "../components/icons";
 import { productsAPI } from "../services/api";
 import { SEO } from "../components/SEO";
+
 import { PRODUCTS } from "../data/mockData";
 import type { QuoteModalOptions } from "../components/Layout";
 
@@ -74,32 +75,17 @@ export const ProductDetails: React.FC = () => {
 
         // Load related
         const allRes = await productsAPI.getAll();
-        if (Array.isArray(allRes.data) && allRes.data.length > 0) {
-          setRelatedProducts(allRes.data.filter((item: ProductDoc) => item.slug !== slug).slice(0, 5));
+        if (Array.isArray(allRes.data)) {
+          setRelatedProducts(
+            allRes.data
+              .filter((item: ProductDoc & { status?: string }) => item.slug !== slug && item.status !== "inactive")
+              .slice(0, 5)
+          );
         } else {
-          setRelatedProducts(PRODUCTS.filter((item) => item.slug !== slug).slice(0, 5) as any);
+          setRelatedProducts([]);
         }
       } catch (err: any) {
-        // Fallback to real product catalogue
-        const fallback = PRODUCTS.find(
-          (item) => item.slug === slug || item._id === slug || item.productId?.toLowerCase() === slug.toLowerCase()
-        );
-        if (fallback) {
-          const p: any = {
-            ...fallback,
-            colours: fallback.colors?.map((c) => c.name) || ["Warm White", "Matte Charcoal", "Terracotta"],
-          };
-          setProduct(p);
-          const imgs = Array.isArray(p.images) && p.images.length > 0 ? p.images : ["/products/banana-bowl.png"];
-          setSelectedImage(imgs[0]);
-          setCustomColorMode(false);
-          setCustomColorText("");
-          const szs = Array.isArray(p.sizes) && p.sizes.length > 0 ? p.sizes : ["Standard"];
-          setSelectedSize(szs[0]);
-          setRelatedProducts(PRODUCTS.filter((item) => item.slug !== slug).slice(0, 5) as any);
-        } else {
-          setError(err.response?.data?.message || "Product not found");
-        }
+        setError(err.response?.data?.message || "Product not found");
       } finally {
         setLoading(false);
       }
